@@ -11,6 +11,8 @@ import { ConfigService } from '../../../../services/config.service';
 type UploadProps = {
   label: string;
   uploadUrl: string;
+  /** Extra fields sent with the upload request (e.g. campaign_id, type) */
+  uploadParams?: Record<string, unknown>;
   removeUrl: string;
   allowedTypes: string[];
   maxFileSize?: number;
@@ -147,6 +149,7 @@ export class UploadFieldType extends FieldType<FieldTypeConfig<UploadProps>> {
     this.error.set(null);
     this.httpClient
       .post(this.configService.get('api.endpoint') + this.props.uploadUrl, {
+        ...(this.props.uploadParams ?? {}),
         file: file.name,
         mime_type: file.type,
       })

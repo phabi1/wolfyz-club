@@ -157,6 +157,7 @@ export class License {
           },
           disciplines: this.disciplines(),
           isMinor: this.isMinor(),
+          campaignId: item.campaign_id,
         },
       })
       .afterClosed()
