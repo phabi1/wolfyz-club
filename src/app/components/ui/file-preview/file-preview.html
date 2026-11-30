@@ -15,5 +15,14 @@
     </div>
     <div class="flex-1 min-w-0 truncate">{{ filename() }}</div>
   </div>
-  <div><a href="{{ url() }}" target="_blank" i18n=":@@common.button.preview">Preview</a></div>
+  <div>
+    <a
+      [attr.href]="url() ?? '#'"
+      target="_blank"
+      rel="noopener"
+      (click)="preview($event)"
+      i18n=":@@common.button.preview"
+      >Preview</a
+    >
+  </div>
 </div>
