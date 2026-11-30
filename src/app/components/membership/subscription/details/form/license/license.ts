@@ -38,6 +38,9 @@ export class License {
   /** Minor at the campaign start (unknown birthdate counts as minor) */
   private readonly isMinor: boolean = this.data?.isMinor ?? true;
 
+  /** Campaign of the subscription: the files are stored by campaign */
+  private readonly campaignId: number | null = this.data?.campaignId ?? null;
+
   form = new FormGroup({});
   fields: FormlyFieldConfig[] = [
     {
@@ -85,6 +88,8 @@ export class License {
         label: $localize`:@@membership.subscriptions.medicalForm:Health questionnaire`,
         uploadUrl: '/membership/file/upload',
         removeUrl: '/membership/file/remove',
+        // Stored as <campaign id>/medical_form/<random>-<name>
+        uploadParams: this.fileParams('medical_form'),
       },
       expressions: HOBBY_ONLY,
     },
@@ -95,6 +100,8 @@ export class License {
         label: $localize`:@@membership.subscriptions.identityPhoto:Identity photo`,
         uploadUrl: '/membership/file/upload',
         removeUrl: '/membership/file/remove',
+        // Stored as <campaign id>/identity_photo/<random>-<name>
+        uploadParams: this.fileParams('identity_photo'),
       },
       expressions: COMPETITION_ONLY,
     },
@@ -105,6 +112,8 @@ export class License {
         label: $localize`:@@membership.subscriptions.medicalCertificate:Medical certificate`,
         uploadUrl: '/membership/file/upload',
         removeUrl: '/membership/file/remove',
+        // Stored as <campaign id>/medical_certificate/<random>-<name>
+        uploadParams: this.fileParams('medical_certificate'),
       },
       expressions: COMPETITION_ONLY,
     },
@@ -168,6 +177,11 @@ export class License {
     },
   ];
   model: LicenseFormModel = emptyModel();
+
+  /** Upload request fields of a document (without campaign: former layout) */
+  private fileParams(type: string): Record<string, unknown> | undefined {
+    return this.campaignId ? { campaign_id: this.campaignId, type } : undefined;
+  }
 
   ngOnInit(): void {
     const data = this.data?.model;
