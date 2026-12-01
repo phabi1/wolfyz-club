@@ -1,1 +1,75 @@
-<p>new works!</p>
+<app-ui-page
+  headingTitle="New event"
+  i18n-headingTitle="@@event.new.pageTitle"
+  backLink="/event/events"
+>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <formly-form [form]="form" [fields]="fields" [model]="model"></formly-form>
+  </form>
+
+  @if (paymentError(); as message) {
+    <p class="text-red-600">{{ message }}</p>
+  }
+
+  @if (error()) {
+    <p class="text-red-600" i18n="@@common.error.default">An error occurred</p>
+  }
+</app-ui-page>
+
+<ng-template #sessionItemTpl let-item>
+  <div>
+    @if (item.title) {
+      <div class="font-bold">{{ item.title }}</div>
+    }
+    <div class="text-sm">{{ item.session_start }} → {{ item.session_end }}</div>
+  </div>
+</ng-template>
+
+<ng-template #ticketItemTpl let-item>
+  <div class="flex justify-between items-center gap-4">
+    <div>
+      <div class="font-bold">{{ item.title }}</div>
+      @if (item.member_only) {
+        <div class="text-sm" i18n="@@event.configure.memberOnly">Member Only</div>
+      }
+    </div>
+    <div>{{ item.amount ?? 0 | amount }}</div>
+  </div>
+</ng-template>
+
+<ng-template #fieldItemTpl let-item>
+  <div class="flex justify-between items-center gap-4">
+    <div class="flex items-center gap-2">
+      <app-ui-field-type [type]="item.type"></app-ui-field-type>
+      <div>
+        <div class="font-bold">{{ item.label }}</div>
+        <div class="text-sm">{{ item.description }}</div>
+      </div>
+    </div>
+    <div class="shrink-0 text-sm">
+      @if (!item.tickets?.length) {
+        <span i18n="@@event.configure.tickets">All tickets</span>
+      } @else {
+        <span>{{ getTicketNames(item.tickets) }}</span>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #paymentItemTpl let-item>
+  <div>
+    <div class="font-bold">{{ item.title }}</div>
+    <div class="text-sm">
+      {{ paymentTypeLabel(item.type) }}
+      @if (item.type === 'credit_card_x') {
+        <span i18n="@@event.new.payment.installmentsCount">
+          ({{ item.options?.periods?.length ?? 0 }} installments)
+        </span>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #periodItemTpl let-item let-index="index">
+  <div class="text-sm">{{ index + 1 }}. {{ item.date | date: 'dd/MM/yyyy' }}</div>
+</ng-template>

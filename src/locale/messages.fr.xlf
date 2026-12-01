@@ -2331,6 +2331,226 @@
           <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="common.button.previous" datatype="html">
+        <source>Previous</source>
+        <target>Précédent</target>
+      </trans-unit>
+      <trans-unit id="common.button.next" datatype="html">
+        <source>Next</source>
+        <target>Suivant</target>
+      </trans-unit>
+      <trans-unit id="event.new.pageTitle" datatype="html">
+        <source>New event</source>
+        <target>Nouvel évènement</target>
+      </trans-unit>
+      <trans-unit id="event.new.submit" datatype="html">
+        <source>Create event</source>
+        <target>Créer l'évènement</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.general" datatype="html">
+        <source>General</source>
+        <target>Général</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.dates" datatype="html">
+        <source>Dates</source>
+        <target>Dates</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.sessions" datatype="html">
+        <source>Sessions</source>
+        <target>Sessions</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.sessionsHint" datatype="html">
+        <source>Optional: time slots of the event.</source>
+        <target>Facultatif : créneaux de l'évènement.</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.tickets" datatype="html">
+        <source>Tickets</source>
+        <target>Billets</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.participant" datatype="html">
+        <source>Participant</source>
+        <target>Participant</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.participantHint" datatype="html">
+        <source>Information asked to each participant during registration.</source>
+        <target>Informations demandées à chaque participant lors de l'inscription.</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.participantFields" datatype="html">
+        <source>Fields</source>
+        <target>Champs</target>
+      </trans-unit>
+      <trans-unit id="event.form.title" datatype="html">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="event.form.participantMax" datatype="html">
+        <source>Maximum number of participants</source>
+        <target>Nombre maximum de participants</target>
+      </trans-unit>
+      <trans-unit id="event.form.participantMaxHint" datatype="html">
+        <source>Leave empty or 0 for no limit</source>
+        <target>Laisser vide ou 0 pour ne pas limiter</target>
+      </trans-unit>
+      <trans-unit id="event.form.eventStart" datatype="html">
+        <source>Start</source>
+        <target>Début</target>
+      </trans-unit>
+      <trans-unit id="event.form.eventEnd" datatype="html">
+        <source>End</source>
+        <target>Fin</target>
+      </trans-unit>
+      <trans-unit id="event.form.endBeforeStart" datatype="html">
+        <source>The end must be after the start</source>
+        <target>La fin doit être après le début</target>
+      </trans-unit>
+      <trans-unit id="event.form.registratable" datatype="html">
+        <source>Open registrations</source>
+        <target>Ouvrir les inscriptions</target>
+      </trans-unit>
+      <trans-unit id="event.form.registrationStart" datatype="html">
+        <source>Registration start</source>
+        <target>Début des inscriptions</target>
+      </trans-unit>
+      <trans-unit id="event.form.registrationEnd" datatype="html">
+        <source>Registration end</source>
+        <target>Fin des inscriptions</target>
+      </trans-unit>
+      <trans-unit id="event.form.amount" datatype="html">
+        <source>Amount</source>
+        <target>Montant</target>
+      </trans-unit>
+      <trans-unit id="event.form.memberOnly" datatype="html">
+        <source>Members only</source>
+        <target>Réservé aux adhérents</target>
+      </trans-unit>
+      <trans-unit id="event.form.fieldType" datatype="html">
+        <source>Field type</source>
+        <target>Type de champ</target>
+      </trans-unit>
+      <trans-unit id="event.form.fieldLabel" datatype="html">
+        <source>Label</source>
+        <target>Libellé</target>
+      </trans-unit>
+      <trans-unit id="event.form.fieldRequired" datatype="html">
+        <source>Required</source>
+        <target>Obligatoire</target>
+      </trans-unit>
+      <trans-unit id="event.form.fieldDescription" datatype="html">
+        <source>Description</source>
+        <target>Description</target>
+      </trans-unit>
+      <trans-unit id="event.form.fieldTickets" datatype="html">
+        <source>Tickets (none = all tickets)</source>
+        <target>Billets (aucun = tous les billets)</target>
+      </trans-unit>
+      <trans-unit id="event.form.fieldOptions" datatype="html">
+        <source>Options (comma separated)</source>
+        <target>Options (séparées par des virgules)</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.text" datatype="html">
+        <source>Text</source>
+        <target>Texte</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.number" datatype="html">
+        <source>Number</source>
+        <target>Nombre</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.email" datatype="html">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.date" datatype="html">
+        <source>Date</source>
+        <target>Date</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.address" datatype="html">
+        <source>Address</source>
+        <target>Adresse</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.boolean" datatype="html">
+        <source>Checkbox</source>
+        <target>Case à cocher</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.phone" datatype="html">
+        <source>Phone</source>
+        <target>Téléphone</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.file" datatype="html">
+        <source>File</source>
+        <target>Fichier</target>
+      </trans-unit>
+      <trans-unit id="event.fieldType.options" datatype="html">
+        <source>Options</source>
+        <target>Liste de choix</target>
+      </trans-unit>
+      <trans-unit id="event.configure.memberOnly" datatype="html">
+        <source>Member Only</source>
+        <target>Réservé aux adhérents</target>
+      </trans-unit>
+      <trans-unit id="event.configure.tickets" datatype="html">
+        <source>All tickets</source>
+        <target>Tous les billets</target>
+      </trans-unit>
+      <trans-unit id="event.paymentType.creditCard" datatype="html">
+        <source>Credit card (single payment)</source>
+        <target>Carte bancaire (paiement en une fois)</target>
+      </trans-unit>
+      <trans-unit id="event.paymentType.creditCardX" datatype="html">
+        <source>Credit card (installments)</source>
+        <target>Carte bancaire (paiement en plusieurs fois)</target>
+      </trans-unit>
+      <trans-unit id="event.paymentType.bankTransfer" datatype="html">
+        <source>Bank transfer</source>
+        <target>Virement bancaire</target>
+      </trans-unit>
+      <trans-unit id="event.paymentType.check" datatype="html">
+        <source>Check</source>
+        <target>Chèque</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.payment" datatype="html">
+        <source>Payment</source>
+        <target>Paiement</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.paymentHint" datatype="html">
+        <source>Payment methods offered at registration. At least one is required when a ticket is not free.</source>
+        <target>Moyens de paiement proposés à l'inscription. Au moins un est nécessaire si un billet est payant.</target>
+      </trans-unit>
+      <trans-unit id="event.new.step.paymentMethods" datatype="html">
+        <source>Payment methods</source>
+        <target>Moyens de paiement</target>
+      </trans-unit>
+      <trans-unit id="event.form.paymentType" datatype="html">
+        <source>Payment type</source>
+        <target>Type de paiement</target>
+      </trans-unit>
+      <trans-unit id="event.form.paymentTitle" datatype="html">
+        <source>Label shown at registration</source>
+        <target>Libellé affiché à l'inscription</target>
+      </trans-unit>
+      <trans-unit id="event.form.paymentPeriods" datatype="html">
+        <source>Installments</source>
+        <target>Échéances</target>
+      </trans-unit>
+      <trans-unit id="event.form.paymentPeriodsHint" datatype="html">
+        <source>The first installment is charged at registration.</source>
+        <target>La première échéance est prélevée à l'inscription.</target>
+      </trans-unit>
+      <trans-unit id="event.form.paymentPeriodDate" datatype="html">
+        <source>Date</source>
+        <target>Date</target>
+      </trans-unit>
+      <trans-unit id="event.new.payment.required" datatype="html">
+        <source>At least one payment method is required because some tickets are not free.</source>
+        <target>Au moins un moyen de paiement est nécessaire car certains billets sont payants.</target>
+      </trans-unit>
+      <trans-unit id="event.new.payment.installments" datatype="html">
+        <source>A payment in installments needs at least <x id="count" equiv-text="MIN_INSTALLMENTS"/> installment dates.</source>
+        <target>Un paiement en plusieurs fois nécessite au moins <x id="count" equiv-text="MIN_INSTALLMENTS"/> échéances.</target>
+      </trans-unit>
+      <trans-unit id="event.new.payment.installmentsCount" datatype="html">
+        <source>(<x id="INTERPOLATION" equiv-text="{{ item.options?.periods?.length ?? 0 }}"/> installments)</source>
+        <target>(<x id="INTERPOLATION" equiv-text="{{ item.options?.periods?.length ?? 0 }}"/> échéances)</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, effect, inject, TemplateRef, viewChild } from '@angular/core';
+import { AfterViewInit, Component, effect, inject, signal, TemplateRef, viewChild } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { FormGroup, FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { Dispatcher } from '@ngrx/signals/events';
@@ -11,6 +12,15 @@ import {
 } from '../../../../stores/event/events/configure';
 import { toDate, toInput } from '../../../../utils/date';
 import { FieldType } from '../../../../components/ui/field-type/field-type';
+import type { PaymentMethodType } from '../../../../models/event/event';
+import {
+  checkPaymentMethods,
+  fromPaymentMethodsModel,
+  PaymentMethodModel,
+  paymentMethodsFields,
+  paymentTypeLabel,
+  toPaymentMethodsModel,
+} from '../payment-methods';
 
 type EventModel = {
   title: string;
@@ -23,11 +33,12 @@ type EventModel = {
   tickets: any[];
   participant_fields: any[];
   sessions: any[];
+  payment_methods: PaymentMethodModel[];
 };
 
 @Component({
   selector: 'app-configure',
-  imports: [Page, FormlyForm, FormsModule, MatButtonModule, AmountPipe, FieldType],
+  imports: [Page, FormlyForm, FormsModule, MatButtonModule, AmountPipe, DatePipe, FieldType],
   providers: [eventEventConfigureStore],
   templateUrl: './configure.html',
   styleUrl: './configure.css',
@@ -38,6 +49,10 @@ export class Configure implements AfterViewInit {
   public readonly ticketTpl = viewChild<TemplateRef<any>>('ticketItemTpl');
   public readonly fieldTpl = viewChild<TemplateRef<any>>('fieldItemTpl');
   public readonly sessionTpl = viewChild<TemplateRef<any>>('sessionItemTpl');
+  public readonly paymentTpl = viewChild.required<TemplateRef<unknown>>('paymentItemTpl');
+  public readonly periodTpl = viewChild.required<TemplateRef<unknown>>('periodItemTpl');
+  /** Payment tab problem found on submit (see checkPaymentMethods). */
+  public readonly paymentError = signal<string | null>(null);
   public readonly form = new FormGroup({});
   public fields: FormlyFieldConfig[] = [];
   public model: EventModel = {
@@ -51,6 +66,7 @@ export class Configure implements AfterViewInit {
     tickets: [],
     participant_fields: [],
     sessions: [],
+    payment_methods: [],
   };
 
   constructor() {
@@ -82,6 +98,7 @@ export class Configure implements AfterViewInit {
               session_end: toInput(session.session_end),
             }))
           : [],
+        payment_methods: toPaymentMethodsModel(item.payment_methods),
       };
     });
   }
@@ -297,6 +314,10 @@ export class Configure implements AfterViewInit {
               },
             ],
           },
+          {
+            props: { label: $localize`:@@event.new.step.payment:Payment` },
+            fieldGroup: paymentMethodsFields({ item: this.paymentTpl(), period: this.periodTpl() }),
+          },
         ],
       },
     ];
@@ -304,7 +325,8 @@ export class Configure implements AfterViewInit {
 
   public onSubmit(event: Event): void {
     event.preventDefault();
-    if (this.form.valid) {
+    this.paymentError.set(checkPaymentMethods(this.model.payment_methods, this.model.tickets));
+    if (this.form.valid && !this.paymentError()) {
       const data = {
         ...this.model,
         event_start: toDate(this.model.event_start),
@@ -322,6 +344,7 @@ export class Configure implements AfterViewInit {
           ...session,
           id: session.id.startsWith('new-') ? undefined : session.id,
         })),
+        payment_methods: fromPaymentMethodsModel(this.model.payment_methods),
         participant_fields: (this.model.participant_fields || []).map((field, index) => ({
           ...field,
           id: field.id.startsWith('new-') ? undefined : field.id,
@@ -330,6 +353,10 @@ export class Configure implements AfterViewInit {
       };
       this.dispatcher.dispatch(eventEventConfigureEvents.save({ data }));
     }
+  }
+
+  public paymentTypeLabel(type: PaymentMethodType): string {
+    return paymentTypeLabel(type);
   }
 
   public getTicketNames(tickets: string[]): string {
