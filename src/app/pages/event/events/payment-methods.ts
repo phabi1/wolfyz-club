@@ -13,6 +13,8 @@ export type PaymentMethodModel = {
   title: string;
   type: PaymentMethodType;
   options?: { periods?: { id: string; date: string }[] };
+  /** Type when loaded from the API: a method whose type changes gets a new id. */
+  saved_type?: PaymentMethodType;
 };
 
 /** Minimum number of installments of a "credit_card_x" payment method. */
@@ -103,8 +105,23 @@ export function paymentMethodsFields(templates: {
   ];
 }
 
+/** Today as YYYY-MM-DD (local time), the format of the installment dates. */
+export function today(): string {
+  const now = new Date();
+  const month = `${now.getMonth() + 1}`.padStart(2, '0');
+  const day = `${now.getDate()}`.padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function distinctDates(method: PaymentMethodModel): string[] {
+  const dates = (method.options?.periods ?? []).map((period) => period.date).filter(Boolean);
+  return [...new Set(dates)].sort();
+}
+
 /**
- * Problem of the payment methods, null when they are fine.
+ * Problem that prevents saving the payment methods, null when there is none.
+ * `requireForPaidTickets`: at least one method when a ticket is not free
+ * (new events; existing events without methods keep paying by credit card).
  *
  * Not done with formly validators: the collection dialog can only be saved
  * when the whole form is valid, so a form-level rule would block the edition
@@ -113,20 +130,54 @@ export function paymentMethodsFields(templates: {
 export function checkPaymentMethods(
   methods: PaymentMethodModel[],
   tickets: { amount?: number | null }[],
+  { requireForPaidTickets }: { requireForPaidTickets: boolean },
 ): string | null {
   const hasPaidTicket = tickets.some((ticket) => (ticket.amount ?? 0) > 0);
-  if (hasPaidTicket && !methods.length) {
+  if (requireForPaidTickets && hasPaidTicket && !methods.length) {
     return $localize`:@@event.new.payment.required:At least one payment method is required because some tickets are not free.`;
   }
   const tooFewInstallments = methods.some(
-    (method) =>
-      method.type === 'credit_card_x' &&
-      (method.options?.periods ?? []).filter((period) => period.date).length < MIN_INSTALLMENTS,
+    (method) => method.type === 'credit_card_x' && distinctDates(method).length < MIN_INSTALLMENTS,
   );
   if (tooFewInstallments) {
     return $localize`:@@event.new.payment.installments:A payment in installments needs at least ${MIN_INSTALLMENTS}:count: installment dates.`;
   }
   return null;
+}
+
+/**
+ * Things to know before saving that do not prevent it: installment dates
+ * already passed are dropped at registration (the first one is charged at
+ * registration whatever its date).
+ */
+export function paymentMethodsWarnings(
+  methods: PaymentMethodModel[],
+  tickets: { amount?: number | null }[],
+  now: string = today(),
+): string[] {
+  const warnings: string[] = [];
+  const hasPaidTicket = tickets.some((ticket) => (ticket.amount ?? 0) > 0);
+  if (hasPaidTicket && !methods.length) {
+    warnings.push(
+      $localize`:@@event.payment.warning.none:Without payment method, registrations are paid by credit card.`,
+    );
+  }
+  for (const method of methods) {
+    if (method.type !== 'credit_card_x') {
+      continue;
+    }
+    const dates = distinctDates(method);
+    const passed = dates.slice(1).filter((date) => date <= now).length;
+    if (dates.length >= MIN_INSTALLMENTS && passed > 0) {
+      const count = dates.length - passed;
+      warnings.push(
+        count < MIN_INSTALLMENTS
+          ? $localize`:@@event.payment.warning.single:"${method.title}:title:": the installment dates are passed, it will be paid at once.`
+          : $localize`:@@event.payment.warning.passed:"${method.title}:title:": passed installment dates are ignored, ${count}:count: installments left.`,
+      );
+    }
+  }
+  return warnings;
 }
 
 /** API format → form model. */
@@ -135,6 +186,7 @@ export function toPaymentMethodsModel(methods: PaymentMethod[] | undefined): Pay
     id: method.id,
     title: method.title,
     type: method.type,
+    saved_type: method.type,
     options: {
       periods: (method.options?.periods ?? []).map((date, index) => ({
         id: `${method.id}-${index}`,
@@ -146,21 +198,21 @@ export function toPaymentMethodsModel(methods: PaymentMethod[] | undefined): Pay
 
 /**
  * Form model → API format. Existing methods keep their id (a registration
- * form already open sends it back), new ones ("new-…" from the collection)
- * get a free "<type>_<n>" one.
+ * form already open sends it back). New methods ("new-…" from the
+ * collection) and methods whose type changed get a new random id, so that an
+ * id is never given to another method.
  */
 export function fromPaymentMethodsModel(methods: PaymentMethodModel[]): PaymentMethod[] {
-  const isNew = (id: string | undefined) => !id || id.startsWith('new-');
-  const used = new Set(methods.filter((method) => !isNew(method.id)).map((method) => method.id));
+  const keepsId = (method: PaymentMethodModel) =>
+    !!method.id && !method.id.startsWith('new-') && method.saved_type === method.type;
+  const used = new Set(methods.filter(keepsId).map((method) => method.id));
 
   return methods.map((method) => {
     let id = method.id;
-    if (isNew(id)) {
-      let n = 1;
-      while (used.has(`${method.type}_${n}`)) {
-        n++;
-      }
-      id = `${method.type}_${n}`;
+    if (!keepsId(method)) {
+      do {
+        id = `${method.type}_${Math.random().toString(36).slice(2, 8)}`;
+      } while (used.has(id));
       used.add(id);
     }
 
@@ -169,14 +221,7 @@ export function fromPaymentMethodsModel(methods: PaymentMethodModel[]): PaymentM
       title: method.title.trim(),
       type: method.type,
       ...(method.type === 'credit_card_x'
-        ? {
-            options: {
-              periods: (method.options?.periods ?? [])
-                .map((period) => period.date)
-                .filter(Boolean)
-                .sort(),
-            },
-          }
+        ? { options: { periods: distinctDates(method) } }
         : {}),
     };
   });

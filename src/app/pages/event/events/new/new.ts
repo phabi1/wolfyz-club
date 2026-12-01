@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal, TemplateRef, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { FormlyFieldConfig, FormlyForm } from '@ngx-formly/core';
 import { forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
@@ -17,6 +18,7 @@ import {
   fromPaymentMethodsModel,
   PaymentMethodModel,
   paymentMethodsFields,
+  paymentMethodsWarnings,
   paymentTypeLabel,
 } from '../payment-methods';
 
@@ -54,12 +56,21 @@ type EventModel = {
 
 @Component({
   selector: 'app-pages-event-events-new',
-  imports: [Page, FormlyForm, ReactiveFormsModule, AmountPipe, DatePipe, FieldType],
+  imports: [
+    Page,
+    FormlyForm,
+    ReactiveFormsModule,
+    MatSnackBarModule,
+    AmountPipe,
+    DatePipe,
+    FieldType,
+  ],
   templateUrl: './new.html',
   styleUrl: './new.css',
 })
 export class New implements OnInit {
   private readonly router = inject(Router);
+  private readonly snackBar = inject(MatSnackBar);
   private readonly eventService = inject(EventService);
   private readonly sessionService = inject(SessionService);
   private readonly ticketService = inject(TicketService);
@@ -74,8 +85,8 @@ export class New implements OnInit {
 
   readonly saving = signal(false);
   readonly error = signal(false);
-  /** Payment step problem found on submit (see checkPaymentMethods). */
-  readonly paymentError = signal<string | null>(null);
+  /** Problem found on submit that the form validation does not cover. */
+  readonly submitError = signal<string | null>(null);
 
   readonly form = new FormGroup({});
   fields: FormlyFieldConfig[] = [];
@@ -103,8 +114,12 @@ export class New implements OnInit {
       return;
     }
 
-    this.paymentError.set(checkPaymentMethods(this.model.payment_methods, this.model.tickets));
-    if (this.paymentError()) {
+    this.submitError.set(
+      checkPaymentMethods(this.model.payment_methods, this.model.tickets, {
+        requireForPaidTickets: true,
+      }) ?? this.checkParticipantFields(),
+    );
+    if (this.submitError()) {
       return;
     }
 
@@ -113,6 +128,9 @@ export class New implements OnInit {
     this.updateSubmitState();
 
     const model = this.model;
+    // Set once the event exists: a later failure must not let the user
+    // create it again.
+    let createdId: number | null = null;
     this.eventService
       .create({
         title: model.title.trim(),
@@ -124,6 +142,7 @@ export class New implements OnInit {
         payment_methods: fromPaymentMethodsModel(this.model.payment_methods),
       } as Omit<Event, 'id'>)
       .pipe(
+        tap((event) => (createdId = event.id)),
         switchMap((event) =>
           forkJoin([this.createSessions(event.id), this.createTickets(event.id)]).pipe(
             switchMap(([, ticketIds]) => this.createParticipantFields(event.id, ticketIds)),
@@ -134,11 +153,27 @@ export class New implements OnInit {
       .subscribe({
         next: (event) => this.router.navigate(['/event/events', event.id]),
         error: () => {
+          if (createdId) {
+            this.snackBar.open(
+              $localize`:@@event.new.partialFailure:The event was created but some of its items could not be saved: check them here.`,
+              $localize`:@@common.button.close:Close`,
+              { duration: 10000 },
+            );
+            this.router.navigate(['/event/events', createdId, 'configure']);
+            return;
+          }
           this.saving.set(false);
           this.error.set(true);
           this.updateSubmitState();
         },
       });
+  }
+
+  get paymentWarnings(): string[] {
+    // The "no payment method" warning is an error on creation.
+    return this.model.payment_methods.length
+      ? paymentMethodsWarnings(this.model.payment_methods, this.model.tickets)
+      : [];
   }
 
   paymentTypeLabel(type: PaymentMethodType): string {
@@ -150,6 +185,20 @@ export class New implements OnInit {
       .map((id) => this.model.tickets.find((ticket) => ticket.id === id)?.title)
       .filter(Boolean)
       .join(', ');
+  }
+
+  /**
+   * A field limited to tickets that were all deleted would be asked for
+   * every ticket (no ticket means all of them).
+   */
+  private checkParticipantFields(): string | null {
+    const ticketIds = new Set(this.model.tickets.map((ticket) => ticket.id));
+    const orphan = this.model.participant_fields.find(
+      (field) => field.tickets?.length && !field.tickets.some((id) => ticketIds.has(id)),
+    );
+    return orphan
+      ? $localize`:@@event.new.orphanField:The field "${orphan.label}:label:" is limited to tickets that no longer exist: choose its tickets again.`
+      : null;
   }
 
   private createSessions(eventId: number): Observable<unknown> {

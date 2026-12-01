@@ -82,7 +82,8 @@ export class Collection extends FieldArrayType<FieldArrayTypeConfig<CollectionPr
   }
 
   editItem(index: number): void {
-    const value = this.formControl.value?.[index];
+    // The model, not the control value: it also holds hidden fields.
+    const value = this.model?.[index];
     if (value === undefined) {
       return;
     }
@@ -156,9 +157,10 @@ export class Collection extends FieldArrayType<FieldArrayTypeConfig<CollectionPr
       if (mode === 'add') {
         this.remove(index);
       } else if (this.backupItem !== null) {
-        const current = Array.isArray(this.formControl.value) ? [...this.formControl.value] : [];
-        current[index] = this.backupItem;
-        this.formControl.setValue(current);
+        // Rebuilt from the backup rather than setValue(): a nested array
+        // (e.g. installments) may have changed length, which setValue refuses.
+        this.remove(index, { markAsDirty: false });
+        this.add(index, this.backupItem, { markAsDirty: false });
       }
     }
 

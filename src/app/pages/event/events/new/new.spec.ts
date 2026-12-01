@@ -83,12 +83,12 @@ describe('New', () => {
     const created = http.expectOne({ method: 'POST', url: 'http://api.test/event/events' });
     expect(created.request.body.payment_methods).toEqual([
       {
-        id: 'credit_card_x_1',
+        id: expect.stringMatching(/^credit_card_x_[a-z0-9]+$/),
         title: 'En 3 fois',
         type: 'credit_card_x',
         options: { periods: ['2026-12-01', '2027-01-01', '2027-02-01'] },
       },
-      { id: 'check_1', title: 'Chèque', type: 'check' },
+      { id: expect.stringMatching(/^check_[a-z0-9]+$/), title: 'Chèque', type: 'check' },
     ]);
     created.flush({ id: 7 });
     http
@@ -119,7 +119,7 @@ describe('New', () => {
 
     component.onSubmit();
 
-    expect(component.paymentError()).toBeTruthy();
+    expect(component.submitError()).toBeTruthy();
     http.expectNone({ method: 'POST', url: 'http://api.test/event/events' });
   });
 
@@ -142,7 +142,55 @@ describe('New', () => {
 
     component.onSubmit();
 
-    expect(component.paymentError()).toBeTruthy();
+    expect(component.submitError()).toBeTruthy();
     http.expectNone({ method: 'POST', url: 'http://api.test/event/events' });
+  });
+
+  it('should refuse a field limited to tickets that were all deleted', async () => {
+    component.model = {
+      ...component.model,
+      title: 'Stage',
+      event_start: '2026-12-10T10:00',
+      event_end: '2026-12-10T18:00',
+      tickets: [{ id: 'new-2', title: 'Enfant', amount: 0, participant_max: null, member_only: false }],
+      participant_fields: [
+        {
+          id: 'new-3',
+          type: 'text',
+          label: 'Taille',
+          required: true,
+          description: '',
+          tickets: ['new-1'],
+          options: '',
+        },
+      ],
+    };
+    await render();
+
+    component.onSubmit();
+
+    expect(component.submitError()).toContain('Taille');
+    http.expectNone({ method: 'POST', url: 'http://api.test/event/events' });
+  });
+
+  it('should open the configure page when the event was created but not its items', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    component.model = {
+      ...component.model,
+      title: 'Stage',
+      event_start: '2026-12-10T10:00',
+      event_end: '2026-12-10T18:00',
+      tickets: [{ id: 'new-1', title: 'Enfant', amount: 0, participant_max: null, member_only: false }],
+    };
+    await render();
+
+    component.onSubmit();
+    http.expectOne({ method: 'POST', url: 'http://api.test/event/events' }).flush({ id: 7 });
+    http
+      .expectOne({ method: 'POST', url: 'http://api.test/event/events/7/tickets' })
+      .flush({}, { status: 500, statusText: 'Server Error' });
+
+    expect(navigate).toHaveBeenCalledWith(['/event/events', 7, 'configure']);
+    expect(component.saving()).toBe(true);
   });
 });

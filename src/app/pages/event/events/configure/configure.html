@@ -8,6 +8,9 @@
   >
     <form (ngSubmit)="onSubmit($event)">
       <formly-form [form]="form" [fields]="fields" [model]="model"></formly-form>
+      @for (warning of paymentWarnings; track warning) {
+        <p class="text-amber-700">{{ warning }}</p>
+      }
       @if (paymentError(); as message) {
         <p class="text-red-600">{{ message }}</p>
       }

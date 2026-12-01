@@ -2551,6 +2551,26 @@
         <source>(<x id="INTERPOLATION" equiv-text="{{ item.options?.periods?.length ?? 0 }}"/> installments)</source>
         <target>(<x id="INTERPOLATION" equiv-text="{{ item.options?.periods?.length ?? 0 }}"/> échéances)</target>
       </trans-unit>
+      <trans-unit id="event.payment.warning.none" datatype="html">
+        <source>Without payment method, registrations are paid by credit card.</source>
+        <target>Sans moyen de paiement, les inscriptions sont payées par carte bancaire.</target>
+      </trans-unit>
+      <trans-unit id="event.payment.warning.single" datatype="html">
+        <source>&quot;<x id="title" equiv-text="method.title"/>&quot;: the installment dates are passed, it will be paid at once.</source>
+        <target>« <x id="title" equiv-text="method.title"/> » : les dates d'échéance sont passées, il sera payé en une seule fois.</target>
+      </trans-unit>
+      <trans-unit id="event.payment.warning.passed" datatype="html">
+        <source>&quot;<x id="title" equiv-text="method.title"/>&quot;: passed installment dates are ignored, <x id="count" equiv-text="count"/> installments left.</source>
+        <target>« <x id="title" equiv-text="method.title"/> » : les dates d'échéance passées sont ignorées, il reste <x id="count" equiv-text="count"/> échéances.</target>
+      </trans-unit>
+      <trans-unit id="event.new.partialFailure" datatype="html">
+        <source>The event was created but some of its items could not be saved: check them here.</source>
+        <target>L'évènement a été créé mais certains éléments n'ont pas pu être enregistrés : vérifiez-les ici.</target>
+      </trans-unit>
+      <trans-unit id="event.new.orphanField" datatype="html">
+        <source>The field &quot;<x id="label" equiv-text="orphan.label"/>&quot; is limited to tickets that no longer exist: choose its tickets again.</source>
+        <target>Le champ « <x id="label" equiv-text="orphan.label"/> » est limité à des billets qui n'existent plus : choisissez à nouveau ses billets.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

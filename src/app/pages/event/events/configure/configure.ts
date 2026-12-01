@@ -18,6 +18,7 @@ import {
   fromPaymentMethodsModel,
   PaymentMethodModel,
   paymentMethodsFields,
+  paymentMethodsWarnings,
   paymentTypeLabel,
   toPaymentMethodsModel,
 } from '../payment-methods';
@@ -325,7 +326,13 @@ export class Configure implements AfterViewInit {
 
   public onSubmit(event: Event): void {
     event.preventDefault();
-    this.paymentError.set(checkPaymentMethods(this.model.payment_methods, this.model.tickets));
+    // Not required here: events created before the payment methods have
+    // none and keep paying by credit card (warning shown instead).
+    this.paymentError.set(
+      checkPaymentMethods(this.model.payment_methods, this.model.tickets, {
+        requireForPaidTickets: false,
+      }),
+    );
     if (this.form.valid && !this.paymentError()) {
       const data = {
         ...this.model,
@@ -353,6 +360,10 @@ export class Configure implements AfterViewInit {
       };
       this.dispatcher.dispatch(eventEventConfigureEvents.save({ data }));
     }
+  }
+
+  public get paymentWarnings(): string[] {
+    return paymentMethodsWarnings(this.model.payment_methods, this.model.tickets);
   }
 
   public paymentTypeLabel(type: PaymentMethodType): string {

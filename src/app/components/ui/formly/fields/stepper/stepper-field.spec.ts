@@ -39,10 +39,13 @@ describe('StepperFieldType', () => {
     Array.from(fixture.nativeElement.querySelectorAll('mat-step-header')) as HTMLElement[];
   const selectedIndex = () =>
     headers().findIndex((header) => header.getAttribute('aria-selected') === 'true');
+  // Buttons of the current step only (all the steps are in the DOM).
   const button = (text: string) =>
-    (Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[]).find(
-      (b) => b.textContent?.trim() === text && b.offsetParent !== undefined,
-    );
+    (
+      Array.from(
+        fixture.nativeElement.querySelectorAll('.mat-horizontal-stepper-content-current button'),
+      ) as HTMLButtonElement[]
+    ).find((b) => b.textContent?.trim() === text);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -76,5 +79,7 @@ describe('StepperFieldType', () => {
     await fixture.whenStable();
 
     expect(selectedIndex()).toBe(1);
+    expect(button('Next')).toBeUndefined();
+    expect(button('Create')).toBeTruthy();
   });
 });
