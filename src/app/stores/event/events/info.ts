@@ -25,8 +25,12 @@ export type EventParticipant = {
     title?: string;
   };
   checkout?: {
+    id?: number;
     status?: string;
+    amount?: number;
     created_at?: string;
+    /** payment_method: chosen at registration (events with payment methods). */
+    meta?: { payment_method?: { id: string; type: string; title: string } } | null;
   };
   payer?: {
     firstname?: string;

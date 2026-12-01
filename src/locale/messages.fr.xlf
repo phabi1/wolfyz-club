@@ -2571,6 +2571,46 @@
         <source>The field &quot;<x id="label" equiv-text="orphan.label"/>&quot; is limited to tickets that no longer exist: choose its tickets again.</source>
         <target>Le champ « <x id="label" equiv-text="orphan.label"/> » est limité à des billets qui n'existent plus : choisissez à nouveau ses billets.</target>
       </trans-unit>
+      <trans-unit id="event.checkout.payment" datatype="html">
+        <source>Payment</source>
+        <target>Paiement</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.amount" datatype="html">
+        <source>Amount</source>
+        <target>Montant</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.paymentMethod" datatype="html">
+        <source>Payment method</source>
+        <target>Moyen de paiement</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.reference" datatype="html">
+        <source>Reference</source>
+        <target>Référence</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.markAsPaid.button" datatype="html">
+        <source>Mark as paid</source>
+        <target>Marquer comme payé</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.markAsPaid.title" datatype="html">
+        <source>Mark as paid</source>
+        <target>Marquer comme payé</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.markAsPaid.confirm" datatype="html">
+        <source>Mark as paid</source>
+        <target>Marquer comme payé</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.markAsPaid.done" datatype="html">
+        <source>The registration is marked as paid.</source>
+        <target>L'inscription est marquée comme payée.</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.markAsPaid.failed" datatype="html">
+        <source>The registration could not be marked as paid.</source>
+        <target>L'inscription n'a pas pu être marquée comme payée.</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.markAsPaid.message" datatype="html">
+        <source>Mark the registration EVT-<x id="reference" equiv-text="checkoutId"/> of <x id="payer" equiv-text="payer"/> as paid? Every participant of this registration is concerned.</source>
+        <target>Marquer l'inscription EVT-<x id="reference" equiv-text="checkoutId"/> de <x id="payer" equiv-text="payer"/> comme payée ? Tous les participants de cette inscription sont concernés.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
