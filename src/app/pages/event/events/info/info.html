@@ -42,6 +42,40 @@
         }
       </section>
 
+      @if (participant.checkout; as checkout) {
+        <section class="block">
+          <h2 class="block-title" i18n="@@event.checkout.payment">Payment</h2>
+          <app-ui-details>
+            <ng-template appUiDetailItem label="Amount" i18n-label="@@event.checkout.amount">
+              {{ checkout.amount ?? 0 | amount }}
+            </ng-template>
+            <ng-template
+              appUiDetailItem
+              label="Payment method"
+              i18n-label="@@event.checkout.paymentMethod"
+            >
+              {{ checkout.meta?.payment_method?.title | notProvided }}
+            </ng-template>
+            <ng-template appUiDetailItem label="Reference" i18n-label="@@event.checkout.reference">
+              EVT-{{ checkout.id }}
+            </ng-template>
+          </app-ui-details>
+          @if (canMarkAsPaid()) {
+            <div class="mt-2">
+              <button
+                type="button"
+                mat-flat-button
+                [disabled]="markingAsPaid()"
+                (click)="markAsPaid()"
+                i18n="@@event.checkout.markAsPaid.button"
+              >
+                Mark as paid
+              </button>
+            </div>
+          }
+        </section>
+      }
+
       <section class="block">
         <h2 class="block-title">Payer</h2>
         <app-ui-details>

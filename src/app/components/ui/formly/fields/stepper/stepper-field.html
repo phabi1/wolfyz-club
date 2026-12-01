@@ -1,0 +1,36 @@
+<mat-stepper
+  [linear]="props.linear"
+  [orientation]="props.orientation ?? 'horizontal'"
+  class="formly-stepper"
+>
+  @for (step of steps; track step; let first = $first; let last = $last) {
+    <mat-step [completed]="isValid(step)" [label]="step.props?.label ?? ''">
+      @if (step.props?.description) {
+        <p class="mb-4 text-sm text-slate-500">{{ step.props?.description }}</p>
+      }
+
+      <formly-field [field]="step"></formly-field>
+
+      <div class="mt-6 flex justify-between gap-2">
+        <div>
+          @if (!first) {
+            <button type="button" mat-button (click)="previous()">
+              {{ props.previousText }}
+            </button>
+          }
+        </div>
+        <div>
+          @if (!last) {
+            <button type="button" mat-flat-button (click)="next(step)">
+              {{ props.nextText }}
+            </button>
+          } @else if (props.submitText) {
+            <button type="submit" mat-flat-button [disabled]="form.invalid || props.submitDisabled">
+              {{ props.submitText }}
+            </button>
+          }
+        </div>
+      </div>
+    </mat-step>
+  }
+</mat-stepper>

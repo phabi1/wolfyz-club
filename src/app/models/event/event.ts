@@ -3,6 +3,19 @@ import { ParticipantField, toParticipantField } from './participant-field';
 import { Session, toSession } from './session';
 import { Ticket, toTicket } from './ticket';
 
+export type PaymentMethodType = 'credit_card' | 'credit_card_x' | 'bank_transfer' | 'check';
+
+/** Payment method offered at registration (same format as the membership campaigns). */
+export type PaymentMethod = {
+  id: string;
+  title: string;
+  type: PaymentMethodType;
+  options?: {
+    /** credit_card_x: installment dates (YYYY-MM-DD), the first one is charged at registration. */
+    periods?: string[];
+  };
+};
+
 export type Event = {
   id: number;
   title: string;
@@ -16,6 +29,7 @@ export type Event = {
   tickets?: Ticket[];
   participant_fields?: ParticipantField[];
   sessions?: Session[];
+  payment_methods?: PaymentMethod[];
 };
 
 export function createEmptyEvent(): Event {
@@ -32,6 +46,7 @@ export function createEmptyEvent(): Event {
     tickets: [],
     participant_fields: [],
     sessions: [],
+    payment_methods: [],
   };
 }
 
@@ -46,6 +61,7 @@ export function fromEvent(event: Partial<Event>): any {
     event_end: event.event_end ? toTimestamp(event.event_end) : undefined,
     registration_start: event.registration_start ? toTimestamp(event.registration_start) : null,
     registration_end: event.registration_end ? toTimestamp(event.registration_end) : null,
+    payment_methods: event.payment_methods,
   };
 }
 
@@ -65,5 +81,6 @@ export function toEvent(data: any): Event {
       toParticipantField(field),
     ),
     sessions: (data.sessions ?? []).map((session: any) => toSession(session)),
+    payment_methods: data.payment_methods ?? [],
   };
 }
