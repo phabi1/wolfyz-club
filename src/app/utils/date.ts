@@ -81,14 +81,15 @@ export function toDate(value: Date | number | string): Date {
   return new Date(0);
 }
 
+/** Formats a date for an `<input type="datetime-local">` (YYYY-MM-DDTHH:mm, local time) */
 export function toInput(date: Date | string): string {
   const d = typeof date === 'string' ? new Date(date) : date;
   const year = d.getFullYear();
   const month = (d.getMonth() + 1).toString().padStart(2, '0');
   const day = d.getDate().toString().padStart(2, '0');
+  const hours = d.getHours().toString().padStart(2, '0');
   const minutes = d.getMinutes().toString().padStart(2, '0');
-  const seconds = d.getSeconds().toString().padStart(2, '0');
-  return `${year}-${month}-${day} ${minutes}:${seconds}`;
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 /** Age in whole years at the reference date (today by default), null when unknown */
 export function ageAt(

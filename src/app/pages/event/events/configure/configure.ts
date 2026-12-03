@@ -133,9 +133,13 @@ export class Configure implements AfterViewInit {
                   {
                     key: 'event_start',
                     type: 'input',
-                    props: { label: 'Start Date', required: true },
+                    props: { type: 'datetime-local', label: 'Start Date', required: true },
                   },
-                  { key: 'event_end', type: 'input', props: { label: 'End Date', required: true } },
+                  {
+                    key: 'event_end',
+                    type: 'input',
+                    props: { type: 'datetime-local', label: 'End Date', required: true },
+                  },
                 ],
               },
               {
@@ -150,12 +154,12 @@ export class Configure implements AfterViewInit {
                   {
                     key: 'registration_start',
                     type: 'input',
-                    props: { label: 'Registration Start Date', required: true },
+                    props: { type: 'datetime-local', label: 'Registration Start Date', required: true },
                   },
                   {
                     key: 'registration_end',
                     type: 'input',
-                    props: { label: 'Registration End Date', required: true },
+                    props: { type: 'datetime-local', label: 'Registration End Date', required: true },
                   },
                 ],
                 hideExpression: (model) => !model.registratable,
@@ -181,12 +185,12 @@ export class Configure implements AfterViewInit {
                     {
                       key: 'session_start',
                       type: 'input',
-                      props: { type: 'datepicker', label: 'Start Date', required: true },
+                      props: { type: 'datetime-local', label: 'Start Date', required: true },
                     },
                     {
                       key: 'session_end',
                       type: 'input',
-                      props: { type: 'datepicker', label: 'End Date', required: true },
+                      props: { type: 'datetime-local', label: 'End Date', required: true },
                     },
                   ],
                 },
