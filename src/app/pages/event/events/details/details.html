@@ -60,6 +60,17 @@
 
     <div class="participants">
       <div class="participants-toolbar">
+        @if (hasAttendanceList()) {
+          <button
+            mat-stroked-button
+            type="button"
+            [disabled]="downloading()"
+            (click)="downloadAttendanceList()"
+            i18n="@@event.details.attendanceList"
+          >
+            Attendance list
+          </button>
+        }
         <a mat-stroked-button routerLink="import" i18n="@@event.details.import">Import</a>
       </div>
 

@@ -2855,6 +2855,14 @@
         <source>Type</source>
         <target>Type</target>
       </trans-unit>
+      <trans-unit id="event.details.attendanceList" datatype="html">
+        <source>Attendance list</source>
+        <target>Liste de présence</target>
+      </trans-unit>
+      <trans-unit id="event.details.attendanceList.failed" datatype="html">
+        <source>The attendance list could not be downloaded.</source>
+        <target>La liste de présence n'a pas pu être téléchargée.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

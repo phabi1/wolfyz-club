@@ -139,6 +139,28 @@ export class ParticipantService {
     );
   }
 
+  /** Downloads the attendance list of the event (PDF). */
+  public downloadAttendanceList(eventId: number): Observable<void> {
+    return this.httpClient
+      .get(`${this.endpoint}/event/events/${eventId}/participants/print`, {
+        observe: 'response',
+        responseType: 'blob',
+      })
+      .pipe(
+        map((res) => {
+          const name =
+            /filename="?([^";]+)"?/.exec(res.headers.get('Content-Disposition') ?? '')?.[1] ??
+            `event_${eventId}.pdf`;
+          const url = window.URL.createObjectURL(res.body!);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = name;
+          a.click();
+          window.URL.revokeObjectURL(url);
+        }),
+      );
+  }
+
   private serialize(data: Partial<Ticket>): any {
     return {
       ...data,
