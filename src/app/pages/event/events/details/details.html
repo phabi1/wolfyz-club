@@ -53,14 +53,20 @@
       </div>
     </div>
 
-    <app-ui-datagrid
-      [columns]="participantColums"
-      [rows]="store.participants()"
-      [total]="store.totalParticipants()"
-      [currentPage]="1"
-      [pageSize]="200"
-      (rowClick)="onRowClick($event)"
-    ></app-ui-datagrid>
+    <div class="participants">
+      <div class="participants-toolbar">
+        <a mat-stroked-button routerLink="import" i18n="@@event.details.import">Import</a>
+      </div>
+
+      <app-ui-datagrid
+        [columns]="participantColums"
+        [rows]="store.participants()"
+        [total]="store.totalParticipants()"
+        [currentPage]="1"
+        [pageSize]="200"
+        (rowClick)="onRowClick($event)"
+      ></app-ui-datagrid>
+    </div>
   </app-ui-page>
 }
 <router-outlet></router-outlet>

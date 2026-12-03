@@ -1,0 +1,5 @@
+.participants-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.25rem;
+}

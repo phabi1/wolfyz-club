@@ -2611,6 +2611,230 @@
         <source>Mark the registration EVT-<x id="reference" equiv-text="checkoutId"/> of <x id="payer" equiv-text="payer"/> as paid? Every participant of this registration is concerned.</source>
         <target>Marquer l'inscription EVT-<x id="reference" equiv-text="checkoutId"/> de <x id="payer" equiv-text="payer"/> comme payée ? Tous les participants de cette inscription sont concernés.</target>
       </trans-unit>
+      <trans-unit id="event.details.import" datatype="html">
+        <source>Import</source>
+        <target>Importer</target>
+      </trans-unit>
+      <trans-unit id="event.import.title" datatype="html">
+        <source>Import participants</source>
+        <target>Importer des participants</target>
+      </trans-unit>
+      <trans-unit id="event.import.loading" datatype="html">
+        <source>Loading...</source>
+        <target>Chargement...</target>
+      </trans-unit>
+      <trans-unit id="event.import.done" datatype="html">
+        <source>Import done</source>
+        <target>Import terminé</target>
+      </trans-unit>
+      <trans-unit id="event.import.summary.created" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ res.created }}"/> participant(s) imported</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ res.created }}"/> participant(s) importé(s)</target>
+      </trans-unit>
+      <trans-unit id="event.import.summary.duplicates" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ res.duplicates }}"/> already registered, skipped</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ res.duplicates }}"/> déjà inscrit(s), ignoré(s)</target>
+      </trans-unit>
+      <trans-unit id="event.import.summary.errors" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ res.errors }}"/> row(s) with errors</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ res.errors }}"/> ligne(s) en erreur</target>
+      </trans-unit>
+      <trans-unit id="event.import.summary.ignored" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ built()?.ignored }}"/> row(s) left out because of their status</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ built()?.ignored }}"/> ligne(s) écartée(s) à cause de leur statut</target>
+      </trans-unit>
+      <trans-unit id="event.import.backToEvent" datatype="html">
+        <source> Back to the event </source>
+        <target> Retour à l'événement </target>
+      </trans-unit>
+      <trans-unit id="event.import.another" datatype="html">
+        <source>Import another file</source>
+        <target>Importer un autre fichier</target>
+      </trans-unit>
+      <trans-unit id="event.import.step.file" datatype="html">
+        <source>1. File</source>
+        <target>1. Fichier</target>
+      </trans-unit>
+      <trans-unit id="event.import.fileHint" datatype="html">
+        <source> CSV file (for example a HelloAsso export), one participant per line. Participants already registered to the event (same firstname and lastname) are not imported again. </source>
+        <target> Fichier CSV (par exemple un export HelloAsso), un participant par ligne. Les participants déjà inscrits à l'événement (même prénom et même nom) ne sont pas réimportés. </target>
+      </trans-unit>
+      <trans-unit id="event.import.chooseFile" datatype="html">
+        <source> Choose a file </source>
+        <target> Choisir un fichier </target>
+      </trans-unit>
+      <trans-unit id="event.import.lineCount" datatype="html">
+        <source>(<x id="INTERPOLATION" equiv-text="{{ t.rows.length }}"/> lines)</source>
+        <target>(<x id="INTERPOLATION" equiv-text="{{ t.rows.length }}"/> lignes)</target>
+      </trans-unit>
+      <trans-unit id="event.import.step.columns" datatype="html">
+        <source>2. Columns</source>
+        <target>2. Colonnes</target>
+      </trans-unit>
+      <trans-unit id="event.import.columnsHint" datatype="html">
+        <source> Columns recognized are already chosen: check them and complete if needed. </source>
+        <target> Les colonnes reconnues sont déjà choisies : vérifiez-les et complétez si besoin. </target>
+      </trans-unit>
+      <trans-unit id="event.import.col.data" datatype="html">
+        <source>Data</source>
+        <target>Donnée</target>
+      </trans-unit>
+      <trans-unit id="event.import.col.column" datatype="html">
+        <source>Column of the file</source>
+        <target>Colonne du fichier</target>
+      </trans-unit>
+      <trans-unit id="event.import.col.sample" datatype="html">
+        <source>Sample</source>
+        <target>Exemple</target>
+      </trans-unit>
+      <trans-unit id="event.import.notImported" datatype="html">
+        <source>— Not imported —</source>
+        <target>— Non importé —</target>
+      </trans-unit>
+      <trans-unit id="event.import.step.values" datatype="html">
+        <source>3. Tickets and statuses</source>
+        <target>3. Billets et statuts</target>
+      </trans-unit>
+      <trans-unit id="event.import.noTicket" datatype="html">
+        <source>This event has no ticket: create one first.</source>
+        <target>Cet événement n'a pas de billet : créez-en un d'abord.</target>
+      </trans-unit>
+      <trans-unit id="event.import.fixedTicket" datatype="html">
+        <source>Ticket of every participant</source>
+        <target>Billet de tous les participants</target>
+      </trans-unit>
+      <trans-unit id="event.import.statusHint" datatype="html">
+        <source>Order statuses of the file:</source>
+        <target>Statuts de commande du fichier :</target>
+      </trans-unit>
+      <trans-unit id="event.import.paidByDefault" datatype="html">
+        <source>Without status column, registrations are imported as paid.</source>
+        <target>Sans colonne de statut, les inscriptions sont importées comme payées.</target>
+      </trans-unit>
+      <trans-unit id="event.import.step.check" datatype="html">
+        <source>4. Check and import</source>
+        <target>4. Vérifier et importer</target>
+      </trans-unit>
+      <trans-unit id="event.import.missing" datatype="html">
+        <source>To choose:</source>
+        <target>À choisir :</target>
+      </trans-unit>
+      <trans-unit id="event.import.check" datatype="html">
+        <source> Check </source>
+        <target> Vérifier </target>
+      </trans-unit>
+      <trans-unit id="event.import.submit" datatype="html">
+        <source> Import <x id="INTERPOLATION" equiv-text="{{ p.created }}"/> participant(s) </source>
+        <target> Importer <x id="INTERPOLATION" equiv-text="{{ p.created }}"/> participant(s) </target>
+      </trans-unit>
+      <trans-unit id="event.import.preview.created" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ p.created }}"/> new participant(s)</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ p.created }}"/> nouveau(x) participant(s)</target>
+      </trans-unit>
+      <trans-unit id="event.import.preview.duplicates" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ p.duplicates }}"/> already registered, will be skipped</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ p.duplicates }}"/> déjà inscrit(s), ne sera(ont) pas réimporté(s)</target>
+      </trans-unit>
+      <trans-unit id="event.import.preview.errors" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ p.errors }}"/> row(s) with errors, will be skipped</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ p.errors }}"/> ligne(s) en erreur, ignorée(s)</target>
+      </trans-unit>
+      <trans-unit id="event.import.col.line" datatype="html">
+        <source>Line</source>
+        <target>Ligne</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.firstname" datatype="html">
+        <source>Firstname</source>
+        <target>Prénom</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.lastname" datatype="html">
+        <source>Lastname</source>
+        <target>Nom</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.ticket" datatype="html">
+        <source>Ticket</source>
+        <target>Billet</target>
+      </trans-unit>
+      <trans-unit id="event.import.col.result" datatype="html">
+        <source>Result</source>
+        <target>Résultat</target>
+      </trans-unit>
+      <trans-unit id="event.import.row.created" datatype="html">
+        <source>New</source>
+        <target>Nouveau</target>
+      </trans-unit>
+      <trans-unit id="event.import.row.duplicate" datatype="html">
+        <source>Already registered</source>
+        <target>Déjà inscrit</target>
+      </trans-unit>
+      <trans-unit id="event.import.row.missingName" datatype="html">
+        <source>Missing name</source>
+        <target>Nom manquant</target>
+      </trans-unit>
+      <trans-unit id="event.import.row.unknownTicket" datatype="html">
+        <source>Unknown ticket</source>
+        <target>Billet inconnu</target>
+      </trans-unit>
+      <trans-unit id="event.import.row.error" datatype="html">
+        <source>Error</source>
+        <target>Erreur</target>
+      </trans-unit>
+      <trans-unit id="event.import.status.paid" datatype="html">
+        <source>Paid</source>
+        <target>Payé</target>
+      </trans-unit>
+      <trans-unit id="event.import.status.pending" datatype="html">
+        <source>Pending payment</source>
+        <target>En attente de paiement</target>
+      </trans-unit>
+      <trans-unit id="event.import.status.skip" datatype="html">
+        <source>Do not import</source>
+        <target>Ne pas importer</target>
+      </trans-unit>
+      <trans-unit id="event.import.missing.ticket" datatype="html">
+        <source>Ticket</source>
+        <target>Billet</target>
+      </trans-unit>
+      <trans-unit id="event.import.missing.ticketValues" datatype="html">
+        <source>Ticket of every value</source>
+        <target>Billet de chaque valeur</target>
+      </trans-unit>
+      <trans-unit id="event.import.error.event" datatype="html">
+        <source>The event could not be loaded.</source>
+        <target>L'événement n'a pas pu être chargé.</target>
+      </trans-unit>
+      <trans-unit id="event.import.error.emptyFile" datatype="html">
+        <source>No participant found in this file.</source>
+        <target>Aucun participant trouvé dans ce fichier.</target>
+      </trans-unit>
+      <trans-unit id="event.import.error.request" datatype="html">
+        <source>The import failed. Retrying is safe: participants already saved will be skipped.</source>
+        <target>L'import a échoué. Vous pouvez relancer sans risque : les participants déjà enregistrés seront ignorés.</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.reference" datatype="html">
+        <source>Order reference</source>
+        <target>Référence de commande</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.status" datatype="html">
+        <source>Order status</source>
+        <target>Statut de commande</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.paidAt" datatype="html">
+        <source>Payment date</source>
+        <target>Date de paiement</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.payerFirstname" datatype="html">
+        <source>Payer firstname</source>
+        <target>Prénom du payeur</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.payerLastname" datatype="html">
+        <source>Payer lastname</source>
+        <target>Nom du payeur</target>
+      </trans-unit>
+      <trans-unit id="event.import.target.payerEmail" datatype="html">
+        <source>Payer email</source>
+        <target>Email du payeur</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

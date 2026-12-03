@@ -252,6 +252,12 @@ export const routes: Routes = [
             ],
           },
           {
+            path: ':eventId/import',
+            canActivate: [permissionGuard('event.edit')],
+            loadComponent: () =>
+              import('./pages/event/events/import/import').then((m) => m.Import),
+          },
+          {
             path: ':eventId/configure',
             loadComponent: () =>
               import('./pages/event/events/configure/configure').then((m) => m.Configure),
