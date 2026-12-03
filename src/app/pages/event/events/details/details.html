@@ -9,6 +9,11 @@
   >
     <div class="paper">
       <app-ui-details>
+        <ng-template appUiDetailItem label="Type" i18n-label="@@event.form.eventType">
+          {{ eventTypeLabel(store.item().event_type) }}
+        </ng-template>
+      </app-ui-details>
+      <app-ui-details>
         <ng-template appUiDetailItem label="Start Date">
           {{ store.item().event_start | date: 'medium' }}
         </ng-template>

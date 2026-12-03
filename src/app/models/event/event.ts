@@ -16,9 +16,23 @@ export type PaymentMethod = {
   };
 };
 
+export type EventType = 'camp' | 'competition' | 'general_assembly' | 'other';
+
+export const EVENT_TYPES: { value: EventType; label: string }[] = [
+  { value: 'camp', label: $localize`:@@event.type.camp:Camp` },
+  { value: 'competition', label: $localize`:@@event.type.competition:Competition` },
+  { value: 'general_assembly', label: $localize`:@@event.type.generalAssembly:General assembly` },
+  { value: 'other', label: $localize`:@@event.type.other:Other` },
+];
+
+export function eventTypeLabel(type: EventType | string | null | undefined): string {
+  return EVENT_TYPES.find((t) => t.value === type)?.label ?? EVENT_TYPES[3].label;
+}
+
 export type Event = {
   id: number;
   title: string;
+  event_type: EventType;
   participant_max: number;
   participant_nb: number;
   description: string;
@@ -36,6 +50,7 @@ export function createEmptyEvent(): Event {
   return {
     id: 0,
     title: '',
+    event_type: 'other',
     participant_max: 0,
     participant_nb: 0,
     description: '',
@@ -54,6 +69,7 @@ export function fromEvent(event: Partial<Event>): any {
   return {
     id: event.id,
     title: event.title,
+    event_type: event.event_type,
     participant_max: event.participant_max,
     participant_nb: event.participant_nb,
     description: event.description,
@@ -69,6 +85,7 @@ export function toEvent(data: any): Event {
   return {
     id: data.id ?? 0,
     title: data.title ?? '',
+    event_type: EVENT_TYPES.some((t) => t.value === data.event_type) ? data.event_type : 'other',
     participant_max: data.participant_max ?? 0,
     participant_nb: data.participant_nb ?? 0,
     description: data.description ?? '',

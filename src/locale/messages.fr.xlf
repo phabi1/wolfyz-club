@@ -2835,6 +2835,26 @@
         <source>Payer email</source>
         <target>Email du payeur</target>
       </trans-unit>
+      <trans-unit id="event.type.camp" datatype="html">
+        <source>Camp</source>
+        <target>Stage</target>
+      </trans-unit>
+      <trans-unit id="event.type.competition" datatype="html">
+        <source>Competition</source>
+        <target>Compétition</target>
+      </trans-unit>
+      <trans-unit id="event.type.generalAssembly" datatype="html">
+        <source>General assembly</source>
+        <target>Assemblée générale</target>
+      </trans-unit>
+      <trans-unit id="event.type.other" datatype="html">
+        <source>Other</source>
+        <target>Autre</target>
+      </trans-unit>
+      <trans-unit id="event.form.eventType" datatype="html">
+        <source>Type</source>
+        <target>Type</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

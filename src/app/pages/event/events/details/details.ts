@@ -10,6 +10,7 @@ import { eventEventDetailsStore } from '../../../../stores/event/events/details'
 import { DatagridColumn } from '../../../../components/ui/datagrid/column';
 import { Datagrid } from '../../../../components/ui/datagrid/datagrid';
 import { NotProvidedPipe } from '../../../../pipes/not-provided-pipe';
+import { eventTypeLabel } from '../../../../models/event/event';
 
 @Component({
   selector: 'app-details',
@@ -22,6 +23,7 @@ export class Details {
   public readonly store = inject(eventEventDetailsStore);
   public readonly router = inject(Router);
   public readonly route = inject(ActivatedRoute);
+  public readonly eventTypeLabel = eventTypeLabel;
   public readonly pageActions: PageAction[] = [
     {
       label: 'Edit',

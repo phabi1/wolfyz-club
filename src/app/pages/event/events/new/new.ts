@@ -12,7 +12,8 @@ import { EventService } from '../../../../services/event/event.service';
 import { ParticipantFieldService } from '../../../../services/event/participant-field.service';
 import { SessionService } from '../../../../services/event/session.service';
 import { TicketService } from '../../../../services/event/ticket.service';
-import type { Event, PaymentMethodType } from '../../../../models/event/event';
+import { EVENT_TYPES } from '../../../../models/event/event';
+import type { Event, EventType, PaymentMethodType } from '../../../../models/event/event';
 import {
   checkPaymentMethods,
   fromPaymentMethodsModel,
@@ -42,6 +43,7 @@ type ParticipantFieldModel = {
 
 type EventModel = {
   title: string;
+  event_type: EventType;
   participant_max: number | null;
   event_start: string;
   event_end: string;
@@ -92,6 +94,7 @@ export class New implements OnInit {
   fields: FormlyFieldConfig[] = [];
   model: EventModel = {
     title: '',
+    event_type: 'other',
     participant_max: null,
     event_start: '',
     event_end: '',
@@ -134,6 +137,7 @@ export class New implements OnInit {
     this.eventService
       .create({
         title: model.title.trim(),
+        event_type: model.event_type,
         participant_max: model.participant_max ?? 0,
         event_start: new Date(model.event_start),
         event_end: new Date(model.event_end),
@@ -290,6 +294,16 @@ export class New implements OnInit {
                   label: $localize`:@@event.form.title:Title`,
                   required: true,
                   maxLength: 255,
+                },
+              },
+              {
+                key: 'event_type',
+                type: 'select',
+                defaultValue: 'other',
+                props: {
+                  label: $localize`:@@event.form.eventType:Type`,
+                  required: true,
+                  options: EVENT_TYPES,
                 },
               },
               {

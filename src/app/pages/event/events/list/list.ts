@@ -7,11 +7,20 @@ import { PageAction } from '../../../../components/ui/page/action';
 import { DatagridAction } from '../../../../components/ui/datagrid/action';
 import { eventEventList, eventEventListEvents } from '../../../../stores/event/events/list';
 import type { Event } from '../../../../models/event/event';
+import { provideDatagrid } from '../../../../components/ui/datagrid/provider';
 
 @Component({
   selector: 'app-pages-event-events-list',
   imports: [Page, Datagrid],
-  providers: [eventEventList],
+  providers: [
+    eventEventList,
+    provideDatagrid({
+      'event-type': () =>
+        import('../../../../components/event/datagrid/table/cell/event-type/event-type').then(
+          (m) => m.EventType,
+        ),
+    }),
+  ],
   templateUrl: './list.html',
   styleUrl: './list.css',
 })
