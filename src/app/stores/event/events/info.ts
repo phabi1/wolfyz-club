@@ -29,16 +29,34 @@ export type EventParticipant = {
     status?: string;
     amount?: number;
     created_at?: string;
+    seller_firstname?: string | null;
+    seller_lastname?: string | null;
+    seller_email?: string | null;
     /** payment_method: chosen at registration (events with payment methods). */
     meta?: { payment_method?: { id: string; type: string; title: string } } | null;
   };
+  /** Who registered and paid: the seller of the checkout. */
   payer?: {
-    firstname?: string;
-    lastname?: string;
-    email?: string;
-    phone?: string;
+    firstname?: string | null;
+    lastname?: string | null;
+    email?: string | null;
   };
 };
+
+/** The API gives the payer as the seller of the checkout. */
+export function toEventParticipant(data: EventParticipant): EventParticipant {
+  const checkout = data.checkout;
+  return {
+    ...data,
+    payer: checkout
+      ? {
+          firstname: checkout.seller_firstname ?? null,
+          lastname: checkout.seller_lastname ?? null,
+          email: checkout.seller_email ?? null,
+        }
+      : undefined,
+  };
+}
 
 type State = {
   loading: boolean;
@@ -94,7 +112,7 @@ export const eventEventInfoStore = signalStore(
             mapResponse({
               next: ({ item, fieldsResponse }) =>
                 eventEventInfoEvents.loadSuccess({
-                  item: item as EventParticipant,
+                  item: toEventParticipant(item as EventParticipant),
                   fields: fieldsResponse.items,
                 }),
               error: (error) => eventEventInfoEvents.loadFailure({ error }),

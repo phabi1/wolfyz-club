@@ -20,8 +20,12 @@ describe('Info', () => {
     lastname: 'Lovelace',
     fields: {},
     ticket: { id: 1, title: 'Adulte' },
-    payer: { firstname: 'Ada', lastname: 'Lovelace' },
-    checkout,
+    checkout: {
+      seller_firstname: 'Grace',
+      seller_lastname: 'HOPPER',
+      seller_email: 'grace@example.test',
+      ...checkout,
+    },
   });
 
   async function load(checkout: Record<string, unknown>): Promise<void> {
@@ -72,6 +76,14 @@ describe('Info', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows the payer of the registration', async () => {
+    await load({ id: 12, status: 'paid', amount: 1500 });
+    const text = document.body.textContent ?? '';
+    expect(text).toContain('Grace');
+    expect(text).toContain('HOPPER');
+    expect(text).toContain('grace@example.test');
+  });
+
   it('marks a pending registration as paid', async () => {
     await load({
       id: 12,
@@ -85,6 +97,7 @@ describe('Info', () => {
     markAsPaidButton()!.click();
 
     expect(confirm).toHaveBeenCalled();
+    expect(confirm.mock.calls[0][0].message).toContain('of Grace HOPPER as paid');
     http
       .expectOne({ method: 'POST', url: 'http://api.test/event/events/7/checkouts/12/paid' })
       .flush({ success: true });
