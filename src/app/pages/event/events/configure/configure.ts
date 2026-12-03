@@ -12,7 +12,8 @@ import {
 } from '../../../../stores/event/events/configure';
 import { toDate, toInput } from '../../../../utils/date';
 import { FieldType } from '../../../../components/ui/field-type/field-type';
-import type { PaymentMethodType } from '../../../../models/event/event';
+import { EVENT_TYPES } from '../../../../models/event/event';
+import type { EventType, PaymentMethodType } from '../../../../models/event/event';
 import {
   checkPaymentMethods,
   fromPaymentMethodsModel,
@@ -25,6 +26,7 @@ import {
 
 type EventModel = {
   title: string;
+  event_type: EventType;
   event_start: string;
   event_end: string;
   registratable: boolean;
@@ -58,6 +60,7 @@ export class Configure implements AfterViewInit {
   public fields: FormlyFieldConfig[] = [];
   public model: EventModel = {
     title: '',
+    event_type: 'other',
     event_start: '',
     event_end: '',
     registratable: false,
@@ -75,6 +78,7 @@ export class Configure implements AfterViewInit {
       const item = this.store.item();
       this.model = {
         title: item.title ?? '',
+        event_type: item.event_type ?? 'other',
         event_start: item.event_start ? toInput(item.event_start) : '',
         event_end: item.event_end ? toInput(item.event_end) : '',
         registratable: item.registration_start !== null || item.registration_end !== null,
@@ -113,6 +117,16 @@ export class Configure implements AfterViewInit {
             props: { label: 'General' },
             fieldGroup: [
               { key: 'title', type: 'input', props: { label: 'Title', required: true } },
+              {
+                key: 'event_type',
+                type: 'select',
+                defaultValue: 'other',
+                props: {
+                  label: $localize`:@@event.form.eventType:Type`,
+                  required: true,
+                  options: EVENT_TYPES,
+                },
+              },
               {
                 fieldGroupClassName: 'grid grid-cols-1 md:grid-cols-2 gap-4',
                 fieldGroup: [

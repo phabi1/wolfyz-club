@@ -34,6 +34,7 @@ const initialState: State = {
   columns: [
     { name: 'id', header: 'ID' },
     { name: 'title', header: 'Title', data: 'title' },
+    { name: 'event_type', header: 'Type', data: 'event_type', cell: 'event-type' },
     { name: 'event_start', header: 'Start Date', data: 'event_start', type: 'date' },
     { name: 'event_end', header: 'End Date', data: 'event_end', type: 'date' },
     {
