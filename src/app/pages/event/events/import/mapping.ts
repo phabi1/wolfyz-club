@@ -88,6 +88,13 @@ export function importTargets(fields: ParticipantField[]): ImportTarget[] {
       label: $localize`:@@event.import.target.payerEmail:Payer email`,
       synonyms: ['email payeur', 'email acheteur', 'email', 'e mail', 'mail', 'courriel'],
     },
+    {
+      key: 'payer_phone',
+      label: $localize`:@@event.import.target.payerPhone:Payer phone`,
+      // Before the phone fields of the participants: the phone of a
+      // HelloAsso export ("Téléphone") is the payer's.
+      synonyms: ['telephone payeur', 'telephone acheteur', 'telephone contact', 'telephone', 'tel', 'portable', 'phone'],
+    },
   ];
 
   for (const field of fields) {
@@ -244,6 +251,7 @@ export function buildImport(
         firstname: cell(row, 'payer_firstname') || null,
         lastname: cell(row, 'payer_lastname') || null,
         email: cell(row, 'payer_email') || null,
+        phone: cell(row, 'payer_phone') || null,
       },
     });
     built.sourceIndexes.push(index);

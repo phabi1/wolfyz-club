@@ -32,6 +32,7 @@ export type EventParticipant = {
     seller_firstname?: string | null;
     seller_lastname?: string | null;
     seller_email?: string | null;
+    seller_phone?: string | null;
     /** payment_method: chosen at registration (events with payment methods). */
     meta?: { payment_method?: { id: string; type: string; title: string } } | null;
   };
@@ -40,6 +41,7 @@ export type EventParticipant = {
     firstname?: string | null;
     lastname?: string | null;
     email?: string | null;
+    phone?: string | null;
   };
 };
 
@@ -53,6 +55,7 @@ export function toEventParticipant(data: EventParticipant): EventParticipant {
           firstname: checkout.seller_firstname ?? null,
           lastname: checkout.seller_lastname ?? null,
           email: checkout.seller_email ?? null,
+          phone: checkout.seller_phone ?? null,
         }
       : undefined,
   };

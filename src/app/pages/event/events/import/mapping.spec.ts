@@ -44,7 +44,9 @@ describe('event participants import mapping', () => {
     expect(column('payer_firstname')).toBe('Prénom payeur');
     expect(column('payer_lastname')).toBe('Nom payeur');
     expect(column('payer_email')).toBe('Email payeur');
-    expect(column('field:7')).toBe('Téléphone');
+    // The phone of a HelloAsso export is the payer's.
+    expect(column('payer_phone')).toBe('Téléphone');
+    expect(mapping['field:7']).toBeNull();
     expect(column('field:8')).toBe('Date de naissance');
     expect(column('field:9')).toBe("Droit à l'image");
     expect(targets.some((t) => t.key === 'field:10')).toBe(false);
@@ -62,13 +64,13 @@ describe('event participants import mapping', () => {
       firstname: 'Lina',
       lastname: 'MARTIN',
       ticket_id: 2,
-      fields: { '7': '+33700000000', '8': '2021-02-27', '9': true },
+      fields: { '8': '2021-02-27', '9': true },
       status: 'paid',
       paid_at: Math.floor(new Date(2026, 11, 2, 21, 37).getTime() / 1000),
-      payer: { firstname: 'Sarah', lastname: 'MARTIN', email: 'payer@example.test' },
+      payer: { firstname: 'Sarah', lastname: 'MARTIN', email: 'payer@example.test', phone: '+33700000000' },
     });
     // The image right is only asked for the "Non adhérent" ticket.
-    expect(built.rows[1].fields).toEqual({ '7': '0600000000', '8': '2019-12-04' });
+    expect(built.rows[1].fields).toEqual({ '8': '2019-12-04' });
   });
 
   it('uses the chosen ticket when no column gives it', () => {

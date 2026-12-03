@@ -14,7 +14,12 @@ export type ParticipantImportRow = {
   status: 'paid' | 'pending';
   /** Unix timestamp (seconds). */
   paid_at: number | null;
-  payer: { firstname: string | null; lastname: string | null; email: string | null };
+  payer: {
+    firstname: string | null;
+    lastname: string | null;
+    email: string | null;
+    phone: string | null;
+  };
 };
 
 export type ParticipantImportRowStatus = 'created' | 'duplicate' | 'error';

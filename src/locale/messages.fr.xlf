@@ -2863,6 +2863,10 @@
         <source>The attendance list could not be downloaded.</source>
         <target>La liste de présence n'a pas pu être téléchargée.</target>
       </trans-unit>
+      <trans-unit id="event.import.target.payerPhone" datatype="html">
+        <source>Payer phone</source>
+        <target>Téléphone du payeur</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

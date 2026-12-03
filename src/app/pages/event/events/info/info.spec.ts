@@ -24,6 +24,7 @@ describe('Info', () => {
       seller_firstname: 'Grace',
       seller_lastname: 'HOPPER',
       seller_email: 'grace@example.test',
+      seller_phone: '+33700000000',
       ...checkout,
     },
   });
@@ -82,6 +83,7 @@ describe('Info', () => {
     expect(text).toContain('Grace');
     expect(text).toContain('HOPPER');
     expect(text).toContain('grace@example.test');
+    expect(text).toContain('+33700000000');
   });
 
   it('marks a pending registration as paid', async () => {
