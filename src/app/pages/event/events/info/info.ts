@@ -148,7 +148,9 @@ export class Info implements AfterViewInit {
     const dialogTpl = this.dialogTpl();
     if (dialogTpl) {
       this.dialog
-        .open(dialogTpl)
+        // The width is set here: the content must not be wider than the
+        // dialog (80vw at most by default), or it scrolls horizontally.
+        .open(dialogTpl, { width: '40rem', maxWidth: '95vw' })
         .afterClosed()
         .subscribe(() => {
           this.router.navigate(['../..'], { relativeTo: this.route });

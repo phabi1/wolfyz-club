@@ -1,7 +1,10 @@
 .dialog-content {
 	display: grid;
+	/* minmax(0, 1fr): a long value must not widen the dialog. */
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1rem;
-	min-width: min(92vw, 40rem);
+	/* Long values without spaces (email, file links) go to the line. */
+	overflow-wrap: anywhere;
 }
 
 .block {
