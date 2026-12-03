@@ -1,3 +1,5 @@
+import { toDate } from '../../utils/date';
+
 export type Session = {
   id: number;
   title: string;
@@ -31,7 +33,8 @@ export function toSession(data: any): Session {
     id: data.id ?? 0,
     title: data.title ?? '',
     description: data.description ?? '',
-    session_start: new Date(data.session_start ?? Date.now()),
-    session_end: new Date(data.session_end ?? Date.now()),
+    // The API gives timestamps in seconds: toDate, not new Date().
+    session_start: data.session_start ? toDate(data.session_start) : new Date(),
+    session_end: data.session_end ? toDate(data.session_end) : new Date(),
   };
 }

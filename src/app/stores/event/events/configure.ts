@@ -292,5 +292,8 @@ function syncItems<T extends { id?: number }>(params: {
     }
   }
 
-  return forkJoin(operations);
+  // forkJoin([]) completes without a value: the forkJoin of the whole save
+  // would then complete at once and cancel the other requests (event,
+  // sessions...) when a collection is empty (e.g. no participant field).
+  return operations.length > 0 ? forkJoin(operations) : of([]);
 }
