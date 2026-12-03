@@ -5,6 +5,28 @@ import type { Ticket } from '../../models/event/ticket';
 import { PaginationOptions } from '../../models/pagination/options';
 import { ConfigService } from '../config.service';
 
+export type ParticipantImportRow = {
+  reference: string | null;
+  firstname: string;
+  lastname: string;
+  ticket_id: number;
+  fields: Record<string, unknown>;
+  status: 'paid' | 'pending';
+  /** Unix timestamp (seconds). */
+  paid_at: number | null;
+  payer: { firstname: string | null; lastname: string | null; email: string | null };
+};
+
+export type ParticipantImportRowStatus = 'created' | 'duplicate' | 'error';
+
+export type ParticipantImportResult = {
+  dry_run: boolean;
+  created: number;
+  duplicates: number;
+  errors: number;
+  rows: { index: number; status: ParticipantImportRowStatus; message?: string }[];
+};
+
 @Injectable({
   providedIn: 'root',
 })
@@ -100,6 +122,21 @@ export class ParticipantService {
     return this.httpClient.delete<void>(`${this.endpoint}/event/events/${eventId}/participants/bulk`, {
       body: { ids },
     });
+  }
+
+  /**
+   * Imports participants already mapped from a file (e.g. a HelloAsso export).
+   * With dryRun, nothing is saved: the result says what would be done.
+   */
+  public import(
+    eventId: number,
+    rows: ParticipantImportRow[],
+    dryRun: boolean,
+  ): Observable<ParticipantImportResult> {
+    return this.httpClient.post<ParticipantImportResult>(
+      `${this.endpoint}/event/events/${eventId}/participants/import`,
+      { rows, dry_run: dryRun },
+    );
   }
 
   private serialize(data: Partial<Ticket>): any {

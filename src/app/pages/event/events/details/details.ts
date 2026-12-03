@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
 import { DetailItem } from '../../../../components/ui/details/detail-item';
 import { Details as UiDetails } from '../../../../components/ui/details/details';
 import { PageAction } from '../../../../components/ui/page/action';
@@ -12,7 +13,7 @@ import { NotProvidedPipe } from '../../../../pipes/not-provided-pipe';
 
 @Component({
   selector: 'app-details',
-  imports: [Page, UiDetails, DetailItem, DatePipe, Datagrid, NotProvidedPipe, RouterOutlet],
+  imports: [Page, UiDetails, DetailItem, DatePipe, Datagrid, NotProvidedPipe, RouterOutlet, RouterLink, MatButtonModule],
   providers: [eventEventDetailsStore],
   templateUrl: './details.html',
   styleUrl: './details.css',

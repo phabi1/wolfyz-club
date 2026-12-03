@@ -1,0 +1,248 @@
+@if (loading()) {
+  <p i18n="@@event.import.loading">Loading...</p>
+} @else {
+  <app-ui-page
+    [headingTitle]="event().title"
+    headingSubtitle="Import participants"
+    i18n-headingSubtitle="@@event.import.title"
+    [backLink]="'/event/events/' + eventId"
+  >
+    @if (result(); as res) {
+      <div class="paper">
+        <p class="font-bold" i18n="@@event.import.done">Import done</p>
+        <ul class="summary">
+          <li i18n="@@event.import.summary.created">{{ res.created }} participant(s) imported</li>
+          <li i18n="@@event.import.summary.duplicates">{{ res.duplicates }} already registered, skipped</li>
+          @if (res.errors > 0) {
+            <li class="text-red-600" i18n="@@event.import.summary.errors">{{ res.errors }} row(s) with errors</li>
+          }
+          @if (built()?.ignored) {
+            <li i18n="@@event.import.summary.ignored">{{ built()?.ignored }} row(s) left out because of their status</li>
+          }
+        </ul>
+        <div class="actions">
+          <a mat-raised-button color="primary" [routerLink]="['/event/events', eventId]" i18n="@@event.import.backToEvent">
+            Back to the event
+          </a>
+          <button mat-button type="button" (click)="reset()" i18n="@@event.import.another">Import another file</button>
+        </div>
+      </div>
+    } @else {
+      <div class="paper">
+        <p class="font-bold" i18n="@@event.import.step.file">1. File</p>
+        <p class="hint" i18n="@@event.import.fileHint">
+          CSV file (for example a HelloAsso export), one participant per line. Participants already
+          registered to the event (same firstname and lastname) are not imported again.
+        </p>
+        <div class="actions">
+          <input #fileInput type="file" accept=".csv,text/csv" hidden (change)="onFileSelected(fileInput)" />
+          <button mat-stroked-button type="button" (click)="fileInput.click()" i18n="@@event.import.chooseFile">
+            Choose a file
+          </button>
+          @if (fileName()) {
+            <span>{{ fileName() }}</span>
+            @if (table(); as t) {
+              <span class="hint" i18n="@@event.import.lineCount">({{ t.rows.length }} lines)</span>
+            }
+          }
+        </div>
+        @if (fileError()) {
+          <p class="text-red-600">{{ fileError() }}</p>
+        }
+      </div>
+
+      @if (table(); as t) {
+        <div class="paper">
+          <p class="font-bold" i18n="@@event.import.step.columns">2. Columns</p>
+          <p class="hint" i18n="@@event.import.columnsHint">
+            Columns recognized are already chosen: check them and complete if needed.
+          </p>
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th i18n="@@event.import.col.data">Data</th>
+                <th i18n="@@event.import.col.column">Column of the file</th>
+                <th i18n="@@event.import.col.sample">Sample</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (target of targets(); track target.key) {
+                <tr>
+                  <td>
+                    {{ target.label }}
+                    @if (target.required) {
+                      <span class="text-red-600">*</span>
+                    }
+                  </td>
+                  <td>
+                    <mat-select
+                      class="select"
+                      [value]="mapping()[target.key] ?? null"
+                      (valueChange)="setColumn(target.key, $event)"
+                    >
+                      <mat-option [value]="null" i18n="@@event.import.notImported">— Not imported —</mat-option>
+                      @for (header of t.headers; track $index) {
+                        <mat-option [value]="$index">{{ header }}</mat-option>
+                      }
+                    </mat-select>
+                  </td>
+                  <td class="hint sample">{{ sample(mapping()[target.key] ?? null) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="paper">
+          <p class="font-bold" i18n="@@event.import.step.values">3. Tickets and statuses</p>
+          @if (tickets().length === 0) {
+            <p class="text-red-600" i18n="@@event.import.noTicket">This event has no ticket: create one first.</p>
+          } @else if (mapping()['ticket'] == null) {
+            <div class="value-row">
+              <span i18n="@@event.import.fixedTicket">Ticket of every participant</span>
+              <mat-select class="select" [value]="fixedTicketId()" (valueChange)="setFixedTicket($event)">
+                @for (ticket of tickets(); track ticket.id) {
+                  <mat-option [value]="ticket.id">{{ ticket.title }}</mat-option>
+                }
+              </mat-select>
+            </div>
+          } @else {
+            @for (value of ticketColumnValues(); track value) {
+              <div class="value-row">
+                <span>« {{ value }} »</span>
+                <mat-select
+                  class="select"
+                  [value]="ticketValues()[value] ?? null"
+                  (valueChange)="setTicketValue(value, $event)"
+                >
+                  @for (ticket of tickets(); track ticket.id) {
+                    <mat-option [value]="ticket.id">{{ ticket.title }}</mat-option>
+                  }
+                </mat-select>
+              </div>
+            }
+          }
+
+          @if (statusColumnValues().length > 0) {
+            <p class="hint" i18n="@@event.import.statusHint">Order statuses of the file:</p>
+            @for (value of statusColumnValues(); track value) {
+              <div class="value-row">
+                <span>« {{ value }} »</span>
+                <mat-select
+                  class="select"
+                  [value]="statusValues()[value]"
+                  (valueChange)="setStatusValue(value, $event)"
+                >
+                  @for (choice of statusChoices; track choice.value) {
+                    <mat-option [value]="choice.value">{{ choice.label }}</mat-option>
+                  }
+                </mat-select>
+              </div>
+            }
+          } @else if (mapping()['status'] == null) {
+            <p class="hint" i18n="@@event.import.paidByDefault">Without status column, registrations are imported as paid.</p>
+          }
+        </div>
+
+        <div class="paper">
+          <p class="font-bold" i18n="@@event.import.step.check">4. Check and import</p>
+          @if (missing().length > 0) {
+            <p class="text-amber-700">
+              <span i18n="@@event.import.missing">To choose:</span> {{ missing().join(', ') }}
+            </p>
+          }
+          <div class="actions">
+            <button
+              mat-stroked-button
+              type="button"
+              [disabled]="busy() || missing().length > 0 || !built()?.rows?.length"
+              (click)="check()"
+              i18n="@@event.import.check"
+            >
+              Check
+            </button>
+            @if (preview(); as p) {
+              <button
+                mat-raised-button
+                color="primary"
+                type="button"
+                [disabled]="busy() || p.created === 0"
+                (click)="import()"
+                i18n="@@event.import.submit"
+              >
+                Import {{ p.created }} participant(s)
+              </button>
+            }
+          </div>
+          @if (error()) {
+            <p class="text-red-600">{{ error() }}</p>
+          }
+
+          @if (preview(); as p) {
+            <ul class="summary">
+              <li i18n="@@event.import.preview.created">{{ p.created }} new participant(s)</li>
+              <li i18n="@@event.import.preview.duplicates">{{ p.duplicates }} already registered, will be skipped</li>
+              @if (p.errors > 0) {
+                <li class="text-red-600" i18n="@@event.import.preview.errors">{{ p.errors }} row(s) with errors, will be skipped</li>
+              }
+              @if (built()?.ignored) {
+                <li i18n="@@event.import.summary.ignored">{{ built()?.ignored }} row(s) left out because of their status</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    }
+
+    @if (previewRows().length > 0) {
+      <div class="paper">
+        <table class="grid-table">
+          <thead>
+            <tr>
+              <th i18n="@@event.import.col.line">Line</th>
+              <th i18n="@@event.import.target.firstname">Firstname</th>
+              <th i18n="@@event.import.target.lastname">Lastname</th>
+              <th i18n="@@event.import.target.ticket">Ticket</th>
+              <th i18n="@@event.import.col.result">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of previewRows(); track row.line) {
+              <tr>
+                <td>{{ row.line }}</td>
+                <td>{{ row.firstname }}</td>
+                <td>{{ row.lastname }}</td>
+                <td>{{ row.ticket }}</td>
+                <td>
+                  @switch (row.status) {
+                    @case ('created') {
+                      <span class="badge badge-created" i18n="@@event.import.row.created">New</span>
+                    }
+                    @case ('duplicate') {
+                      <span class="badge badge-duplicate" i18n="@@event.import.row.duplicate">Already registered</span>
+                    }
+                    @default {
+                      <span class="badge badge-error">
+                        @switch (row.message) {
+                          @case ('missing_name') {
+                            <ng-container i18n="@@event.import.row.missingName">Missing name</ng-container>
+                          }
+                          @case ('unknown_ticket') {
+                            <ng-container i18n="@@event.import.row.unknownTicket">Unknown ticket</ng-container>
+                          }
+                          @default {
+                            <ng-container i18n="@@event.import.row.error">Error</ng-container>
+                          }
+                        }
+                      </span>
+                    }
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </app-ui-page>
+}
