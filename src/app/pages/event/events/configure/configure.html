@@ -5,6 +5,7 @@
     [headingTitle]="store.item().title"
     [headingSubtitle]="'Configure Event'"
     i18n-headingSubtitle="@@event.configure.title"
+    [backLink]="'/event/events/' + store.item().id"
   >
     <form (ngSubmit)="onSubmit($event)">
       <formly-form [form]="form" [fields]="fields" [model]="model"></formly-form>
