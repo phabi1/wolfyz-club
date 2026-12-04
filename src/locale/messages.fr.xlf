@@ -2867,6 +2867,14 @@
         <source>Payer phone</source>
         <target>Téléphone du payeur</target>
       </trans-unit>
+      <trans-unit id="membership.requests.statusHistory.paymentResent" datatype="html">
+        <source>Payment link sent again</source>
+        <target>Lien de paiement renvoyé</target>
+      </trans-unit>
+      <trans-unit id="membership.requests.statusHistory.paymentResentBy" datatype="html">
+        <source>Payment link sent again by <x id="INTERPOLATION" equiv-text="{{ item.changed_by?.display_name || unknownLabel }}"/></source>
+        <target>Lien de paiement renvoyé par <x id="INTERPOLATION" equiv-text="{{ item.changed_by?.display_name || unknownLabel }}"/></target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

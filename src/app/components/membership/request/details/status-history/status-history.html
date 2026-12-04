@@ -29,7 +29,7 @@
                 <div class="mt-1 text-xs text-slate-500" i18n="@@membership.requests.statusHistory.rejectedBy">Request rejected by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
-            @case ('canceled') {
+            @case ('cancelled') {
               <div>
                 <div class="text-[0.9rem] font-bold text-slate-900" i18n="@@membership.requests.status.canceled">Canceled</div>
                 <div class="mt-1 text-xs text-slate-500" i18n="@@membership.requests.statusHistory.canceledBy">Request canceled by {{ item.changed_by?.display_name || unknownLabel }}</div>
@@ -41,6 +41,12 @@
                 <div class="mt-1 text-xs text-slate-500" i18n="@@membership.requests.statusHistory.paidBy">Request marked as paid by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
+            @case ('payment_resent') {
+              <div>
+                <div class="text-[0.9rem] font-bold text-slate-900" i18n="@@membership.requests.statusHistory.paymentResent">Payment link sent again</div>
+                <div class="mt-1 text-xs text-slate-500" i18n="@@membership.requests.statusHistory.paymentResentBy">Payment link sent again by {{ item.changed_by?.display_name || unknownLabel }}</div>
+              </div>
+            }
             @case ('archived') {
               <div>
                 <div class="text-[0.9rem] font-bold text-slate-900" i18n="@@membership.requests.status.archived">Archived</div>
@@ -50,7 +56,7 @@
             @default {
               <div>
                 <div class="text-[0.9rem] font-bold text-slate-900" i18n="@@membership.requests.statusHistory.unknownAction">Unknown action</div>
-                <div class="mt-1 text-xs text-slate-500">{{ item.action || notSpecifiedLabel }}</div>
+                <div class="mt-1 text-xs text-slate-500">{{ item.status || notSpecifiedLabel }}</div>
               </div>
             }
           }
