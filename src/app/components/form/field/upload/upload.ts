@@ -163,6 +163,11 @@ export class UploadFieldType extends FieldType<FieldTypeConfig<UploadProps>> {
             })
             .pipe(
               map(() => {
+                // Key of the file on the files service: the presigned URL
+                // carries it in its path, not in a "file" query parameter
+                if (typeof res?.path === 'string' && res.path.length > 0) {
+                  return res.path;
+                }
                 if (typeof res?.uri === 'string' && res.uri.length > 0) {
                   return res.uri;
                 }
