@@ -18,9 +18,54 @@
 }
 
 .hours {
-  margin-right: 0.5rem;
   font-variant-numeric: tabular-nums;
-  color: rgb(71 85 105);
+}
+
+/* The hours and the comment on the left, the actions on the right, one line */
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.title h3 {
+  white-space: nowrap;
+}
+
+.tools {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* Compact icon buttons (40px by default), to keep everything on the line */
+.title-row button[mat-icon-button] {
+  --mat-icon-button-state-layer-size: 34px;
+  --mat-icon-button-icon-size: 20px;
+  padding: 7px;
+}
+
+.title-row button[mat-icon-button] mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.comment-button {
+  color: rgb(148 163 184);
+}
+
+.comment-button.has-comment {
+  color: rgb(37 99 235);
 }
 
 button.active {
@@ -98,10 +143,5 @@ button.active {
 
   .footer {
     padding-top: 0.5rem;
-  }
-
-  .footer mat-form-field {
-    --mat-form-field-container-height: 40px;
-    --mat-form-field-container-vertical-padding: 8px;
   }
 }

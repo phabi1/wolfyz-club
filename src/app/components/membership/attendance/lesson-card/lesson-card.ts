@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -19,6 +18,7 @@ import { AttendanceService } from '../../../../services/membership/attendance.se
 import { PeriodService } from '../../../../services/membership/period.service';
 import { apiErrorMessage } from '../../../../utils/api-error';
 import { formatTime, toDateInput } from '../../../../utils/date';
+import { AttendanceCommentDialog, type AttendanceCommentDialogData } from '../comment-dialog/comment-dialog';
 import { AttendanceMembers } from '../members/members';
 
 type Loaded = { loading: boolean; error: unknown | null; sheet: LessonAttendance | null };
@@ -33,9 +33,7 @@ type Loaded = { loading: boolean; error: unknown | null; sheet: LessonAttendance
   imports: [
     AttendanceMembers,
     MatButtonModule,
-    MatFormFieldModule,
     MatIconModule,
-    MatInputModule,
     MatMenuModule,
   ],
   templateUrl: './lesson-card.html',
@@ -46,6 +44,9 @@ export class AttendanceLessonCard {
   private readonly attendanceService = inject(AttendanceService);
   private readonly periodService = inject(PeriodService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly dialog = inject(MatDialog);
+
+  readonly commentLabel = $localize`:@@membership.attendance.comment:Comment`;
 
   readonly campaignId = input.required<number>();
   readonly lesson = input.required<Lesson>();
@@ -142,6 +143,26 @@ export class AttendanceLessonCard {
   onComment(comment: string): void {
     this.comment.set(comment);
     this.dirty.set(true);
+  }
+
+  /** The comment in a dialog: saved with the attendance, by the Save button */
+  openComment(): void {
+    this.dialog
+      .open<AttendanceCommentDialog, AttendanceCommentDialogData, string>(AttendanceCommentDialog, {
+        data: {
+          title: `${this.hours()} · ${this.lesson().title}`,
+          comment: this.comment(),
+          editable: this.editable(),
+        },
+        width: '420px',
+        maxWidth: 'calc(100vw - 1rem)',
+      })
+      .afterClosed()
+      .subscribe((comment) => {
+        if (comment !== undefined && comment !== this.comment()) {
+          this.onComment(comment);
+        }
+      });
   }
 
   save(): void {

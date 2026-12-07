@@ -3423,6 +3423,14 @@
         <source>Upcoming day</source>
         <target>Jour à venir</target>
       </trans-unit>
+      <trans-unit id="membership.attendance.commentValidate" datatype="html">
+        <source> OK </source>
+        <target> OK </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/comment-dialog/comment-dialog.html</context>
+          <context context-type="linenumber">25,27</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

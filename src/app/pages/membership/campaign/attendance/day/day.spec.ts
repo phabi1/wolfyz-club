@@ -117,10 +117,9 @@ describe('Day', () => {
     const chips = Array.from(
       fixture.nativeElement.querySelectorAll('.lesson-chip'),
     ) as HTMLButtonElement[];
-    expect(chips.map((chip) => chip.textContent)).toEqual([
-      expect.stringContaining('Débutants'),
-      expect.stringContaining('Confirmés'),
-    ]);
+    // Only the hours, the title for the tooltip and the screen readers
+    expect(chips.map((chip) => chip.textContent!.trim())).toEqual(['18:00 - 19:00', '19:00 - 20:00']);
+    expect(chips.map((chip) => chip.title)).toEqual(['Débutants', 'Confirmés']);
 
     const scrollIntoView = vi.fn();
     cards()[1].scrollIntoView = scrollIntoView;
@@ -131,13 +130,26 @@ describe('Day', () => {
   it('takes the attendance of a lesson in place, with its comment', async () => {
     await flushSheets('2026-12-09', { 2: [true, false], 3: [null, null] });
     const card = cards()[0];
-    const comment = card.querySelector('textarea') as HTMLTextAreaElement;
-    expect(comment.value).toBe('Gymnase B');
+    // The comment is in a dialog, opened from the header of the lesson
+    const commentButton = buttons(card, 'Comment')[0];
+    expect(commentButton.title).toBe('Gymnase B');
 
     buttons(card, 'Present')[1].click();
+    commentButton.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const dialog = document.querySelector('app-membership-attendance-comment-dialog') as HTMLElement;
+    const comment = dialog.querySelector('textarea') as HTMLTextAreaElement;
+    expect(comment.value).toBe('Gymnase B');
     comment.value = 'Gymnase C';
     comment.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
+    (Array.from(dialog.querySelectorAll('button')) as HTMLButtonElement[])
+      .find((button) => button.textContent?.trim() === 'OK')!
+      .click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(commentButton.title).toBe('Gymnase C');
+    });
     buttons(card, 'Save')[0].click();
 
     const request = http.expectOne('http://api.test/membership/campaigns/3/lessons/2/attendance');
