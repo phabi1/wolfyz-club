@@ -1,10 +1,26 @@
-<gridster [options]="options">
-  @for (item of widgets(); track $index) {
+<gridster [options]="options()" [class.editing]="editable()">
+  @for (item of widgets(); track item.id) {
     <gridster-item [item]="item">
       <app-ui-dashboard-widget-outlet
         [type]="item.type"
         [settings]="item.settings"
       ></app-ui-dashboard-widget-outlet>
+      @if (editable()) {
+        <div class="edit-overlay">
+          <button
+            mat-icon-button
+            type="button"
+            class="remove"
+            (mousedown)="$event.stopPropagation()"
+            (touchstart)="$event.stopPropagation()"
+            (click)="remove.emit(item)"
+            aria-label="Remove the widget"
+            i18n-aria-label="@@ui.dashboard.removeWidget"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
     </gridster-item>
   }
 </gridster>

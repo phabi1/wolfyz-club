@@ -1,0 +1,88 @@
+@if (editing()) {
+  <div class="toolbar">
+    <span class="mode">
+      @if (mode() === 'default') {
+        <ng-container i18n="@@dashboard.editingDefault">Editing the default dashboard</ng-container>
+      } @else {
+        <ng-container i18n="@@dashboard.editingMine">Customizing your dashboard</ng-container>
+      }
+    </span>
+    <button mat-button type="button" [matMenuTriggerFor]="addMenu" [disabled]="saving() || !catalog().length">
+      <mat-icon>add</mat-icon>
+      <ng-container i18n="@@dashboard.addWidget">Add a widget</ng-container>
+    </button>
+    <mat-menu #addMenu="matMenu">
+      @for (type of catalog(); track type.type) {
+        <button mat-menu-item type="button" (click)="add(type)">{{ label(type.type) }}</button>
+      }
+    </mat-menu>
+    <button mat-button type="button" (click)="cancel()" [disabled]="saving()" i18n="@@common.button.cancel">Cancel</button>
+    <button mat-flat-button type="button" (click)="save()" [disabled]="saving()" i18n="@@common.button.save">Save</button>
+  </div>
+}
+
+@if (error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+}
+
+@if (!loading()) {
+  <app-ui-dashboard
+    class="grid-area"
+    [widgets]="widgets()"
+    [editable]="editing()"
+    (remove)="remove($event)"
+  ></app-ui-dashboard>
+}
+
+@if (!editing() && layout()) {
+  @if (hasMenu()) {
+    <button
+      mat-fab
+      type="button"
+      class="dashboard-fab"
+      [matMenuTriggerFor]="dashboardMenu"
+      [disabled]="saving()"
+      aria-label="Dashboard actions"
+      i18n-aria-label="@@dashboard.actions"
+      matTooltip="Dashboard actions"
+      i18n-matTooltip="@@dashboard.actions"
+      matTooltipPosition="left"
+    >
+      <mat-icon>dashboard_customize</mat-icon>
+    </button>
+  } @else {
+    <!-- Customizing is the only action: no menu -->
+    <button
+      mat-fab
+      type="button"
+      class="dashboard-fab"
+      (click)="customize()"
+      [disabled]="saving()"
+      aria-label="Customize"
+      i18n-aria-label="@@dashboard.customize"
+      matTooltip="Customize"
+      i18n-matTooltip="@@dashboard.customize"
+      matTooltipPosition="left"
+    >
+      <mat-icon>dashboard_customize</mat-icon>
+    </button>
+  }
+  <mat-menu #dashboardMenu="matMenu" xPosition="before" yPosition="above">
+    <button mat-menu-item type="button" class="customize" (click)="customize()">
+      <mat-icon>dashboard_customize</mat-icon>
+      <span i18n="@@dashboard.customize">Customize</span>
+    </button>
+    @if (layout()?.customized) {
+      <button mat-menu-item type="button" class="reset" (click)="reset()">
+        <mat-icon>restart_alt</mat-icon>
+        <span i18n="@@dashboard.reset">Reset</span>
+      </button>
+    }
+    @if (canEditDefault()) {
+      <button mat-menu-item type="button" class="edit-default" (click)="editDefault()">
+        <mat-icon>edit</mat-icon>
+        <span i18n="@@dashboard.editDefault">Edit the default dashboard</span>
+      </button>
+    }
+  </mat-menu>
+}

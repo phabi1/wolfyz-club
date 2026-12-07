@@ -1,5 +1,6 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, effect, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { campaignIdSnapshot } from '../../../../../utils/route';
 import type { Request } from '../../../../../models/membership/request';
 import { RequestService } from '../../../../../services/membership/request.service';
 import { ListItem } from '../../../../ui/dashboard/widgets/list/item';
@@ -16,13 +17,13 @@ import { DatePipe } from '../../../../../pipes/date-pipe';
 export class LastRequests {
   private readonly requestService = inject(RequestService);
 
-  campaignId = computed(() => 2);
+  /** Campaign of the page (membership/campaign/:campaignId) */
+  readonly campaignId = signal(campaignIdSnapshot(inject(ActivatedRoute))).asReadonly();
 
   items = signal<Request[]>([]);
 
   public constructor() {
     effect(() => {
-      // Replace this with the actual logic to fetch the last requests
       const subscription = this.requestService
         .items(this.campaignId(), {
           size: 10,

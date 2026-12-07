@@ -1,0 +1,170 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { firstValueFrom, Observable } from 'rxjs';
+import { AuthService } from '../../../services/auth.service';
+import { DashboardLayout, DashboardService } from '../../../services/dashboard/dashboard.service';
+import { ConfirmDialogService } from '../../../services/ui/confirm-dialog.service';
+import { Dashboard } from '../../ui/dashboard/dashboard';
+import type { Widget, WidgetType } from '../../ui/dashboard/widget';
+
+/** view: the dashboard of the user; mine: customizing it; default: editing the default layout */
+type Mode = 'view' | 'mine' | 'default';
+
+/**
+ * Dashboard served by the API: the layout of the user (or the default one),
+ * which they can customize (move, resize, add, remove widgets) or reset.
+ * The users with the dashboard.edit permission also edit the default layout.
+ * The page provides the widget components (provideDashboardWidgets) and their
+ * labels.
+ */
+@Component({
+  selector: 'app-editable-dashboard',
+  imports: [Dashboard, MatButtonModule, MatIconModule, MatMenuModule, MatSnackBarModule, MatTooltipModule],
+  templateUrl: './editable-dashboard.html',
+  styleUrls: ['./editable-dashboard.css'],
+})
+export class EditableDashboard {
+  private readonly dashboardService = inject(DashboardService);
+  private readonly authService = inject(AuthService);
+  private readonly confirmDialogService = inject(ConfirmDialogService);
+  private readonly snackBar = inject(MatSnackBar);
+
+  /** Name of the dashboard in the API */
+  readonly name = input.required<string>();
+  /** Labels of the widget types, by type */
+  readonly labels = input<Record<string, string>>({});
+
+  readonly layout = signal<DashboardLayout | null>(null);
+  readonly mode = signal<Mode>('view');
+  readonly draft = signal<Widget[]>([]);
+  readonly catalog = signal<WidgetType[]>([]);
+  readonly loading = signal(true);
+  readonly saving = signal(false);
+  readonly error = signal<string | null>(null);
+
+  readonly editing = computed(() => this.mode() !== 'view');
+  readonly widgets = computed(() => (this.editing() ? this.draft() : (this.layout()?.widgets ?? [])));
+  readonly canEditDefault = computed(() => this.authService.hasPermission('dashboard.edit'));
+  /** The floating button opens a menu when there is more than customizing */
+  readonly hasMenu = computed(() => !!this.layout()?.customized || this.canEditDefault());
+
+  constructor() {
+    effect(() => {
+      const name = this.name();
+      void this.run(this.dashboardService.get(name), (layout) => this.layout.set(layout), true);
+    });
+  }
+
+  label(type: string): string {
+    return this.labels()[type] ?? type;
+  }
+
+  customize(): void {
+    const layout = this.layout();
+    if (!layout) {
+      return;
+    }
+    this.startEditing('mine', layout);
+  }
+
+  async editDefault(): Promise<void> {
+    await this.run(this.dashboardService.getDefault(this.name()), (layout) =>
+      this.startEditing('default', layout),
+    );
+  }
+
+  add(type: WidgetType): void {
+    const bottom = Math.max(0, ...this.draft().map((widget) => (widget.y ?? 0) + (widget.rows ?? 1)));
+    this.draft.update((widgets) => [
+      ...widgets,
+      {
+        id: crypto.randomUUID(),
+        type: type.type,
+        x: 0,
+        y: bottom,
+        cols: type.cols,
+        rows: type.rows,
+        settings: structuredClone(type.settings ?? {}),
+      },
+    ]);
+  }
+
+  remove(widget: Widget): void {
+    this.draft.update((widgets) => widgets.filter((item) => item !== widget));
+  }
+
+  cancel(): void {
+    this.mode.set('view');
+    this.draft.set([]);
+    this.error.set(null);
+  }
+
+  async save(): Promise<void> {
+    const name = this.name();
+    const widgets = this.draft();
+    if (this.mode() === 'default') {
+      // The default layout as the user sees it (limited to their permissions)
+      await this.run(this.dashboardService.saveDefault(name, widgets), () => undefined);
+      if (this.error()) {
+        return;
+      }
+      await this.run(this.dashboardService.get(name), (layout) => this.saved(layout));
+    } else {
+      await this.run(this.dashboardService.saveMine(name, widgets), (layout) => this.saved(layout));
+    }
+  }
+
+  async reset(): Promise<void> {
+    const confirmed = await firstValueFrom(
+      this.confirmDialogService.confirm({
+        title: $localize`:@@dashboard.reset.title:Reset the dashboard`,
+        message: $localize`:@@dashboard.reset.message:Your customization will be lost and the default dashboard shown again.`,
+        confirmLabel: $localize`:@@dashboard.reset.confirm:Reset`,
+        cancelLabel: $localize`:@@common.button.cancel:Cancel`,
+        confirmColor: 'warn',
+      }),
+    );
+    if (!confirmed) {
+      return;
+    }
+    await this.run(this.dashboardService.resetMine(this.name()), (layout) => this.layout.set(layout));
+  }
+
+  private startEditing(mode: Mode, layout: DashboardLayout): void {
+    // A copy: gridster moves the widgets in place, cancel keeps the layout
+    this.draft.set(structuredClone(layout.widgets));
+    this.catalog.set(layout.catalog);
+    this.error.set(null);
+    this.mode.set(mode);
+  }
+
+  private saved(layout: DashboardLayout): void {
+    this.layout.set(layout);
+    this.mode.set('view');
+    this.draft.set([]);
+    this.snackBar.open($localize`:@@dashboard.saved:Dashboard saved`, undefined, { duration: 3000 });
+  }
+
+  private async run<T>(request: Observable<T>, next: (value: T) => void, loading = false): Promise<void> {
+    this.error.set(null);
+    this.loading.set(loading);
+    this.saving.set(!loading);
+    try {
+      next(await firstValueFrom(request));
+    } catch (error) {
+      this.error.set(
+        error instanceof HttpErrorResponse && typeof error.error?.message === 'string' && error.status === 400
+          ? error.error.message
+          : $localize`:@@dashboard.error:The dashboard could not be loaded or saved.`,
+      );
+    } finally {
+      this.loading.set(false);
+      this.saving.set(false);
+    }
+  }
+}

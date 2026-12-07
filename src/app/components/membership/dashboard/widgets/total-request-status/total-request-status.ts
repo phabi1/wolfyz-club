@@ -1,8 +1,9 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { RequestStatusPipe } from '../../../../../pipes/membership/request-status-pipe';
 import { RequestService } from '../../../../../services/membership/request.service';
 import { TotalWidget } from '../../../../ui/dashboard/widgets/total/total-widget';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { campaignIdSnapshot } from '../../../../../utils/route';
 
 @Component({
   selector: 'app-membership-dashboard-widget-total-request-status',
@@ -13,10 +14,8 @@ import { RouterLink } from '@angular/router';
 export class TotalRequestStatus {
   private readonly requestService = inject(RequestService);
 
-  readonly campaignId = computed(() => {
-    // Replace this with the actual logic to get the campaign ID
-    return 2;
-  });
+  /** Campaign of the page (membership/campaign/:campaignId) */
+  readonly campaignId = signal(campaignIdSnapshot(inject(ActivatedRoute))).asReadonly();
 
   readonly value = signal(0);
   readonly loading = signal(true);

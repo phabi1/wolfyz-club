@@ -1,45 +1,55 @@
-import { Component, input } from '@angular/core';
-import { Gridster, GridsterConfig, GridsterItem, GridsterItemConfig } from 'angular-gridster2';
+import { Component, computed, input, output } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { Gridster, GridsterConfig, GridsterItem } from 'angular-gridster2';
 import { Widget } from './widget';
-import { WidgetOutlet } from "./widget-outlet/widget-outlet";
+import { WidgetOutlet } from './widget-outlet/widget-outlet';
 
+const BASE_OPTIONS: GridsterConfig = {
+  gridType: 'verticalFixed',
+  maxCols: 12,
+  maxItemCols: 12,
+  fixedRowHeight: 100,
+  margin: 14,
+  outerMargin: true,
+  outerMarginTop: 8,
+  outerMarginRight: 8,
+  outerMarginBottom: 8,
+  outerMarginLeft: 8,
+  mobileBreakpoint: 920,
+  useTransformPositioning: true,
+  pushItems: true,
+};
+
+/**
+ * Grid of widgets. When editable, the user moves and resizes them (the widget
+ * objects are updated in place) and can remove them.
+ */
 @Component({
   selector: 'app-ui-dashboard',
-  imports: [Gridster, GridsterItem, WidgetOutlet],
+  imports: [Gridster, GridsterItem, WidgetOutlet, MatButtonModule, MatIconModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css'],
 })
 export class Dashboard {
-  options!: GridsterConfig;
   widgets = input.required<Widget[]>();
+  editable = input(false);
 
-  static itemChange(item: GridsterItemConfig, itemComponent: any) {
-    
-  }
+  /** A widget was moved or resized */
+  readonly changed = output<void>();
+  readonly remove = output<Widget>();
 
-  static itemResize(item: GridsterItemConfig, itemComponent: any) {
-
-  }
-
-  ngOnInit() {
-    this.options = {
-      gridType: 'verticalFixed',
-      maxItemCols: 12,
-      fixedRowHeight: 100,
-      margin: 14,
-      outerMargin: true,
-      outerMarginTop: 8,
-      outerMarginRight: 8,
-      outerMarginBottom: 8,
-      outerMarginLeft: 8,
-      mobileBreakpoint: 920,
-      useTransformPositioning: true,
-      itemChangeCallback: Dashboard.itemChange,
-      itemResizeCallback: Dashboard.itemResize,
+  readonly options = computed<GridsterConfig>(() => {
+    const editable = this.editable();
+    return {
+      ...BASE_OPTIONS,
+      draggable: { enabled: editable },
+      resizable: { enabled: editable },
+      itemChangeCallback: () => {
+        if (editable) {
+          this.changed.emit();
+        }
+      },
     };
-  }
-
-  changedOptions() {
-    this.options = Object.assign({}, this.options);
-  }
+  });
 }
