@@ -9,6 +9,8 @@ import { RouterOutlet } from '@angular/router';
 import { Datagrid } from '../../../../../components/ui/datagrid/datagrid';
 import { DatagridColumn } from '../../../../../components/ui/datagrid/column';
 import { AuthService } from '../../../../../services/auth.service';
+import { ATTENDANCE_VIEW } from '../../../../../models/user/permission';
+import { lastLessonDate } from '../../../../../utils/lesson';
 
 @Component({
   selector: 'app-pages-membership-campaign-lessons-details',
@@ -21,16 +23,39 @@ export class Details {
   readonly store = inject(membershipLessonDetails);
   readonly router = inject(Router);
   readonly route = inject(ActivatedRoute);
-  readonly canEdit = inject(AuthService).hasPermission('membership.campaign.edit');
+  private readonly authService = inject(AuthService);
+  readonly canEdit = this.authService.hasPermission('membership.campaign.edit');
+  readonly canTakeAttendance = this.authService.hasPermission(...ATTENDANCE_VIEW);
 
-  readonly pageActions: PageAction[] = !this.canEdit ? [] : [
-    {
-      label: 'Edit',
-      handler: () => {
-        this.router.navigate(['edit'], { relativeTo: this.route });
+  readonly pageActions: PageAction[] = [
+    ...(!this.canTakeAttendance ? [] : [
+      {
+        label: $localize`:@@membership.attendance.take:Take attendance`,
+        primary: true,
+        handler: () => this.openAttendance(),
       },
-    },
+    ]),
+    ...(!this.canEdit ? [] : [
+      {
+        label: 'Edit',
+        handler: () => {
+          this.router.navigate(['edit'], { relativeTo: this.route });
+        },
+      },
+    ]),
   ];
+
+  /** The attendance register at the last date of the lesson */
+  openAttendance(): void {
+    const lesson = this.store.item();
+    if (!lesson) {
+      return;
+    }
+    this.router.navigate(
+      ['/membership/campaign', this.route.snapshot.paramMap.get('campaignId'), 'attendance'],
+      { queryParams: { date: lastLessonDate(lesson.day) } },
+    );
+  }
 
   participantColumns: DatagridColumn[] = [
     { header: 'First Name', data: 'member.firstname', name: 'firstname' },

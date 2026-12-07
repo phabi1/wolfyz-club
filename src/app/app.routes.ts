@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
 import { isLoggedGuard } from './guards/is-logged-guard';
 import { permissionGuard } from './guards/permission-guard';
-import { MEMBERSHIP_VIEW } from './models/user/permission';
+import { ATTENDANCE_VIEW, MEMBERSHIP_VIEW } from './models/user/permission';
 import { redirectToCampaignGuard } from './guards/redirect-to-campaign-guard';
 import { selectCampaignGuard } from './guards/select-campaign-guard';
+import { unsavedChangesGuard } from './guards/unsaved-changes-guard';
 
 export const routes: Routes = [
   {
@@ -98,6 +99,13 @@ export const routes: Routes = [
                 ],
               },
             ],
+          },
+          {
+            path: 'attendance',
+            canActivate: [permissionGuard(...ATTENDANCE_VIEW)],
+            canDeactivate: [unsavedChangesGuard],
+            loadComponent: () =>
+              import('./pages/membership/campaign/attendance/day/day').then((m) => m.Day),
           },
           {
             path: 'periods',

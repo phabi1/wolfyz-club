@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  min-height: 0;
+}
+
+/* Fills the height given by the page: the members scroll, the header and the save button stay */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.hours {
+  margin-right: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(71 85 105);
+}
+
+button.active {
+  background: rgb(226 232 240);
+}
+
+/* Comment and save button: under the members, always visible */
+.footer {
+  flex-shrink: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(226 232 240);
+}
+
+.footer:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  padding-top: 0.5rem;
+}
+
+/* Save: on the whole width of the column, easy to reach */
+.actions button {
+  flex: 1;
+}
+
+.history {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: rgb(248 250 252);
+}
+
+.occurrence {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.5rem;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.occurrence:hover {
+  background: rgb(241 245 249);
+}
+
+.occurrence.current {
+  background: rgb(226 232 240);
+  font-weight: 600;
+}
+
+.occurrence .count {
+  font-variant-numeric: tabular-nums;
+  color: rgb(71 85 105);
+}
+
+.occurrence .comment {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: rgb(100 116 139);
+}
+
+/* Phone: as on the wheels page, smaller margins to show more members */
+@media (max-width: 767.98px) {
+  .card.paper {
+    padding: 0.75rem;
+  }
+
+  header {
+    margin-bottom: 0.25rem;
+  }
+
+  .footer {
+    padding-top: 0.5rem;
+  }
+
+  .footer mat-form-field {
+    --mat-form-field-container-height: 40px;
+    --mat-form-field-container-vertical-padding: 8px;
+  }
+}

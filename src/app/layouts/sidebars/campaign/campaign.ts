@@ -10,7 +10,7 @@ import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { map } from 'rxjs';
 import { Navbar } from '../../../components/ui/navbar/navbar';
 import { NavItem } from '../../../components/ui/navbar/nav-item';
-import type { Permission } from '../../../models/user/permission';
+import { ATTENDANCE_VIEW, type Permission } from '../../../models/user/permission';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
@@ -30,7 +30,7 @@ export class Campaign {
   links = computed<NavItem[]>(() => {
     const campaignId = this.campaignId();
     this.authService.permissions();
-    const links: { item: NavItem; permission?: Permission }[] = [
+    const links: { item: NavItem; permission?: Permission; permissions?: Permission[] }[] = [
       {
         item: {
           type: 'link',
@@ -64,6 +64,14 @@ export class Campaign {
         },
       },
       {
+        permissions: ATTENDANCE_VIEW,
+        item: {
+          type: 'link',
+          label: $localize`:@@nav.campaign.attendance:Attendance`,
+          to: `/membership/campaign/${campaignId}/attendance`,
+        },
+      },
+      {
         permission: 'membership.campaign.view',
         item: {
           type: 'link',
@@ -90,6 +98,7 @@ export class Campaign {
     ];
     return links
       .filter((link) => !link.permission || this.authService.hasPermission(link.permission))
+      .filter((link) => !link.permissions || this.authService.hasPermission(...link.permissions))
       .map((link) => link.item);
   });
 

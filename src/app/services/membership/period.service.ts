@@ -92,11 +92,15 @@ export class PeriodService {
     );
   }
 
-  print(campaignId: number, selectedPeriod: number): Observable<boolean> {
+  /**
+   * Downloads the attendance sheet of the period (filled with the attendance
+   * already taken), for every lesson or only one.
+   */
+  print(campaignId: number, selectedPeriod: number, lessonId?: number): Observable<boolean> {
     return this.httpClient
       .post(
         `${this.endpoint}/membership/campaigns/${campaignId}/periods/${selectedPeriod}/print`,
-        '',
+        lessonId ? { lesson_id: lessonId } : '',
         { observe: 'response', responseType: 'blob' },
       )
       .pipe(
@@ -106,7 +110,9 @@ export class PeriodService {
           const url = window.URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `period_${selectedPeriod}.pdf`;
+          a.download = lessonId
+            ? `period_${selectedPeriod}_lesson_${lessonId}.pdf`
+            : `period_${selectedPeriod}.pdf`;
           a.click();
           window.URL.revokeObjectURL(url);
           return true;

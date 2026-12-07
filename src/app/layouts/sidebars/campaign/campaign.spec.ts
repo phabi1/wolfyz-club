@@ -43,5 +43,13 @@ describe('Campaign', () => {
 
     permissions.set(['membership.campaign.view', 'membership.subscription.view']);
     expect(labels()).toEqual(['Dashboard', 'Members', 'Periods', 'Lessons', 'Wheels', 'Settings']);
+
+    permissions.set(['membership.campaign.view', 'membership.campaign.edit']);
+    expect(labels()).toEqual(['Dashboard', 'Periods', 'Lessons', 'Attendance', 'Wheels', 'Settings']);
+  });
+
+  it('gives the coaches only the attendance register', () => {
+    permissions.set(['membership.attendance.edit']);
+    expect(labels()).toEqual(['Dashboard', 'Attendance']);
   });
 });

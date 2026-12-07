@@ -1,3 +1,4 @@
+import type { UrlTree } from '@angular/router';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Header } from './header/header';
 import type { PageAction } from './action';
@@ -13,5 +14,8 @@ export class Page {
   headingTitle = input('');
   headingSubtitle = input('');
   actions = input<PageAction[]>([]);
-  backLink = input<string>('');
+  /** A URL, or a UrlTree to carry query parameters */
+  backLink = input<string | UrlTree>('');
+  /** Uses the whole width of the screen instead of a centered column */
+  fullWidth = input(false);
 }

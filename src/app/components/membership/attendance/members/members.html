@@ -1,0 +1,61 @@
+<ul class="m-0 list-none p-0">
+  @for (member of members(); track member.member_id) {
+    <li
+      class="row"
+      [class.present]="member.present === true"
+      [class.absent]="member.present === false"
+    >
+      <span class="who">
+        <span class="name" [title]="memberName(member)">{{ memberName(member) }}</span>
+        @if (!member.enrolled) {
+          <span class="chip" i18n="@@membership.attendance.unenrolled">unenrolled</span>
+        }
+      </span>
+
+      @if (editable()) {
+        <span class="choices" role="group" [attr.aria-label]="memberName(member)">
+          <button
+            type="button"
+            class="choice choice-present"
+            [class.selected]="member.present === true"
+            [attr.aria-pressed]="member.present === true"
+            [disabled]="disabled()"
+            (click)="toggled.emit({ member, present: true })"
+            title="Present"
+            i18n-title="@@membership.attendance.present"
+            aria-label="Present"
+            i18n-aria-label="@@membership.attendance.present"
+          >
+            <mat-icon>check</mat-icon>
+          </button>
+          <button
+            type="button"
+            class="choice choice-absent"
+            [class.selected]="member.present === false"
+            [attr.aria-pressed]="member.present === false"
+            [disabled]="disabled()"
+            (click)="toggled.emit({ member, present: false })"
+            title="Absent"
+            i18n-title="@@membership.attendance.absent"
+            aria-label="Absent"
+            i18n-aria-label="@@membership.attendance.absent"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </span>
+      } @else {
+        @switch (member.present) {
+          @case (true) {
+            <span class="chip chip-present" i18n="@@membership.attendance.present">Present</span>
+          }
+          @case (false) {
+            <span class="chip chip-absent" i18n="@@membership.attendance.absent">Absent</span>
+          }
+          @default {
+            <span class="text-sm text-slate-400">—</span>
+          }
+        }
+      }
+    </li>
+  }
+</ul>

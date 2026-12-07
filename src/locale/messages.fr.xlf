@@ -3047,6 +3047,274 @@
           <context context-type="linenumber">1</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="nav.campaign.attendance" datatype="html">
+        <source>Attendance</source>
+        <target>Présences</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="permission.membership.attendance.view" datatype="html">
+        <source>View the attendance of the lessons</source>
+        <target>Voir les présences aux cours</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/models/user/permission.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="permission.membership.attendance.edit" datatype="html">
+        <source>Take the attendance of the lessons</source>
+        <target>Pointer les présences aux cours</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/models/user/permission.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.pageTitle" datatype="html">
+        <source>Attendance</source>
+        <target>Présences</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.pageSubtitle" datatype="html">
+        <source>Attendance register of the lessons</source>
+        <target>Cahier de présence aux cours</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.today" datatype="html">
+        <source>Today</source>
+        <target>Aujourd'hui</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">34,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.print" datatype="html">
+        <source>Print</source>
+        <target>Imprimer</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.counts" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ store.presentCount() }}"/> present, <x id="INTERPOLATION_1" equiv-text="{{ store.absentCount() }}"/> absent</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ store.presentCount() }}"/> présent(s), <x id="INTERPOLATION_1" equiv-text="{{ store.absentCount() }}"/> absent(s)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.pending" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 to take} other {<x id="INTERPOLATION"/> to take}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 à pointer} other {<x id="INTERPOLATION"/> à pointer}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">16,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.allPresent" datatype="html">
+        <source> All present </source>
+        <target> Tous présents </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">26,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.noMember" datatype="html">
+        <source> No member is enrolled in this lesson. </source>
+        <target> Aucun adhérent n'est inscrit à ce cours. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">100,103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.unenrolled" datatype="html">
+        <source>unenrolled</source>
+        <target>désinscrit</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/members/members.html</context>
+          <context context-type="linenumber">15,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.present" datatype="html">
+        <source>Present</source>
+        <target>Présent</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/members/members.html</context>
+          <context context-type="linenumber">28,30</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/members/members.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.absent" datatype="html">
+        <source>Absent</source>
+        <target>Absent</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/members/members.html</context>
+          <context context-type="linenumber">31,33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/members/members.html</context>
+          <context context-type="linenumber">40,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.comment" datatype="html">
+        <source>Comment</source>
+        <target>Commentaire</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">112,114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.save" datatype="html">
+        <source> Save </source>
+        <target> Enregistrer </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">128,131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.history" datatype="html">
+        <source> Previous lessons </source>
+        <target> Séances précédentes </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">65,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.noHistory" datatype="html">
+        <source> The attendance has not been taken yet. </source>
+        <target> Aucune présence n'a encore été pointée. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.html</context>
+          <context context-type="linenumber">71,74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.unsaved.title" datatype="html">
+        <source>Unsaved attendance</source>
+        <target>Présences non enregistrées</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.ts</context>
+          <context context-type="linenumber">155</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.unsaved.message" datatype="html">
+        <source>The attendance of this date is not saved. Leave it anyway?</source>
+        <target>Les présences de cette date ne sont pas enregistrées. Quitter quand même ?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.unsaved.confirm" datatype="html">
+        <source>Leave</source>
+        <target>Quitter</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.ts</context>
+          <context context-type="linenumber">157</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.take" datatype="html">
+        <source>Take attendance</source>
+        <target>Pointer</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/lessons/details/details.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.previousDay" datatype="html">
+        <source>Previous day of lessons</source>
+        <target>Jour de cours précédent</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.nextDay" datatype="html">
+        <source>Next day of lessons</source>
+        <target>Jour de cours suivant</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.lessonsOfDay" datatype="html">
+        <source>Lessons of the day</source>
+        <target>Cours du jour</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">66,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.previousLessons" datatype="html">
+        <source>Previous lessons</source>
+        <target>Cours précédents</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">72,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.nextLessons" datatype="html">
+        <source>Next lessons</source>
+        <target>Cours suivants</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">95,96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.noLessonThisDay" datatype="html">
+        <source> No lesson this day. </source>
+        <target> Aucun cours ce jour. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/attendance/day/day.html</context>
+          <context context-type="linenumber">50,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.savedLesson" datatype="html">
+        <source>Attendance of <x id="lesson" equiv-text="this.lesson().title"/> saved</source>
+        <target>Présences du cours <x id="lesson" equiv-text="this.lesson().title"/> enregistrées</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.ts</context>
+          <context context-type="linenumber">164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.readOnly.permission" datatype="html">
+        <source>You can view the attendance but not take it.</source>
+        <target>Vous pouvez consulter les présences mais pas les pointer.</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.error.dateOutOfCampaign" datatype="html">
+        <source>This date is not in the campaign.</source>
+        <target>Cette date n'est pas dans la campagne.</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.error.lessonNotFound" datatype="html">
+        <source>This lesson does not exist anymore.</source>
+        <target>Ce cours n'existe plus.</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.error.memberNotEnrolled" datatype="html">
+        <source>A member is not enrolled in this lesson anymore: reload the page.</source>
+        <target>Un membre n'est plus inscrit à ce cours : rechargez la page.</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.error.forbidden" datatype="html">
+        <source>You are not allowed to take the attendance: sign in again if your permissions changed.</source>
+        <target>Vous n'avez pas le droit de pointer : reconnectez-vous si vos droits ont changé.</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.upcoming" datatype="html">
+        <source>Upcoming day</source>
+        <target>Jour à venir</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

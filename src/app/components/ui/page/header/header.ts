@@ -1,3 +1,4 @@
+import type { UrlTree } from '@angular/router';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -16,5 +17,6 @@ export class Header {
   headingTitle = input('');
   headingSubtitle = input('');
   actions = input<PageAction[]>([]);
-  backLink = input<string>('');
+  /** A URL, or a UrlTree to carry query parameters */
+  backLink = input<string | UrlTree>('');
 }
