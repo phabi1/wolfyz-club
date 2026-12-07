@@ -1,19 +1,11 @@
-import { Component, computed, inject } from '@angular/core';
-import { Dashboard } from '../../components/ui/dashboard/dashboard';
-import type { Widget } from '../../components/ui/dashboard/widget';
+import { Component } from '@angular/core';
+import { EditableDashboard } from '../../components/dashboard/editable-dashboard/editable-dashboard';
 import { provideDashboardWidgets } from '../../components/ui/dashboard/widget-registry';
-import { MEMBERSHIP_VIEW, type Permission } from '../../models/user/permission';
-import { AuthService } from '../../services/auth.service';
 
-/** Widgets whose data needs one of these permissions (the API refuses it otherwise). */
-const WIDGET_PERMISSIONS: Record<string, Permission[]> = {
-  'current-campaign': MEMBERSHIP_VIEW,
-  'bank-amount': ['billing.view'],
-};
-
+/** Home dashboard: its layout comes from the API (dashboard "home"). */
 @Component({
-  selector: 'app-pages-membership-campaign-dashboard',
-  imports: [Dashboard],
+  selector: 'app-pages-dashboard',
+  imports: [EditableDashboard],
   providers: [
     provideDashboardWidgets({
       welcome: () =>
@@ -22,7 +14,7 @@ const WIDGET_PERMISSIONS: Record<string, Permission[]> = {
         import('../../components/dashboard/widgets/current-campaign/current-campaign').then(
           (m) => m.CurrentCampaign,
         ),
-        'bank-amount': () =>
+      'bank-amount': () =>
         import('../../components/dashboard/widgets/bank-amount/bank-amount').then(
           (m) => m.BankAmount,
         ),
@@ -32,20 +24,9 @@ const WIDGET_PERMISSIONS: Record<string, Permission[]> = {
   styleUrls: ['./dashboard.css'],
 })
 export class RootDashboard {
-  private readonly authService = inject(AuthService);
-
-  private readonly allWidgets: Widget[] = [
-    { cols: 2, rows: 2, y: 0, x: 0, type: 'welcome', settings: {} },
-    { cols: 2, rows: 2, y: 0, x: 2, type: 'current-campaign', settings: {} },
-    { cols: 1, rows: 2, y: 1, x: 0, type: 'bank-amount', settings: {} },
-  ];
-
-  /** Widgets the user's permissions give access to. */
-  readonly widgets = computed(() => {
-    this.authService.permissions();
-    return this.allWidgets.filter((widget) => {
-      const permissions = WIDGET_PERMISSIONS[widget.type];
-      return !permissions || this.authService.hasPermission(...permissions);
-    });
-  });
+  readonly labels: Record<string, string> = {
+    welcome: $localize`:@@dashboard.widget.welcome:Welcome`,
+    'current-campaign': $localize`:@@dashboard.widget.currentCampaign:Current campaign`,
+    'bank-amount': $localize`:@@dashboard.widget.bankAmount:Bank amount`,
+  };
 }
