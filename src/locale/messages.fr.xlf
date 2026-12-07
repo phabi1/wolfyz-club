@@ -3479,6 +3479,34 @@
         <source>The participants could not be cancelled.</source>
         <target>Les participants n'ont pas pu être annulés.</target>
       </trans-unit>
+      <trans-unit id="event.participant.status.active" datatype="html">
+        <source>Active</source>
+        <target>Actif</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.status.pending" datatype="html">
+        <source>Pending payment</source>
+        <target>En attente de paiement</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.status.paid" datatype="html">
+        <source>Paid</source>
+        <target>Payée</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.status.cancelled" datatype="html">
+        <source>Cancelled</source>
+        <target>Annulée</target>
+      </trans-unit>
+      <trans-unit id="event.checkout.status" datatype="html">
+        <source>Status</source>
+        <target>Statut</target>
+      </trans-unit>
+      <trans-unit id="event.details.participantStatus" datatype="html">
+        <source>Participant</source>
+        <target>Participant</target>
+      </trans-unit>
+      <trans-unit id="event.details.checkoutStatus" datatype="html">
+        <source>Registration</source>
+        <target>Inscription</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

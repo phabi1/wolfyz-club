@@ -19,13 +19,9 @@
             {{ participant.ticket?.title | notProvided }}
           </ng-template>
           <ng-template appUiDetailItem label="Status">
-            @if (isCancelled(participant)) {
-              <span class="cancelled" i18n="@@event.participant.status.cancelled">Cancelled</span>
-              @if (participant.cancelled_at; as cancelledAt) {
-                ({{ cancelledAt * 1000 | date }})
-              }
-            } @else {
-              {{ participant.checkout?.status | notProvided }}
+            <app-event-participant-status-badge [status]="participant.status"></app-event-participant-status-badge>
+            @if (isCancelled(participant) && participant.cancelled_at) {
+              <span class="ml-1">({{ participant.cancelled_at * 1000 | date }})</span>
             }
           </ng-template>
           <ng-template appUiDetailItem label="Registered At">
@@ -53,6 +49,9 @@
         <section class="block">
           <h2 class="block-title" i18n="@@event.checkout.payment">Payment</h2>
           <app-ui-details>
+            <ng-template appUiDetailItem label="Status" i18n-label="@@event.checkout.status">
+              <app-event-checkout-status-badge [status]="checkout.status"></app-event-checkout-status-badge>
+            </ng-template>
             <ng-template appUiDetailItem label="Amount" i18n-label="@@event.checkout.amount">
               {{ checkout.amount ?? 0 | amount }}
             </ng-template>
@@ -95,8 +94,8 @@
                 <li>
                   @if (isCancelled(other)) {
                     <span class="cancelled">
-                      {{ other.firstname }} {{ other.lastname }} ·
-                      <span i18n="@@event.participant.status.cancelled">Cancelled</span>
+                      {{ other.firstname }} {{ other.lastname }}
+                      <app-event-participant-status-badge [status]="other.status"></app-event-participant-status-badge>
                     </span>
                   } @else {
                     <mat-checkbox

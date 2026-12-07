@@ -13,11 +13,24 @@ import { NotProvidedPipe } from '../../../../pipes/not-provided-pipe';
 import { eventTypeLabel } from '../../../../models/event/event';
 import { ParticipantService } from '../../../../services/event/participant.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { provideDatagrid } from '../../../../components/ui/datagrid/provider';
 
 @Component({
   selector: 'app-details',
   imports: [Page, UiDetails, DetailItem, DatePipe, Datagrid, NotProvidedPipe, RouterOutlet, RouterLink, MatButtonModule],
-  providers: [eventEventDetailsStore],
+  providers: [
+    eventEventDetailsStore,
+    provideDatagrid({
+      'participant-status': () =>
+        import(
+          '../../../../components/event/datagrid/table/cell/participant-status/participant-status'
+        ).then((m) => m.ParticipantStatus),
+      'checkout-status': () =>
+        import('../../../../components/event/datagrid/table/cell/checkout-status/checkout-status').then(
+          (m) => m.CheckoutStatus,
+        ),
+    }),
+  ],
   templateUrl: './details.html',
   styleUrl: './details.css',
 })
@@ -79,9 +92,16 @@ export class Details {
       data: 'ticket.title',
     },
     {
-      header: 'Status',
+      header: $localize`:@@event.details.participantStatus:Participant`,
       name: 'status',
-      data: 'display_status',
+      data: 'status',
+      cell: 'participant-status',
+    },
+    {
+      header: $localize`:@@event.details.checkoutStatus:Registration`,
+      name: 'checkout_status',
+      data: 'checkout.status',
+      cell: 'checkout-status',
     },
     {
       header: 'Registered At',

@@ -29,6 +29,8 @@ import { DetailItem } from '../../../../components/ui/details/detail-item';
 import { Details } from '../../../../components/ui/details/details';
 import { NotProvidedPipe } from '../../../../pipes/not-provided-pipe';
 import { DatePipe } from '../../../../pipes/date-pipe';
+import { CheckoutStatusBadge } from '../../../../components/event/status-badge/checkout-status-badge';
+import { ParticipantStatusBadge } from '../../../../components/event/status-badge/participant-status-badge';
 
 @Component({
   selector: 'app-pages-event-events-info',
@@ -42,6 +44,8 @@ import { DatePipe } from '../../../../pipes/date-pipe';
     NotProvidedPipe,
     AmountPipe,
     DatePipe,
+    ParticipantStatusBadge,
+    CheckoutStatusBadge,
   ],
   providers: [eventEventInfoStore],
   templateUrl: './info.html',

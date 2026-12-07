@@ -27,14 +27,40 @@ describe('Details', () => {
     await fixture.whenStable();
   });
 
-  async function load(eventType: string): Promise<void> {
+  async function load(eventType: string, participants: unknown[] = []): Promise<void> {
     http.expectOne('http://api.test/event/events/7').flush({ id: 7, title: 'Stage', event_type: eventType });
     http
       .expectOne((req) => req.url === 'http://api.test/event/events/7/participants')
-      .flush({ items: [], total: 0 });
+      .flush({ items: participants, total: participants.length });
     fixture.detectChanges();
     await fixture.whenStable();
   }
+
+  it('shows the status of each participant and of its registration as badges', async () => {
+    await load('other', [
+      { id: 1, firstname: 'Ada', lastname: 'L', status: 'active', checkout: { status: 'paid' } },
+      { id: 2, firstname: 'Alan', lastname: 'T', status: 'cancelled', checkout: { status: 'pending' } },
+    ]);
+
+    const colour = (badge: HTMLElement) =>
+      ['green', 'red', 'yellow'].find((c) => badge.className.includes(`bg-${c}-500`)) ?? 'other';
+    const badges = () =>
+      (Array.from(fixture.nativeElement.querySelectorAll('app-ui-badge')) as HTMLElement[]).map((badge) => [
+        badge.textContent?.trim(),
+        colour(badge),
+      ]);
+    // The cells are loaded lazily.
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(badges()).toHaveLength(4);
+    });
+    expect(badges()).toEqual([
+      ['Active', 'green'],
+      ['Paid', 'green'],
+      ['Cancelled', 'red'],
+      ['Pending payment', 'yellow'],
+    ]);
+  });
 
   const attendanceButton = () =>
     (Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[]).find(
