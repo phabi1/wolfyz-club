@@ -4,6 +4,7 @@ export type WheelAssignment = {
   id: number;
   member_id: number;
   wheel_id: number;
-  wheel: Wheel;
-  assigned_at: Date;
-} 
+  wheel: Wheel | null;
+  /** Unix timestamp (seconds) */
+  assigned_at: number | null;
+}

@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { ConfigService } from '../config.service';
 import { Observable, map } from 'rxjs';
 import { Campaign } from '../../models/membership/campaign';
+import type { WheelProgressMember } from '../../models/membership/wheel-progress';
 import { toDate, toTimestamp } from '../../utils/date';
 
 @Injectable({
@@ -46,6 +47,13 @@ export class CampaignService {
     return this.httpClient.put<{ success: boolean }>(
       `${this.endpoint}/${campaignId}/settings`,
       settings,
+    );
+  }
+
+  /** The members of the campaign with all the wheels they obtained */
+  public wheelProgress(campaignId: number): Observable<{ items: WheelProgressMember[] }> {
+    return this.httpClient.get<{ items: WheelProgressMember[] }>(
+      `${this.endpoint}/${campaignId}/wheel-progress`,
     );
   }
 

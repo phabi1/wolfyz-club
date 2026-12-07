@@ -1112,6 +1112,27 @@
           <context context-type="linenumber">32,33</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="membership.subscriptions.wheels.title" datatype="html">
+        <source>Wheels</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/subscription/details/info/wheels/wheels.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.wheels.subtitle" datatype="html">
+        <source>Wheels obtained by the member</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/subscription/details/info/wheels/wheels.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.wheels.empty" datatype="html">
+        <source>No wheel obtained yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/subscription/details/info/wheels/wheels.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="membership.subscriptions.sessions.title" datatype="html">
         <source>Sessions</source>
         <context-group purpose="location">
@@ -2122,6 +2143,115 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/logout/logout.html</context>
           <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.campaign.wheels" datatype="html">
+        <source>Wheels</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.pageTitle" datatype="html">
+        <source>Wheels</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.pageSubtitle" datatype="html">
+        <source>Wheels passed at the end of the season</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.search" datatype="html">
+        <source>Search a member</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.date" datatype="html">
+        <source>Date obtained</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.save" datatype="html">
+        <source> Save (<x id="INTERPOLATION" equiv-text="{{ store.selectedCount() }}"/>) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">38,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.empty" datatype="html">
+        <source>No member found.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">54,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.candidates" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 member can pass it} other {<x id="INTERPOLATION"/> members can pass it}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.doneCount" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 member} other {<x id="INTERPOLATION"/> members}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">78,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.unselectAll" datatype="html">
+        <source>Unselect all</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">87,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.selectAll" datatype="html">
+        <source>Select all</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">89,91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.undo.title" datatype="html">
+        <source>Cancel the wheel</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.done" datatype="html">
+        <source>Path completed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.undo.message" datatype="html">
+        <source>Remove the wheel <x id="wheel" equiv-text="current.wheel.title"/> from <x id="member" equiv-text="this.memberName(row)"/>?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.ts</context>
+          <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.undo.confirm" datatype="html">
+        <source>Remove</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.ts</context>
+          <context context-type="linenumber">131</context>
         </context-group>
       </trans-unit>
     </body>

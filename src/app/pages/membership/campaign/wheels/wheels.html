@@ -1,0 +1,140 @@
+<app-ui-page
+  headingTitle="Wheels"
+  headingSubtitle="Wheels passed at the end of the season"
+  i18n-headingTitle="@@membership.wheels.pageTitle"
+  i18n-headingSubtitle="@@membership.wheels.pageSubtitle"
+>
+  <div class="toolbar paper mb-4">
+    <mat-form-field class="grow">
+      <mat-label i18n="@@membership.wheels.search">Search a member</mat-label>
+      <input
+        matInput
+        type="search"
+        [value]="store.search()"
+        (input)="onSearch($any($event.target).value)"
+      />
+      <mat-icon matIconSuffix>search</mat-icon>
+    </mat-form-field>
+
+    @if (canEdit) {
+      <mat-form-field>
+        <mat-label i18n="@@membership.wheels.date">Date obtained</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          [value]="store.date()"
+          (dateChange)="onDateChange($event.value)"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        [disabled]="!store.selectedCount() || store.saving()"
+        (click)="save()"
+        i18n="@@membership.wheels.save"
+      >
+        Save ({{ store.selectedCount() }})
+      </button>
+    }
+  </div>
+
+  @if (errorMessage(); as message) {
+    <p
+      class="mb-3 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[0.8rem] text-red-700"
+    >
+      {{ message }}
+    </p>
+  }
+
+  @if (store.loading()) {
+    <p i18n="@@common.label.loading">Loading...</p>
+  } @else if (!store.groups().length) {
+    <p class="text-sm text-slate-500" i18n="@@membership.wheels.empty">No member found.</p>
+  } @else {
+    <div class="flex flex-col gap-4" [class.opacity-60]="store.saving()">
+      @for (group of store.groups(); track group.wheel?.id ?? 0) {
+        <section class="paper" [attr.aria-label]="group.wheel?.title ?? doneTitle">
+          <header class="mb-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              @if (group.wheel; as wheel) {
+                <app-membership-wheel-badge
+                  [color]="wheel.color"
+                  [label]="wheel.title"
+                ></app-membership-wheel-badge>
+              }
+              <div>
+                <h3 class="m-0 text-base font-bold text-slate-900">
+                  {{ group.wheel?.title ?? doneTitle }}
+                </h3>
+                <p class="m-0 text-sm text-slate-600">
+                  @if (group.wheel) {
+                    <span i18n="@@membership.wheels.candidates"
+                      >{group.rows.length, plural, =1 {1 member can pass it} other {{{ group.rows.length }} members can pass it}}</span
+                    >
+                  } @else {
+                    <span i18n="@@membership.wheels.doneCount"
+                      >{group.rows.length, plural, =1 {1 member} other {{{ group.rows.length }} members}}</span
+                    >
+                  }
+                </p>
+              </div>
+            </div>
+            @if (canEdit && group.wheel) {
+              <button mat-button (click)="toggleGroup(group)">
+                @if (groupSelectedCount(group)) {
+                  <span i18n="@@membership.wheels.unselectAll">Unselect all</span>
+                } @else {
+                  <span i18n="@@membership.wheels.selectAll">Select all</span>
+                }
+              </button>
+            }
+          </header>
+
+          <ul class="m-0 list-none p-0">
+            @for (row of group.rows; track row.member.member_id) {
+              <li class="row">
+                @if (canEdit && group.wheel; as wheel) {
+                  <mat-checkbox
+                    [checked]="isSelected(row, wheel)"
+                    [disabled]="isSelectedElsewhere(row, wheel) || store.saving()"
+                    (change)="toggle(row, wheel)"
+                  >
+                    {{ memberName(row) }}
+                  </mat-checkbox>
+                } @else {
+                  <span class="name">{{ memberName(row) }}</span>
+                }
+
+                <span class="current">
+                  @for (current of row.current; track current.assignment.id) {
+                    <span class="flex items-center">
+                      <app-membership-wheel-badge
+                        size="small"
+                        [color]="current.wheel.color"
+                        [label]="currentLabel(current)"
+                      ></app-membership-wheel-badge>
+                      @if (canEdit && current.undoable) {
+                        <button
+                          mat-icon-button
+                          class="undo"
+                          [disabled]="store.undoing().includes(current.assignment.id)"
+                          (click)="undo(row, current)"
+                          aria-label="Cancel the wheel"
+                          i18n-aria-label="@@membership.wheels.undo.title"
+                        >
+                          <mat-icon>undo</mat-icon>
+                        </button>
+                      }
+                    </span>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
+</app-ui-page>

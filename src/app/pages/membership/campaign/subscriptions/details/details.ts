@@ -7,6 +7,7 @@ import { License } from '../../../../../components/membership/subscription/detai
 import { MemberSection } from '../../../../../components/membership/subscription/details/info/member/member';
 import { OverviewSection } from '../../../../../components/membership/subscription/details/info/overview/overview';
 import { SessionsSection } from '../../../../../components/membership/subscription/details/info/sessions/sessions';
+import { WheelsSection } from '../../../../../components/membership/subscription/details/info/wheels/wheels';
 import { Page } from '../../../../../components/ui/page/page';
 import type { Session } from '../../../../../models/membership/session';
 import type { Subscription } from '../../../../../models/membership/subscription';
@@ -17,7 +18,7 @@ import {
 
 @Component({
   selector: 'app-pages-membership-campaign-subscriptions-details',
-  imports: [Page, OverviewSection, SessionsSection, MemberSection, ContactsSection, License],
+  imports: [Page, OverviewSection, SessionsSection, MemberSection, ContactsSection, License, WheelsSection],
   providers: [membershipSubscriptionDetails],
   templateUrl: './details.html',
   styleUrls: ['./details.css'],

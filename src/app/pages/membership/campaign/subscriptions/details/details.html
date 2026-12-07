@@ -18,6 +18,10 @@
         [busy]="isMemberUpdating()"
         (change)="onMemberChange($event)"
       ></app-membership-subscription-details-member-section>
+      <app-membership-subscription-details-wheels-section
+        [assignments]="store.wheels()"
+        [loading]="store.wheelsLoading()"
+      ></app-membership-subscription-details-wheels-section>
       <app-membership-subscription-details-license-section
         [canEdit]="canEdit"
         [item]="store.item()"
