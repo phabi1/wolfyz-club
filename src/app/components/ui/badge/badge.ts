@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, HostBinding, input, ViewEncapsulation } from '@angular/core';
 
+export type BadgeTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+
 @Component({
   selector: 'app-ui-badge',
   imports: [],
@@ -35,7 +37,7 @@ export class Badge {
   }
 
   readonly label = input<string>('Badge');
-  readonly tone = input<'neutral' | 'info' | 'success' | 'warning' | 'danger'>('neutral');
+  readonly tone = input<BadgeTone>('neutral');
 
   readonly badgeClass = computed(() => {
     

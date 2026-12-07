@@ -8,7 +8,7 @@ import { checkoutStatus } from '../../../models/event/status';
   imports: [Badge],
   template: `
     @if (info(); as info) {
-      <app-ui-badge [label]="info.label" [tone]="info.tone"></app-ui-badge>
+      <app-ui-badge [label]="info.label" [tone]="info.color"></app-ui-badge>
     } @else {
       <span class="text-slate-400">—</span>
     }

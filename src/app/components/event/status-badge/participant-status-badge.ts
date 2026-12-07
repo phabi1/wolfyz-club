@@ -6,7 +6,7 @@ import { participantStatus } from '../../../models/event/status';
 @Component({
   selector: 'app-event-participant-status-badge',
   imports: [Badge],
-  template: `<app-ui-badge [label]="info().label" [tone]="info().tone"></app-ui-badge>`,
+  template: `<app-ui-badge [label]="info().label" [tone]="info().color"></app-ui-badge>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ParticipantStatusBadge {

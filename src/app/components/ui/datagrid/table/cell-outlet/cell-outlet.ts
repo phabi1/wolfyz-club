@@ -13,7 +13,16 @@ export class CellOutlet {
   cells = inject(DATAGRID_CELLS);
   row = input.required<any>();
   column = input.required<any>();
-  cmp = signal<Type<Cell> | null>(null);
+  /** The last cell component loaded, with its type. */
+  private readonly loaded = signal<{ type: string; cmp: Type<Cell> | null } | null>(null);
+  /**
+   * Shown only once the component of the current type is loaded: the inputs
+   * (options) of a type must not reach the component of another one.
+   */
+  cmp = computed(() => {
+    const loaded = this.loaded();
+    return loaded && loaded.type === this.cell().type ? loaded.cmp : null;
+  });
 
   value = computed(() => {
     const column = this.column();
@@ -38,6 +47,8 @@ export class CellOutlet {
         type = column.cell;
       } else if (typeof column.cell === 'object' && column.cell.type) {
         type = column.cell.type;
+        // Given to the cell as inputs (e.g. the mapping of a badge cell).
+        options = column.cell.options ?? {};
       }
     } else if (column.type) {
       type = column.type;
@@ -54,7 +65,11 @@ export class CellOutlet {
     effect(async () => {
       const { type } = this.cell();
       const fn = this.cells[type];
-      this.cmp.set(fn ? await fn() : null);
+      const cmp = fn ? await fn() : null;
+      // A slower load of a previous type must not replace the current one.
+      if (this.cell().type === type) {
+        this.loaded.set({ type, cmp });
+      }
     });
 
     effect(() => {
