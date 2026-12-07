@@ -1,0 +1,33 @@
+<section class="paper" aria-labelledby="subscription-wheels-title">
+  <div class="mb-4">
+    <h3
+      id="subscription-wheels-title"
+      class="m-0 text-base font-bold tracking-[0.01em] text-slate-900"
+      i18n="@@membership.subscriptions.wheels.title"
+    >
+      Wheels
+    </h3>
+    <p class="m-0 text-sm text-slate-600" i18n="@@membership.subscriptions.wheels.subtitle">
+      Wheels obtained by the member
+    </p>
+  </div>
+
+  @if (loading()) {
+    <p class="m-0 text-sm text-slate-500" i18n="@@common.label.loading">Loading...</p>
+  } @else if (!assignments().length) {
+    <p class="m-0 text-sm text-slate-500" i18n="@@membership.subscriptions.wheels.empty">
+      No wheel obtained yet.
+    </p>
+  } @else {
+    <ul class="m-0 flex list-none flex-wrap gap-3 p-0">
+      @for (assignment of assignments(); track assignment.id) {
+        <li>
+          <app-membership-wheel-badge
+            [color]="assignment.wheel?.color"
+            [label]="label(assignment)"
+          ></app-membership-wheel-badge>
+        </li>
+      }
+    </ul>
+  }
+</section>

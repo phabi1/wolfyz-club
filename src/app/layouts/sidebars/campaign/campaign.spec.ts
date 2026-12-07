@@ -42,6 +42,6 @@ describe('Campaign', () => {
     expect(labels()).toEqual(['Dashboard', 'Requests']);
 
     permissions.set(['membership.campaign.view', 'membership.subscription.view']);
-    expect(labels()).toEqual(['Dashboard', 'Members', 'Periods', 'Lessons', 'Settings']);
+    expect(labels()).toEqual(['Dashboard', 'Members', 'Periods', 'Lessons', 'Wheels', 'Settings']);
   });
 });

@@ -159,6 +159,12 @@ export const routes: Routes = [
             ],
           },
           {
+            path: 'wheels',
+            canActivate: [permissionGuard('membership.campaign.view')],
+            loadComponent: () =>
+              import('./pages/membership/campaign/wheels/wheels').then((m) => m.Wheels),
+          },
+          {
             path: 'requests',
             canActivate: [permissionGuard('membership.request.view')],
             children: [

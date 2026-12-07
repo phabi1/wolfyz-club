@@ -1,0 +1,24 @@
+<span
+  class="wheel"
+  [class.small]="size() === 'small'"
+  role="img"
+  [attr.aria-label]="label()"
+  [matTooltip]="label()"
+>
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <!-- Tire (urethane), in the color of the wheel -->
+    <circle cx="16" cy="16" r="15" [attr.fill]="tireColor()" class="wheel-tire" />
+    <!-- Rounded edge of the tire -->
+    <circle cx="16" cy="16" r="12.6" fill="none" class="wheel-edge" />
+
+    <!-- Hub -->
+    <circle cx="16" cy="16" r="9.5" class="wheel-hub" />
+    @for (hole of holes; track $index) {
+      <circle [attr.cx]="hole.x" [attr.cy]="hole.y" r="1.9" class="wheel-hole" />
+    }
+
+    <!-- Bearing and axle -->
+    <circle cx="16" cy="16" r="3.6" class="wheel-bearing" />
+    <circle cx="16" cy="16" r="1.5" class="wheel-axle" />
+  </svg>
+</span>

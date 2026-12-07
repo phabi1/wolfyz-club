@@ -64,6 +64,14 @@ export class Campaign {
         },
       },
       {
+        permission: 'membership.campaign.view',
+        item: {
+          type: 'link',
+          label: $localize`:@@nav.campaign.wheels:Wheels`,
+          to: `/membership/campaign/${campaignId}/wheels`,
+        },
+      },
+      {
         permission: 'membership.request.view',
         item: {
           type: 'link',

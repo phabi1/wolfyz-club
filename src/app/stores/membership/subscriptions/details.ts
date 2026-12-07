@@ -18,6 +18,7 @@ import type { Discipline } from '../../../models/membership/discipline';
 import { Lesson } from '../../../models/membership/lesson';
 import type { Session } from '../../../models/membership/session';
 import type { SubscriptionDiscipline } from '../../../models/membership/subscription-discipline';
+import type { WheelAssignment } from '../../../models/membership/wheel-assignment';
 import {
   createEmptySubscription,
   type Subscription,
@@ -30,6 +31,7 @@ import { MemberService } from '../../../services/membership/member.service';
 import { SessionService } from '../../../services/membership/session.service';
 import { SubscriptionDisciplineService } from '../../../services/membership/subscription-discipline.service';
 import { SubscriptionService } from '../../../services/membership/subscription.service';
+import { WheelAssignmentService } from '../../../services/membership/wheel-assignment.service';
 import { EntityServiceWithCampaign } from '../../../services/membership/entity-service-with-campaign.interface';
 import { campaignId$, campaignIdSnapshot } from '../../../utils/route';
 
@@ -40,6 +42,8 @@ type State = {
   disciplines: Discipline[];
   id: number | null;
   item: Subscription;
+  wheels: WheelAssignment[];
+  wheelsLoading: boolean;
   loading: boolean;
   updating: string[];
   error: any | null;
@@ -49,6 +53,8 @@ const initialState: State = {
   campaignId: null,
   id: null,
   item: createEmptySubscription(),
+  wheels: [],
+  wheelsLoading: false,
   loading: false,
   lessons: [],
   campaign: null,
@@ -66,6 +72,7 @@ export const membershipSubscriptionDetailsEvents = eventGroup({
     load: type<{ id: number }>(),
     loadSuccess: type<{ item: Subscription }>(),
     loadFailure: type<{ error: any }>(),
+    loadWheelsSuccess: type<{ wheels: WheelAssignment[] }>(),
     update: type<{
       member?: Partial<Subscription['member']>;
       license?: Partial<SubscriptionLicense>;
@@ -109,6 +116,12 @@ export const membershipSubscriptionDetails = signalStore(
     on(membershipSubscriptionDetailsEvents.loadSuccess, ({ payload: { item } }) => ({
       loading: false,
       item,
+      wheels: [],
+      wheelsLoading: true,
+    })),
+    on(membershipSubscriptionDetailsEvents.loadWheelsSuccess, ({ payload: { wheels } }) => ({
+      wheels,
+      wheelsLoading: false,
     })),
     on(membershipSubscriptionDetailsEvents.loadFailure, ({ payload: { error } }) => ({
       loading: false,
@@ -200,6 +213,7 @@ export const membershipSubscriptionDetails = signalStore(
       sessionService = inject(SessionService),
       subscriptionDisciplineService = inject(SubscriptionDisciplineService),
       memberService = inject(MemberService),
+      wheelAssignmentService = inject(WheelAssignmentService),
     ) => ({
       init$: events.on(membershipSubscriptionDetailsEvents.init).pipe(
         switchMap(({ payload: { campaignId } }) =>
@@ -231,6 +245,18 @@ export const membershipSubscriptionDetails = signalStore(
               error: (error) => membershipSubscriptionDetailsEvents.loadFailure({ error }),
             }),
           ),
+        ),
+      ),
+      loadWheels$: events.on(membershipSubscriptionDetailsEvents.loadSuccess).pipe(
+        switchMap(({ payload: { item } }) =>
+          (item.member_id
+            ? wheelAssignmentService.itemsByMember(item.member_id).pipe(
+                map(({ items }) => items),
+                // Wheels are informative only, never block the page
+                catchError(() => of([] as WheelAssignment[])),
+              )
+            : of([] as WheelAssignment[])
+          ).pipe(map((wheels) => membershipSubscriptionDetailsEvents.loadWheelsSuccess({ wheels }))),
         ),
       ),
       update$: events.on(membershipSubscriptionDetailsEvents.update).pipe(
