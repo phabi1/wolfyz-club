@@ -81,7 +81,7 @@ export class Details {
     {
       header: 'Status',
       name: 'status',
-      data: 'checkout.status',
+      data: 'display_status',
     },
     {
       header: 'Registered At',

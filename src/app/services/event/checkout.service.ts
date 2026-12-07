@@ -21,4 +21,19 @@ export class CheckoutService {
       {},
     );
   }
+
+  /**
+   * Cancels participants of a registration. The registration is cancelled
+   * too when none of its participants is left.
+   */
+  public cancelParticipants(
+    eventId: number,
+    checkoutId: number,
+    participantIds: number[],
+  ): Observable<{ success: boolean }> {
+    return this.httpClient.post<{ success: boolean }>(
+      `${this.endpoint}/event/events/${eventId}/checkouts/${checkoutId}/cancel`,
+      { participant_ids: participantIds },
+    );
+  }
 }

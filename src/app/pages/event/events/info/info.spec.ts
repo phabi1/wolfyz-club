@@ -29,16 +29,35 @@ describe('Info', () => {
     },
   });
 
-  async function load(checkout: Record<string, unknown>): Promise<void> {
-    http
-      .expectOne('http://api.test/event/events/7/participants/3')
-      .flush(participant(checkout));
+  /** The other participants of the registration, besides Ada (id 3). */
+  async function load(
+    checkout: Record<string, unknown>,
+    others: Record<string, unknown>[] = [],
+    status = 'active',
+  ): Promise<void> {
+    const ada = { ...participant(checkout), status };
+    http.expectOne('http://api.test/event/events/7/participants/3').flush(ada);
     http
       .expectOne((req) => req.url === 'http://api.test/event/events/7/participant-fields')
       .flush({ items: [], total: 0 });
+    if (checkout['id']) {
+      const req = http.expectOne((r) => r.url === 'http://api.test/event/events/7/participants');
+      expect(req.request.params.get('filters')).toBe(`checkout_id:eq:${checkout['id']}`);
+      req.flush({ items: [ada, ...others], total: others.length + 1 });
+    }
     fixture.detectChanges();
     await fixture.whenStable();
   }
+
+  const buttonWithText = (text: string) =>
+    (Array.from(document.querySelectorAll('button')) as HTMLButtonElement[]).find(
+      (button) => button.textContent?.trim() === text,
+    );
+
+  const checkboxOf = (name: string) =>
+    (Array.from(document.querySelectorAll('mat-checkbox')) as HTMLElement[])
+      .find((checkbox) => checkbox.textContent?.includes(name))
+      ?.querySelector('input') as HTMLInputElement | undefined;
 
   const markAsPaidButton = () =>
     (Array.from(document.querySelectorAll('button')) as HTMLButtonElement[]).find(
@@ -126,5 +145,69 @@ describe('Info', () => {
   it('has no button for a free registration', async () => {
     await load({ id: 12, status: 'pending', amount: 0 });
     expect(component.canMarkAsPaid()).toBe(false);
+  });
+
+  it('cancels the participant of a registration of one', async () => {
+    await load({ id: 12, status: 'paid', amount: 1500 });
+
+    buttonWithText('Cancel participant')!.click();
+
+    expect(confirm.mock.calls[0][0].message).toContain('Cancel Ada Lovelace?');
+    expect(confirm.mock.calls[0][0].message).toContain('the registration will be cancelled');
+    const req = http.expectOne({
+      method: 'POST',
+      url: 'http://api.test/event/events/7/checkouts/12/cancel',
+    });
+    expect(req.request.body).toEqual({ participant_ids: [3] });
+    req.flush({ success: true });
+    // Reloaded to show the new status.
+    await load({ id: 12, status: 'cancelled', amount: 1500 }, [], 'cancelled');
+    expect(document.body.textContent).toContain('Cancelled');
+    expect(buttonWithText('Cancel participant')).toBeUndefined();
+  });
+
+  it('cancels several participants of the registration at once', async () => {
+    await load({ id: 12, status: 'paid', amount: 3000 }, [
+      { id: 4, firstname: 'Alan', lastname: 'Turing', status: 'active' },
+      { id: 5, firstname: 'Edsger', lastname: 'Dijkstra', status: 'active' },
+      { id: 6, firstname: 'Barbara', lastname: 'Liskov', status: 'cancelled' },
+    ]);
+
+    // The opened participant is selected; a cancelled one cannot be.
+    expect(checkboxOf('Ada')!.checked).toBe(true);
+    expect(checkboxOf('Alan')!.checked).toBe(false);
+    expect(checkboxOf('Barbara')).toBeUndefined();
+
+    checkboxOf('Alan')!.click();
+    fixture.detectChanges();
+    buttonWithText('Cancel selected participants')!.click();
+
+    expect(confirm.mock.calls[0][0].message).toContain('Cancel Ada Lovelace, Alan Turing?');
+    expect(confirm.mock.calls[0][0].message).not.toContain('the registration will be cancelled');
+    const req = http.expectOne({
+      method: 'POST',
+      url: 'http://api.test/event/events/7/checkouts/12/cancel',
+    });
+    expect(req.request.body).toEqual({ participant_ids: [3, 4] });
+  });
+
+  it('cannot cancel without a selected participant', async () => {
+    await load({ id: 12, status: 'paid', amount: 3000 }, [
+      { id: 4, firstname: 'Alan', lastname: 'Turing', status: 'active' },
+    ]);
+
+    checkboxOf('Ada')!.click();
+    fixture.detectChanges();
+
+    expect(buttonWithText('Cancel selected participants')!.disabled).toBe(true);
+  });
+
+  it('cancels nothing when the confirmation is declined', async () => {
+    confirm.mockReturnValue(of(false));
+    await load({ id: 12, status: 'paid', amount: 1500 });
+
+    buttonWithText('Cancel participant')!.click();
+
+    http.expectNone({ method: 'POST', url: 'http://api.test/event/events/7/checkouts/12/cancel' });
   });
 });

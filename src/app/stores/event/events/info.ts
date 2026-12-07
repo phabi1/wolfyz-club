@@ -10,7 +10,7 @@ import {
   withEventHandlers,
   withReducer,
 } from '@ngrx/signals/events';
-import { combineLatest, forkJoin, map, switchMap } from 'rxjs';
+import { combineLatest, forkJoin, map, of, switchMap } from 'rxjs';
 import type { ParticipantField } from '../../../models/event/participant-field';
 import { ParticipantFieldService } from '../../../services/event/participant-field.service';
 import { ParticipantService } from '../../../services/event/participant.service';
@@ -19,6 +19,10 @@ export type EventParticipant = {
   id: number;
   firstname?: string;
   lastname?: string;
+  /** A cancelled participant takes no place anymore. */
+  status?: 'active' | 'cancelled';
+  /** Unix timestamp (seconds). */
+  cancelled_at?: number | null;
   fields?: Record<string, unknown>;
   ticket?: {
     id?: number;
@@ -64,6 +68,8 @@ export function toEventParticipant(data: EventParticipant): EventParticipant {
 type State = {
   loading: boolean;
   item: EventParticipant | null;
+  /** Every participant of the same registration (checkout), this one included. */
+  checkoutParticipants: EventParticipant[];
   fields: ParticipantField[];
   error: unknown;
 };
@@ -72,7 +78,11 @@ export const eventEventInfoEvents = eventGroup({
   source: 'Event Events Info',
   events: {
     load: type<{ eventId: number; participantId: number }>(),
-    loadSuccess: type<{ item: EventParticipant; fields: ParticipantField[] }>(),
+    loadSuccess: type<{
+      item: EventParticipant;
+      checkoutParticipants: EventParticipant[];
+      fields: ParticipantField[];
+    }>(),
     loadFailure: type<{ error: unknown }>(),
   },
 });
@@ -81,6 +91,7 @@ export const eventEventInfoStore = signalStore(
   withState<State>({
     loading: false,
     item: null,
+    checkoutParticipants: [],
     fields: [],
     error: null,
   }),
@@ -89,9 +100,10 @@ export const eventEventInfoStore = signalStore(
       loading: true,
       error: null,
     })),
-    on(eventEventInfoEvents.loadSuccess, ({ payload: { item, fields } }) => ({
+    on(eventEventInfoEvents.loadSuccess, ({ payload: { item, checkoutParticipants, fields } }) => ({
       loading: false,
       item,
+      checkoutParticipants,
       fields,
     })),
     on(eventEventInfoEvents.loadFailure, ({ payload: { error } }) => ({
@@ -112,12 +124,27 @@ export const eventEventInfoStore = signalStore(
             item: participantService.item(eventId, participantId),
             fieldsResponse: participantFieldService.items(eventId, { size: 200 }),
           }).pipe(
-            mapResponse({
-              next: ({ item, fieldsResponse }) =>
-                eventEventInfoEvents.loadSuccess({
-                  item: toEventParticipant(item as EventParticipant),
+            // The other participants of the registration: they can be
+            // cancelled with this one.
+            switchMap(({ item, fieldsResponse }) => {
+              const participant = toEventParticipant(item as EventParticipant);
+              const checkoutId = participant.checkout?.id;
+              const others$ = checkoutId
+                ? participantService
+                    .items(eventId, { size: 200, filters: { checkout_id: { eq: checkoutId } } })
+                    .pipe(map((res) => res.items as unknown as EventParticipant[]))
+                : of([participant]);
+              return others$.pipe(
+                map((checkoutParticipants) => ({
+                  item: participant,
+                  checkoutParticipants,
                   fields: fieldsResponse.items,
-                }),
+                })),
+              );
+            }),
+            mapResponse({
+              next: ({ item, checkoutParticipants, fields }) =>
+                eventEventInfoEvents.loadSuccess({ item, checkoutParticipants, fields }),
               error: (error) => eventEventInfoEvents.loadFailure({ error }),
             }),
           ),
