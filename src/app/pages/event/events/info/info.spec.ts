@@ -147,23 +147,41 @@ describe('Info', () => {
     expect(component.canMarkAsPaid()).toBe(false);
   });
 
-  it('cancels the participant of a registration of one', async () => {
+  const cancelDialog = () =>
+    document.querySelector('app-pages-event-events-info-cancel-dialog') as HTMLElement | null;
+  const dialogButton = (text: string) =>
+    (Array.from(cancelDialog()?.querySelectorAll('button') ?? []) as HTMLButtonElement[]).find(
+      (button) => button.textContent?.trim() === text,
+    );
+
+  async function openCancelDialog(): Promise<void> {
+    buttonWithText('Cancel participants')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }
+
+  it('cancels the participant of a registration of one in a dialog of its own', async () => {
     await load({ id: 12, status: 'paid', amount: 1500 });
+    // Nothing to cancel inline: only a button that opens the dialog.
+    expect(checkboxOf('Ada')).toBeUndefined();
 
-    buttonWithText('Cancel participant')!.click();
+    await openCancelDialog();
 
-    expect(confirm.mock.calls[0][0].message).toContain('Cancel Ada Lovelace?');
-    expect(confirm.mock.calls[0][0].message).toContain('the registration will be cancelled');
+    expect(cancelDialog()!.textContent).toContain('Cancel Ada Lovelace?');
+    expect(cancelDialog()!.textContent).toContain('the registration will be cancelled');
+    dialogButton('Cancel participants')!.click();
     const req = http.expectOne({
       method: 'POST',
       url: 'http://api.test/event/events/7/checkouts/12/cancel',
     });
     expect(req.request.body).toEqual({ participant_ids: [3] });
     req.flush({ success: true });
+    // Closed (after its animation).
+    await vi.waitFor(() => expect(cancelDialog()).toBeNull());
     // Reloaded to show the new status.
     await load({ id: 12, status: 'cancelled', amount: 1500 }, [], 'cancelled');
     expect(document.body.textContent).toContain('Cancelled');
-    expect(buttonWithText('Cancel participant')).toBeUndefined();
+    expect(buttonWithText('Cancel participants')).toBeUndefined();
   });
 
   it('cancels several participants of the registration at once', async () => {
@@ -172,18 +190,19 @@ describe('Info', () => {
       { id: 5, firstname: 'Edsger', lastname: 'Dijkstra', status: 'active' },
       { id: 6, firstname: 'Barbara', lastname: 'Liskov', status: 'cancelled' },
     ]);
+    await openCancelDialog();
 
     // The opened participant is selected; a cancelled one cannot be.
     expect(checkboxOf('Ada')!.checked).toBe(true);
     expect(checkboxOf('Alan')!.checked).toBe(false);
     expect(checkboxOf('Barbara')).toBeUndefined();
+    expect(cancelDialog()!.textContent).toContain('Barbara Liskov');
 
     checkboxOf('Alan')!.click();
-    fixture.detectChanges();
-    buttonWithText('Cancel selected participants')!.click();
+    await fixture.whenStable();
+    expect(cancelDialog()!.textContent).not.toContain('the registration will be cancelled');
+    dialogButton('Cancel participants')!.click();
 
-    expect(confirm.mock.calls[0][0].message).toContain('Cancel Ada Lovelace, Alan Turing?');
-    expect(confirm.mock.calls[0][0].message).not.toContain('the registration will be cancelled');
     const req = http.expectOne({
       method: 'POST',
       url: 'http://api.test/event/events/7/checkouts/12/cancel',
@@ -191,23 +210,50 @@ describe('Info', () => {
     expect(req.request.body).toEqual({ participant_ids: [3, 4] });
   });
 
+  it('warns when every participant left is selected', async () => {
+    await load({ id: 12, status: 'paid', amount: 3000 }, [
+      { id: 4, firstname: 'Alan', lastname: 'Turing', status: 'active' },
+    ]);
+    await openCancelDialog();
+
+    expect(cancelDialog()!.textContent).not.toContain('the registration will be cancelled');
+    checkboxOf('Alan')!.click();
+    await fixture.whenStable();
+    expect(cancelDialog()!.textContent).toContain('the registration will be cancelled');
+  });
+
   it('cannot cancel without a selected participant', async () => {
     await load({ id: 12, status: 'paid', amount: 3000 }, [
       { id: 4, firstname: 'Alan', lastname: 'Turing', status: 'active' },
     ]);
+    await openCancelDialog();
 
     checkboxOf('Ada')!.click();
-    fixture.detectChanges();
+    await fixture.whenStable();
 
-    expect(buttonWithText('Cancel selected participants')!.disabled).toBe(true);
+    expect(dialogButton('Cancel participants')!.disabled).toBe(true);
   });
 
-  it('cancels nothing when the confirmation is declined', async () => {
-    confirm.mockReturnValue(of(false));
+  it('keeps the dialog open with an error when the cancellation fails', async () => {
     await load({ id: 12, status: 'paid', amount: 1500 });
+    await openCancelDialog();
 
-    buttonWithText('Cancel participant')!.click();
+    dialogButton('Cancel participants')!.click();
+    http
+      .expectOne({ method: 'POST', url: 'http://api.test/event/events/7/checkouts/12/cancel' })
+      .flush({ message: 'unknown_participant' }, { status: 400, statusText: 'Bad Request' });
+    await fixture.whenStable();
 
+    expect(cancelDialog()!.textContent).toContain('The participants could not be cancelled.');
+  });
+
+  it('cancels nothing when going back', async () => {
+    await load({ id: 12, status: 'paid', amount: 1500 });
+    await openCancelDialog();
+
+    dialogButton('Back')!.click();
+
+    await vi.waitFor(() => expect(cancelDialog()).toBeNull());
     http.expectNone({ method: 'POST', url: 'http://api.test/event/events/7/checkouts/12/cancel' });
   });
 

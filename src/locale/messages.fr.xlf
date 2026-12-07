@@ -3435,40 +3435,20 @@
         <source>Cancelled</source>
         <target>Annulé</target>
       </trans-unit>
-      <trans-unit id="event.participant.cancel.section" datatype="html">
-        <source>Cancellation</source>
-        <target>Annulation</target>
-      </trans-unit>
       <trans-unit id="event.participant.cancel.help" datatype="html">
-        <source> Participants of this registration to cancel: </source>
+        <source>Participants of this registration to cancel:</source>
         <target> Participants de cette inscription à annuler : </target>
-      </trans-unit>
-      <trans-unit id="event.participant.cancel.selectedButton" datatype="html">
-        <source>Cancel selected participants</source>
-        <target>Annuler les participants sélectionnés</target>
-      </trans-unit>
-      <trans-unit id="event.participant.cancel.button" datatype="html">
-        <source>Cancel participant</source>
-        <target>Annuler le participant</target>
-      </trans-unit>
-      <trans-unit id="event.participant.cancel.messageAll" datatype="html">
-        <source>Cancel <x id="names" equiv-text="names"/>? No participant of the registration EVT-<x id="reference" equiv-text="checkoutId"/> is left: the registration will be cancelled. Nothing is refunded.</source>
-        <target>Annuler <x id="names" equiv-text="names"/> ? Il ne restera aucun participant dans l'inscription EVT-<x id="reference" equiv-text="checkoutId"/> : l'inscription sera annulée. Rien n'est remboursé.</target>
-      </trans-unit>
-      <trans-unit id="event.participant.cancel.message" datatype="html">
-        <source>Cancel <x id="names" equiv-text="names"/>? They will no longer take a place. Nothing is refunded.</source>
-        <target>Annuler <x id="names" equiv-text="names"/> ? Ils n'occuperont plus de place. Rien n'est remboursé.</target>
       </trans-unit>
       <trans-unit id="event.participant.cancel.title" datatype="html">
         <source>Cancel participants</source>
         <target>Annuler des participants</target>
       </trans-unit>
       <trans-unit id="event.participant.cancel.confirm" datatype="html">
-        <source>Cancel participants</source>
+        <source> Cancel participants </source>
         <target>Annuler les participants</target>
       </trans-unit>
       <trans-unit id="event.participant.cancel.back" datatype="html">
-        <source>Back</source>
+        <source> Back </source>
         <target>Retour</target>
       </trans-unit>
       <trans-unit id="event.participant.cancel.done" datatype="html">
@@ -3476,7 +3456,7 @@
         <target>Les participants sont annulés.</target>
       </trans-unit>
       <trans-unit id="event.participant.cancel.failed" datatype="html">
-        <source>The participants could not be cancelled.</source>
+        <source> The participants could not be cancelled. </source>
         <target>Les participants n'ont pas pu être annulés.</target>
       </trans-unit>
       <trans-unit id="event.participant.status.active" datatype="html">
@@ -3514,6 +3494,26 @@
       <trans-unit id="billing.payment.type.debit" datatype="html">
         <source>Debit</source>
         <target>Débit</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.open" datatype="html">
+        <source> Cancel participants </source>
+        <target>Annuler des participants</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.single" datatype="html">
+        <source>Cancel <x id="INTERPOLATION" equiv-text="{{ name(data.participants[0]) }}"/>?</source>
+        <target>Annuler <x id="INTERPOLATION" equiv-text="{{ name(data.participants[0]) }}"/> ?</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.warningAll" datatype="html">
+        <source>No participant of the registration EVT-<x id="INTERPOLATION" equiv-text="{{ data.checkoutId }}"/> will be left: the registration will be cancelled.</source>
+        <target>Il ne restera aucun participant dans l'inscription EVT-<x id="INTERPOLATION" equiv-text="{{ data.checkoutId }}"/> : l'inscription sera annulée.</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.warning" datatype="html">
+        <source>The cancelled participants will no longer take a place.</source>
+        <target>Les participants annulés n'occuperont plus de place.</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.noRefund" datatype="html">
+        <source>Nothing is refunded.</source>
+        <target>Rien n'est remboursé.</target>
       </trans-unit>
     </body>
   </file>

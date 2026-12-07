@@ -4,7 +4,6 @@ import {
   TemplateRef,
   computed,
   inject,
-  linkedSignal,
   signal,
   viewChild,
 } from '@angular/core';
@@ -12,7 +11,6 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Dispatcher } from '@ngrx/signals/events';
 import { filter, finalize, switchMap } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -29,6 +27,7 @@ import { DetailItem } from '../../../../components/ui/details/detail-item';
 import { Details } from '../../../../components/ui/details/details';
 import { NotProvidedPipe } from '../../../../pipes/not-provided-pipe';
 import { DatePipe } from '../../../../pipes/date-pipe';
+import { CancelParticipantsDialog, CancelParticipantsDialogData } from './cancel-dialog/cancel-dialog';
 import { CheckoutStatusBadge } from '../../../../components/event/status-badge/checkout-status-badge';
 import { ParticipantStatusBadge } from '../../../../components/event/status-badge/participant-status-badge';
 
@@ -37,7 +36,6 @@ import { ParticipantStatusBadge } from '../../../../components/event/status-badg
   imports: [
     MatDialogModule,
     MatButtonModule,
-    MatCheckboxModule,
     MatSnackBarModule,
     Details,
     DetailItem,
@@ -67,19 +65,12 @@ export class Info implements AfterViewInit {
     const checkout = this.store.item()?.checkout;
     return !!checkout?.id && checkout.status === 'pending' && (checkout.amount ?? 0) > 0;
   });
-  /** A cancellation request is running. */
-  public readonly cancelling = signal(false);
-  /** Participants of the registration that can still be cancelled. */
-  public readonly cancellableParticipants = computed(() =>
-    this.store.checkoutParticipants().filter((participant) => !isCancelled(participant)),
+  /** Some participants of the registration can still be cancelled. */
+  public readonly canCancel = computed(
+    () =>
+      !!this.store.item()?.checkout?.id &&
+      this.store.checkoutParticipants().some((participant) => !isCancelled(participant)),
   );
-  /** Participants to cancel: the opened one by default. */
-  public readonly selectedIds = linkedSignal<number[]>(() => {
-    const id = this.store.item()?.id;
-    return this.cancellableParticipants().some((participant) => participant.id === id)
-      ? [id as number]
-      : [];
-  });
   public readonly isCancelled = isCancelled;
   public readonly dialogTpl = viewChild<TemplateRef<unknown>>('dialogTpl');
   public readonly availableFields = computed(() => {
@@ -171,74 +162,33 @@ export class Info implements AfterViewInit {
       });
   }
 
-  public isSelected(participantId: number): boolean {
-    return this.selectedIds().includes(participantId);
-  }
-
-  public toggleSelected(participantId: number, selected: boolean): void {
-    this.selectedIds.update((ids) =>
-      selected ? [...ids.filter((id) => id !== participantId), participantId] : ids.filter((id) => id !== participantId),
-    );
-  }
-
-  /**
-   * Cancels the selected participants of the registration: they no longer
-   * take a place. The registration is cancelled too when none is left.
-   */
-  public cancelSelected(): void {
-    const checkoutId = this.store.item()?.checkout?.id;
+  /** Cancels participants of the registration, in a dialog of its own. */
+  public openCancelDialog(): void {
+    const participant = this.store.item();
+    const checkoutId = participant?.checkout?.id;
     const eventId = Number(this.route.parent?.snapshot.params['eventId']);
     const participantId = Number(this.route.snapshot.params['participantId']);
-    const ids = this.selectedIds();
-    if (!checkoutId || !eventId || ids.length === 0 || this.cancelling()) {
+    if (!participant || !checkoutId || !eventId) {
       return;
     }
 
-    const names = this.cancellableParticipants()
-      .filter((participant) => ids.includes(participant.id))
-      .map((participant) => [participant.firstname, participant.lastname].filter(Boolean).join(' '))
-      .join(', ');
-    const wholeRegistration = this.cancellableParticipants().every((participant) =>
-      ids.includes(participant.id),
-    );
-    const message = wholeRegistration
-      ? $localize`:@@event.participant.cancel.messageAll:Cancel ${names}:names:? No participant of the registration EVT-${checkoutId}:reference: is left: the registration will be cancelled. Nothing is refunded.`
-      : $localize`:@@event.participant.cancel.message:Cancel ${names}:names:? They will no longer take a place. Nothing is refunded.`;
-
-    this.confirmDialog
-      .confirm({
-        title: $localize`:@@event.participant.cancel.title:Cancel participants`,
-        message,
-        confirmLabel: $localize`:@@event.participant.cancel.confirm:Cancel participants`,
-        cancelLabel: $localize`:@@event.participant.cancel.back:Back`,
+    this.dialog
+      .open<CancelParticipantsDialog, CancelParticipantsDialogData, boolean>(CancelParticipantsDialog, {
+        data: { eventId, checkoutId, participants: this.store.checkoutParticipants(), participantId },
+        width: '32rem',
+        maxWidth: '95vw',
       })
-      .pipe(
-        filter((confirmed) => confirmed),
-        switchMap(() => {
-          this.cancelling.set(true);
-          return this.checkoutService
-            .cancelParticipants(eventId, checkoutId, ids)
-            .pipe(finalize(() => this.cancelling.set(false)));
-        }),
-      )
-      .subscribe({
-        next: () => {
-          this.snackBar.open(
-            $localize`:@@event.participant.cancel.done:The participants are cancelled.`,
-            $localize`:@@common.button.close:Close`,
-            { duration: 5000 },
-          );
-          this.dispatcher.dispatch(eventEventInfoEvents.load({ eventId, participantId }));
-          // The event and its tickets: their number of participants changed.
-          this.dispatcher.dispatch(eventEventDetailsEvents.load({ id: eventId }));
-        },
-        error: () => {
-          this.snackBar.open(
-            $localize`:@@event.participant.cancel.failed:The participants could not be cancelled.`,
-            $localize`:@@common.button.close:Close`,
-            { duration: 5000 },
-          );
-        },
+      .afterClosed()
+      .pipe(filter((cancelled) => cancelled === true))
+      .subscribe(() => {
+        this.snackBar.open(
+          $localize`:@@event.participant.cancel.done:The participants are cancelled.`,
+          $localize`:@@common.button.close:Close`,
+          { duration: 5000 },
+        );
+        this.dispatcher.dispatch(eventEventInfoEvents.load({ eventId, participantId }));
+        // The event and its tickets: their number of participants changed.
+        this.dispatcher.dispatch(eventEventDetailsEvents.load({ id: eventId }));
       });
   }
 

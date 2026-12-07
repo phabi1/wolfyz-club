@@ -4321,38 +4321,23 @@
       <trans-unit id="event.participant.status.cancelled" datatype="html">
         <source>Cancelled</source>
       </trans-unit>
-      <trans-unit id="event.participant.cancel.section" datatype="html">
-        <source>Cancellation</source>
-      </trans-unit>
       <trans-unit id="event.participant.cancel.help" datatype="html">
-        <source> Participants of this registration to cancel: </source>
-      </trans-unit>
-      <trans-unit id="event.participant.cancel.selectedButton" datatype="html">
-        <source>Cancel selected participants</source>
-      </trans-unit>
-      <trans-unit id="event.participant.cancel.button" datatype="html">
-        <source>Cancel participant</source>
-      </trans-unit>
-      <trans-unit id="event.participant.cancel.messageAll" datatype="html">
-        <source>Cancel <x id="names" equiv-text="names"/>? No participant of the registration EVT-<x id="reference" equiv-text="checkoutId"/> is left: the registration will be cancelled. Nothing is refunded.</source>
-      </trans-unit>
-      <trans-unit id="event.participant.cancel.message" datatype="html">
-        <source>Cancel <x id="names" equiv-text="names"/>? They will no longer take a place. Nothing is refunded.</source>
+        <source>Participants of this registration to cancel:</source>
       </trans-unit>
       <trans-unit id="event.participant.cancel.title" datatype="html">
         <source>Cancel participants</source>
       </trans-unit>
       <trans-unit id="event.participant.cancel.confirm" datatype="html">
-        <source>Cancel participants</source>
+        <source> Cancel participants </source>
       </trans-unit>
       <trans-unit id="event.participant.cancel.back" datatype="html">
-        <source>Back</source>
+        <source> Back </source>
       </trans-unit>
       <trans-unit id="event.participant.cancel.done" datatype="html">
         <source>The participants are cancelled.</source>
       </trans-unit>
       <trans-unit id="event.participant.cancel.failed" datatype="html">
-        <source>The participants could not be cancelled.</source>
+        <source> The participants could not be cancelled. </source>
       </trans-unit>
       <trans-unit id="event.participant.status.active" datatype="html">
         <source>Active</source>
@@ -4374,6 +4359,21 @@
       </trans-unit>
       <trans-unit id="event.details.checkoutStatus" datatype="html">
         <source>Registration</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.open" datatype="html">
+        <source> Cancel participants </source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.single" datatype="html">
+        <source>Cancel <x id="INTERPOLATION" equiv-text="{{ name(data.participants[0]) }}"/>?</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.warningAll" datatype="html">
+        <source>No participant of the registration EVT-<x id="INTERPOLATION" equiv-text="{{ data.checkoutId }}"/> will be left: the registration will be cancelled.</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.warning" datatype="html">
+        <source>The cancelled participants will no longer take a place.</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.noRefund" datatype="html">
+        <source>Nothing is refunded.</source>
       </trans-unit>
     </body>
   </file>
