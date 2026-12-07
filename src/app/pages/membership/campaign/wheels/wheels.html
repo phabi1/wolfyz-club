@@ -85,15 +85,19 @@
               [class.active]="visible().includes(index)"
               [attr.aria-current]="visible().includes(index) ? 'true' : null"
               (click)="showGroup(index)"
+              [title]="group.wheel?.title ?? doneTitle"
+              [attr.aria-label]="(group.wheel?.title ?? doneTitle) + ' (' + group.rows.length + ')'"
             >
+              <!-- Only the wheel and the number of members: the title is in the column -->
               @if (group.wheel; as wheel) {
                 <app-membership-wheel-badge
                   size="small"
                   [color]="wheel.color"
                   [label]="wheel.title"
                 ></app-membership-wheel-badge>
+              } @else {
+                <mat-icon class="group-chip-done" aria-hidden="true">emoji_events</mat-icon>
               }
-              <span>{{ group.wheel?.title ?? doneTitle }}</span>
               <span class="group-chip-count">{{ group.rows.length }}</span>
             </button>
           </li>

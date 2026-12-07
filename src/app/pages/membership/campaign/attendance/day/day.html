@@ -86,9 +86,10 @@
               [class.active]="visible().includes(index)"
               [attr.aria-current]="visible().includes(index) ? 'true' : null"
               (click)="showLesson(index)"
+              [title]="lesson.title"
+              [attr.aria-label]="hours(lesson) + ' ' + lesson.title"
             >
-              <span class="lesson-chip-hours">{{ startTime(lesson) }}</span>
-              <span>{{ lesson.title }}</span>
+              {{ hours(lesson) }}
             </button>
           </li>
         }

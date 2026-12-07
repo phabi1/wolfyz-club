@@ -1,64 +1,82 @@
 <section class="paper card" [class.opacity-60]="saving()" [attr.aria-label]="lesson().title">
-  <header class="mb-2 flex flex-wrap items-start justify-between gap-3">
-    <div>
-      <h3 class="m-0 text-base font-bold text-slate-900">
-        <span class="hours">{{ hours() }}</span>
-        {{ lesson().title }}
-      </h3>
-      @if (!loading() && sheet()) {
-        <p class="m-0 text-sm text-slate-600">
-          <span i18n="@@membership.attendance.counts"
-            >{{ presentCount() }} present, {{ absentCount() }} absent</span
+  <header class="mb-2">
+    <!-- One line: the hours and the comment, the actions on the right -->
+    <div class="title-row">
+      <!-- Only the hours: the title for the tooltip and the screen readers -->
+      <div class="title">
+        <h3 class="m-0 text-base font-bold text-slate-900" [title]="lesson().title">
+          <span class="hours">{{ hours() }}</span>
+          <span class="sr-only">{{ lesson().title }}</span>
+        </h3>
+        <!-- The comment, in a dialog: filled icon when there is one -->
+        @if (sheet() && (editable() || comment())) {
+          <button
+            mat-icon-button
+            class="comment-button"
+            [class.has-comment]="!!comment()"
+            [disabled]="saving()"
+            (click)="openComment()"
+            [title]="comment() || commentLabel"
+            aria-label="Comment"
+            i18n-aria-label="@@membership.attendance.comment"
           >
-          @if (pendingCount()) {
-            ·
-            <span class="text-amber-700" i18n="@@membership.attendance.pending"
-              >{pendingCount(), plural, =1 {1 to take} other {{{ pendingCount() }} to take}}</span
-            >
-          }
-        </p>
-      }
-    </div>
-
-    <div class="flex flex-wrap items-center gap-1">
-      @if (editable() && members().length) {
+            <mat-icon>{{ comment() ? 'chat' : 'add_comment' }}</mat-icon>
+          </button>
+        }
+      </div>
+      <div class="tools">
+        @if (editable() && members().length) {
+          <button
+            mat-icon-button
+            (click)="setAll(true)"
+            [disabled]="saving()"
+            title="All present"
+            i18n-title="@@membership.attendance.allPresent"
+            aria-label="All present"
+            i18n-aria-label="@@membership.attendance.allPresent"
+          >
+            <mat-icon>done_all</mat-icon>
+          </button>
+        }
         <button
           mat-icon-button
-          (click)="setAll(true)"
-          [disabled]="saving()"
-          title="All present"
-          i18n-title="@@membership.attendance.allPresent"
-          aria-label="All present"
-          i18n-aria-label="@@membership.attendance.allPresent"
+          [class.active]="historyOpen()"
+          (click)="toggleHistory()"
+          aria-label="Previous lessons"
+          i18n-aria-label="@@membership.attendance.history"
         >
-          <mat-icon>done_all</mat-icon>
+          <mat-icon>history</mat-icon>
         </button>
-      }
-      <button
-        mat-icon-button
-        [class.active]="historyOpen()"
-        (click)="toggleHistory()"
-        aria-label="Previous lessons"
-        i18n-aria-label="@@membership.attendance.history"
-      >
-        <mat-icon>history</mat-icon>
-      </button>
-      @if (periods().length) {
-        <button
-          mat-icon-button
-          [matMenuTriggerFor]="printMenu"
-          aria-label="Print"
-          i18n-aria-label="@@membership.attendance.print"
-        >
-          <mat-icon>print</mat-icon>
-        </button>
-        <mat-menu #printMenu="matMenu">
-          @for (period of sortedPeriods(); track period.id) {
-            <button mat-menu-item (click)="print(period)">{{ period.title }}</button>
-          }
-        </mat-menu>
-      }
+        @if (periods().length) {
+          <button
+            mat-icon-button
+            [matMenuTriggerFor]="printMenu"
+            aria-label="Print"
+            i18n-aria-label="@@membership.attendance.print"
+          >
+            <mat-icon>print</mat-icon>
+          </button>
+          <mat-menu #printMenu="matMenu">
+            @for (period of sortedPeriods(); track period.id) {
+              <button mat-menu-item (click)="print(period)">{{ period.title }}</button>
+            }
+          </mat-menu>
+        }
+      </div>
     </div>
+    @if (!loading() && sheet()) {
+      <p class="m-0 text-sm text-slate-600">
+        <span i18n="@@membership.attendance.counts"
+          >{{ presentCount() }} present, {{ absentCount() }} absent</span
+        >
+        @if (pendingCount()) {
+          ·
+          <span class="text-amber-700" i18n="@@membership.attendance.pending"
+            >{pendingCount(), plural, =1 {1 to take} other {{{ pendingCount() }} to take}}</span
+          >
+        }
+      </p>
+    }
   </header>
 
   <div class="body">
@@ -122,30 +140,13 @@
   </div>
 
   <!-- Under the members, always visible -->
-  @if (sheet()) {
+  @if (sheet() && editable() && dirty()) {
     <footer class="footer">
-      @if (editable()) {
-        <mat-form-field class="w-full" subscriptSizing="dynamic">
-          <mat-label i18n="@@membership.attendance.comment">Comment</mat-label>
-          <textarea
-            matInput
-            rows="1"
-            maxlength="255"
-            [value]="comment()"
-            (input)="onComment($any($event.target).value)"
-          ></textarea>
-        </mat-form-field>
-      } @else if (comment()) {
-        <p class="m-0 text-sm text-slate-600">{{ comment() }}</p>
-      }
-
-      @if (editable() && dirty()) {
-        <div class="actions">
-          <button mat-flat-button [disabled]="saving()" (click)="save()" i18n="@@membership.attendance.save">
-            Save
-          </button>
-        </div>
-      }
+      <div class="actions">
+        <button mat-flat-button [disabled]="saving()" (click)="save()" i18n="@@membership.attendance.save">
+          Save
+        </button>
+      </div>
     </footer>
   }
 </section>

@@ -85,6 +85,7 @@
 }
 
 .lesson-chip {
+  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -103,11 +104,6 @@
   font-weight: 600;
 }
 
-.lesson-chip-hours {
-  color: rgb(100 116 139);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
 
 /*
  * One line of columns, one per lesson: 4 visible at most (a column is never

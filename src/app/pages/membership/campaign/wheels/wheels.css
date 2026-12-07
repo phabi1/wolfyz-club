@@ -71,6 +71,14 @@
   font-weight: 400;
 }
 
+/* The finished path has no wheel: a small icon in its place */
+.group-chip-done {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  color: rgb(180 83 9);
+}
+
 /*
  * One line of columns, one per wheel: 4 visible at most (a column is never
  * under 16rem), the others reached with the navigation or by scrolling

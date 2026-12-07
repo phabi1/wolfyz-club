@@ -230,8 +230,9 @@ export class Day implements LeavableComponent {
     column?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
   }
 
-  startTime(lesson: Lesson): string {
-    return formatTime(lesson.lesson_start);
+  /** Only the hours in the chips: the title is in the column */
+  hours(lesson: Lesson): string {
+    return `${formatTime(lesson.lesson_start)} - ${formatTime(lesson.lesson_end)}`;
   }
 
   /** Confirms leaving the day when an attendance is not saved (see unsavedChangesGuard) */
