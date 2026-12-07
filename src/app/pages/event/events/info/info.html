@@ -82,52 +82,6 @@
         </section>
       }
 
-      @if (participant.checkout?.id && cancellableParticipants().length > 0) {
-        <section class="block">
-          <h2 class="block-title" i18n="@@event.participant.cancel.section">Cancellation</h2>
-          @if (store.checkoutParticipants().length > 1) {
-            <p class="state-message" i18n="@@event.participant.cancel.help">
-              Participants of this registration to cancel:
-            </p>
-            <ul class="checkout-participants">
-              @for (other of store.checkoutParticipants(); track other.id) {
-                <li>
-                  @if (isCancelled(other)) {
-                    <span class="cancelled">
-                      {{ other.firstname }} {{ other.lastname }}
-                      <app-event-participant-status-badge [status]="other.status"></app-event-participant-status-badge>
-                    </span>
-                  } @else {
-                    <mat-checkbox
-                      [checked]="isSelected(other.id)"
-                      [disabled]="cancelling()"
-                      (change)="toggleSelected(other.id, $event.checked)"
-                    >
-                      {{ other.firstname }} {{ other.lastname }}
-                    </mat-checkbox>
-                  }
-                </li>
-              }
-            </ul>
-          }
-          <div class="mt-2">
-            <button
-              type="button"
-              mat-stroked-button
-              class="cancel-button"
-              [disabled]="cancelling() || selectedIds().length === 0"
-              (click)="cancelSelected()"
-            >
-              @if (store.checkoutParticipants().length > 1) {
-                <span i18n="@@event.participant.cancel.selectedButton">Cancel selected participants</span>
-              } @else {
-                <span i18n="@@event.participant.cancel.button">Cancel participant</span>
-              }
-            </button>
-          </div>
-        </section>
-      }
-
       <section class="block">
         <h2 class="block-title">Payer</h2>
         <app-ui-details>
@@ -152,6 +106,17 @@
     </div>
   }
   <div mat-dialog-actions>
+    @if (canCancel()) {
+      <button
+        type="button"
+        mat-stroked-button
+        class="cancel-button"
+        (click)="openCancelDialog()"
+        i18n="@@event.participant.cancel.open"
+      >
+        Cancel participants
+      </button>
+    }
     <button mat-button mat-dialog-close>Close</button>
   </div>
 </ng-template>

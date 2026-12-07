@@ -1,0 +1,39 @@
+.content {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.content p {
+	margin: 0;
+}
+
+.participants {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A participant already cancelled: greyed, with its badge. */
+.cancelled {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 0 0.5rem 0.75rem;
+	color: #64748b;
+}
+
+.warning {
+	border-radius: 0.5rem;
+	background: #fef3c7;
+	padding: 0.5rem 0.75rem;
+	color: #92400e;
+}
+
+.error {
+	color: #b91c1c;
+}
+
+.confirm:not(:disabled) {
+	--mat-button-filled-container-color: #b91c1c;
+	--mat-button-filled-label-text-color: #fff;
+}

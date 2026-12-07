@@ -26,22 +26,9 @@
 	color: #334155;
 }
 
-/* A cancelled participant of the registration: greyed, with its badge. */
-.cancelled {
-	color: #64748b;
-}
-
-.checkout-participants {
-	margin: 0.25rem 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.checkout-participants .cancelled {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.5rem 0 0.5rem 0.75rem;
+/* On the left of the actions, away from Close. */
+.cancel-button {
+	margin-right: auto;
 }
 
 .cancel-button:not(:disabled) {

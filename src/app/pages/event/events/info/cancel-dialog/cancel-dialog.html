@@ -1,0 +1,63 @@
+<h2 mat-dialog-title i18n="@@event.participant.cancel.title">Cancel participants</h2>
+<mat-dialog-content class="content">
+  @if (data.participants.length > 1) {
+    <p i18n="@@event.participant.cancel.help">Participants of this registration to cancel:</p>
+    <ul class="participants">
+      @for (participant of data.participants; track participant.id) {
+        <li>
+          @if (participant.status === 'cancelled') {
+            <span class="cancelled">
+              {{ name(participant) }}
+              <app-event-participant-status-badge [status]="participant.status"></app-event-participant-status-badge>
+            </span>
+          } @else {
+            <mat-checkbox
+              [checked]="isSelected(participant.id)"
+              [disabled]="cancelling()"
+              (change)="toggle(participant.id, $event.checked)"
+            >
+              {{ name(participant) }}
+            </mat-checkbox>
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <p i18n="@@event.participant.cancel.single">Cancel {{ name(data.participants[0]) }}?</p>
+  }
+
+  <p class="warning">
+    @if (wholeRegistration()) {
+      <span i18n="@@event.participant.cancel.warningAll"
+        >No participant of the registration EVT-{{ data.checkoutId }} will be left: the registration will be
+        cancelled.</span
+      >
+    } @else {
+      <span i18n="@@event.participant.cancel.warning"
+        >The cancelled participants will no longer take a place.</span
+      >
+    }
+    <span i18n="@@event.participant.cancel.noRefund">Nothing is refunded.</span>
+  </p>
+
+  @if (failed()) {
+    <p class="error" role="alert" i18n="@@event.participant.cancel.failed">
+      The participants could not be cancelled.
+    </p>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close [disabled]="cancelling()" i18n="@@event.participant.cancel.back">
+    Back
+  </button>
+  <button
+    mat-flat-button
+    type="button"
+    class="confirm"
+    [disabled]="cancelling() || selectedIds().length === 0"
+    (click)="confirm()"
+    i18n="@@event.participant.cancel.confirm"
+  >
+    Cancel participants
+  </button>
+</mat-dialog-actions>
