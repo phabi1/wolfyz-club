@@ -17,6 +17,8 @@ const BASE_OPTIONS: GridsterConfig = {
   outerMarginBottom: 8,
   outerMarginLeft: 8,
   mobileBreakpoint: 920,
+  // Stacked on mobile, the widgets keep their desktop height
+  keepFixedHeightInMobile: true,
   useTransformPositioning: true,
   pushItems: true,
 };
