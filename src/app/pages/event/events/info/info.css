@@ -25,3 +25,23 @@
 	margin: 0;
 	color: #334155;
 }
+
+.cancelled {
+	color: #b91c1c;
+}
+
+.checkout-participants {
+	margin: 0.25rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.checkout-participants .cancelled {
+	display: inline-block;
+	padding: 0.5rem 0 0.5rem 0.75rem;
+}
+
+.cancel-button:not(:disabled) {
+	color: #b91c1c;
+	border-color: #fca5a5;
+}

@@ -100,7 +100,12 @@ export const eventEventDetailsStore = signalStore(
             mapResponse({
               next: (res) =>
                 eventEventDetailsEvents.loadParticipantsSuccess({
-                  items: res.items,
+                  // A cancelled participant shows its own status, not the
+                  // one of its registration.
+                  items: res.items.map((item: any) => ({
+                    ...item,
+                    display_status: item.status === 'cancelled' ? 'cancelled' : item.checkout?.status,
+                  })),
                   total: res.total,
                 }),
               error: (error) => eventEventDetailsEvents.loadParticipantsFailure({ error }),

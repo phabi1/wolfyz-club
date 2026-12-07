@@ -3431,6 +3431,54 @@
           <context context-type="linenumber">25,27</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="event.participant.status.cancelled" datatype="html">
+        <source>Cancelled</source>
+        <target>Annulé</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.section" datatype="html">
+        <source>Cancellation</source>
+        <target>Annulation</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.help" datatype="html">
+        <source> Participants of this registration to cancel: </source>
+        <target> Participants de cette inscription à annuler : </target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.selectedButton" datatype="html">
+        <source>Cancel selected participants</source>
+        <target>Annuler les participants sélectionnés</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.button" datatype="html">
+        <source>Cancel participant</source>
+        <target>Annuler le participant</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.messageAll" datatype="html">
+        <source>Cancel <x id="names" equiv-text="names"/>? No participant of the registration EVT-<x id="reference" equiv-text="checkoutId"/> is left: the registration will be cancelled. Nothing is refunded.</source>
+        <target>Annuler <x id="names" equiv-text="names"/> ? Il ne restera aucun participant dans l'inscription EVT-<x id="reference" equiv-text="checkoutId"/> : l'inscription sera annulée. Rien n'est remboursé.</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.message" datatype="html">
+        <source>Cancel <x id="names" equiv-text="names"/>? They will no longer take a place. Nothing is refunded.</source>
+        <target>Annuler <x id="names" equiv-text="names"/> ? Ils n'occuperont plus de place. Rien n'est remboursé.</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.title" datatype="html">
+        <source>Cancel participants</source>
+        <target>Annuler des participants</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.confirm" datatype="html">
+        <source>Cancel participants</source>
+        <target>Annuler les participants</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.back" datatype="html">
+        <source>Back</source>
+        <target>Retour</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.done" datatype="html">
+        <source>The participants are cancelled.</source>
+        <target>Les participants sont annulés.</target>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.failed" datatype="html">
+        <source>The participants could not be cancelled.</source>
+        <target>Les participants n'ont pas pu être annulés.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

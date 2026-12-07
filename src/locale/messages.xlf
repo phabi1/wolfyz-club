@@ -4320,6 +4320,42 @@
           <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="event.participant.status.cancelled" datatype="html">
+        <source>Cancelled</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.section" datatype="html">
+        <source>Cancellation</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.help" datatype="html">
+        <source> Participants of this registration to cancel: </source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.selectedButton" datatype="html">
+        <source>Cancel selected participants</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.button" datatype="html">
+        <source>Cancel participant</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.messageAll" datatype="html">
+        <source>Cancel <x id="names" equiv-text="names"/>? No participant of the registration EVT-<x id="reference" equiv-text="checkoutId"/> is left: the registration will be cancelled. Nothing is refunded.</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.message" datatype="html">
+        <source>Cancel <x id="names" equiv-text="names"/>? They will no longer take a place. Nothing is refunded.</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.title" datatype="html">
+        <source>Cancel participants</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.confirm" datatype="html">
+        <source>Cancel participants</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.back" datatype="html">
+        <source>Back</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.done" datatype="html">
+        <source>The participants are cancelled.</source>
+      </trans-unit>
+      <trans-unit id="event.participant.cancel.failed" datatype="html">
+        <source>The participants could not be cancelled.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
