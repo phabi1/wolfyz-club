@@ -3507,6 +3507,14 @@
         <source>Registration</source>
         <target>Inscription</target>
       </trans-unit>
+      <trans-unit id="billing.payment.type.credit" datatype="html">
+        <source>Credit</source>
+        <target>Crédit</target>
+      </trans-unit>
+      <trans-unit id="billing.payment.type.debit" datatype="html">
+        <source>Debit</source>
+        <target>Débit</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

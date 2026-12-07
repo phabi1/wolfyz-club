@@ -3,22 +3,13 @@ import { Router, RouterOutlet } from '@angular/router';
 import { DatagridColumn } from '../../../../components/ui/datagrid/column';
 import { Datagrid } from '../../../../components/ui/datagrid/datagrid';
 import { Page } from '../../../../components/ui/page/page';
-import { Payment } from '../../../../models/billing/payment';
+import { PAYMENT_TYPES, Payment } from '../../../../models/billing/payment';
 import { PaymentService } from '../../../../services/billing/payment.service';
 import { DatagridAction } from '../../../../components/ui/datagrid/action';
-import { provideDatagrid } from '../../../../components/ui/datagrid/provider';
 
 @Component({
   selector: 'app-pages-billing-payments-list',
   imports: [Page, Datagrid, RouterOutlet],
-  providers: [
-    provideDatagrid({
-      'payment-type': () =>
-        import('../../../../components/billing/datagrid/table/cell/payment-type/payment-type').then(
-          (m) => m.PaymentType,
-        ),
-    }),
-  ],
   templateUrl: './list.html',
   styleUrl: './list.css',
 })
@@ -31,7 +22,7 @@ export class List {
       name: 'type',
       header: $localize`:@@billing.payment.list.columns.type:Type`,
       data: 'type',
-      cell: 'payment-type',
+      cell: { type: 'badge', options: { mapping: PAYMENT_TYPES } },
     },
     {
       name: 'amount',
