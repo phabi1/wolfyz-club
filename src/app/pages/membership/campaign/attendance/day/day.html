@@ -1,0 +1,121 @@
+<!-- Full width (no app-ui-page): the lessons of the day side by side, as the wheels -->
+<section class="page p-4 md:p-6 lg:p-8">
+  <app-ui-page-header
+    headingTitle="Attendance"
+    headingSubtitle="Attendance register of the lessons"
+    i18n-headingTitle="@@membership.attendance.pageTitle"
+    i18n-headingSubtitle="@@membership.attendance.pageSubtitle"
+  ></app-ui-page-header>
+
+  <div class="toolbar paper">
+    <button
+      mat-icon-button
+      (click)="shift(-1)"
+      aria-label="Previous day of lessons"
+      i18n-aria-label="@@membership.attendance.previousDay"
+    >
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <!-- Between the two arrows, at each side of the screen -->
+    <div class="day">
+      <button type="button" class="day-label first-letter:uppercase" (click)="picker.open()">
+        {{ dateLabel() }}
+      </button>
+      <input
+        class="picker-input"
+        [matDatepicker]="picker"
+        [value]="dateValue()"
+        (dateChange)="onDateChange($event.value)"
+        tabindex="-1"
+        aria-hidden="true"
+      />
+      <mat-datepicker #picker></mat-datepicker>
+      @if (future()) {
+        <span class="chip" i18n="@@membership.attendance.upcoming">Upcoming day</span>
+      }
+      @if (!isToday()) {
+        <button mat-button (click)="goToToday()" i18n="@@membership.attendance.today">Today</button>
+      }
+    </div>
+    <button
+      mat-icon-button
+      (click)="shift(1)"
+      aria-label="Next day of lessons"
+      i18n-aria-label="@@membership.attendance.nextDay"
+    >
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+
+  @if (lessonsState().error; as error) {
+    <p
+      class="mb-3 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[0.8rem] text-red-700"
+    >
+      {{ error }}
+    </p>
+  }
+
+  @if (lessonsState().loading) {
+    <p i18n="@@common.label.loading">Loading...</p>
+  } @else if (!lessons().length) {
+    <p class="paper text-sm text-slate-500" i18n="@@membership.attendance.noLessonThisDay">
+      No lesson this day.
+    </p>
+  } @else {
+    <!-- Navigation between the lessons of the day: 4 columns visible at most -->
+    <nav
+      class="lessons-nav"
+      aria-label="Lessons of the day"
+      i18n-aria-label="@@membership.attendance.lessonsOfDay"
+    >
+      <button
+        mat-icon-button
+        [disabled]="!canScrollBack()"
+        (click)="scrollColumns(-1)"
+        aria-label="Previous lessons"
+        i18n-aria-label="@@membership.attendance.previousLessons"
+      >
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <ul class="lessons-nav-list">
+        @for (lesson of lessons(); track lesson.id; let index = $index) {
+          <li>
+            <button
+              type="button"
+              class="lesson-chip"
+              [class.active]="visible().includes(index)"
+              [attr.aria-current]="visible().includes(index) ? 'true' : null"
+              (click)="showLesson(index)"
+            >
+              <span class="lesson-chip-hours">{{ startTime(lesson) }}</span>
+              <span>{{ lesson.title }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+      <button
+        mat-icon-button
+        [disabled]="!canScrollForward()"
+        (click)="scrollColumns(1)"
+        aria-label="Next lessons"
+        i18n-aria-label="@@membership.attendance.nextLessons"
+      >
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </nav>
+
+    <div #columns class="columns" (scroll)="updateNavigation()">
+      @for (lesson of lessons(); track lesson.id) {
+        <app-membership-attendance-lesson-card
+          class="column"
+          [campaignId]="campaignId"
+          [lesson]="lesson"
+          [date]="date()"
+          [canEdit]="canEdit()"
+          [periods]="periods()"
+          (openDate)="openDate($event)"
+        ></app-membership-attendance-lesson-card>
+      }
+    </div>
+  }
+</section>

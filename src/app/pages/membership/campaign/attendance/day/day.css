@@ -1,0 +1,217 @@
+/*
+ * As the wheels page: the page fills the height of the content area, the
+ * lessons go down to the bottom of the screen, their members scrolled inside
+ */
+:host {
+  display: block;
+  height: 100%;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.page > * {
+  flex-shrink: 0;
+}
+
+.toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar > button {
+  flex-shrink: 0;
+}
+
+/* The day between the arrows, which stay at each side of the screen */
+.day {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.day-label {
+  min-width: 14rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgb(15 23 42);
+  cursor: pointer;
+}
+
+.day-label:hover {
+  background: rgb(241 245 249);
+}
+
+/* Anchors the datepicker popup, opened by the label */
+.picker-input {
+  position: absolute;
+  left: 3rem;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+/* Bar of the lessons of the day, the visible ones highlighted */
+.lessons-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.lessons-nav-list {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgb(203 213 225);
+  border-radius: 9999px;
+  background: white;
+  font-size: 0.8rem;
+  color: rgb(71 85 105);
+  cursor: pointer;
+}
+
+.lesson-chip.active {
+  border-color: rgb(71 85 105);
+  color: rgb(15 23 42);
+  font-weight: 600;
+}
+
+.lesson-chip-hours {
+  color: rgb(100 116 139);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * One line of columns, one per lesson: 4 visible at most (a column is never
+ * under 18rem), the others reached with the navigation or by scrolling
+ */
+.columns {
+  --gap: 1rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max(18rem, calc((100% - 3 * var(--gap)) / 4));
+  gap: var(--gap);
+  /* Takes the height left, never too small on a small screen */
+  flex: 1 1 0;
+  min-height: 20rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0;
+  scrollbar-width: none;
+  position: relative;
+}
+
+.columns::-webkit-scrollbar {
+  display: none;
+}
+
+.column {
+  min-width: 0;
+  min-height: 0;
+  scroll-snap-align: start;
+}
+
+/*
+ * Phone: as many members as possible on the screen. Smaller margins, title
+ * alone, the lessons on one line, one column on the whole width.
+ */
+@media (max-width: 767.98px) {
+  .page {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .page app-ui-page-header ::ng-deep h1 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  .page app-ui-page-header ::ng-deep p {
+    display: none;
+  }
+
+  .toolbar {
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .day-label {
+    flex: 1;
+    min-width: 0;
+    padding: 0.375rem 0.25rem;
+    overflow: hidden;
+    font-size: 0.95rem;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .day {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+
+  .day .chip,
+  .day > button[mat-button] {
+    flex-shrink: 0;
+  }
+
+  /* The lessons on one line, scrolled with the finger, no arrows */
+  .lessons-nav > button {
+    display: none;
+  }
+
+  .lessons-nav-list {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lessons-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lesson-chip {
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  /* One column on the whole width */
+  .columns {
+    --gap: 0.5rem;
+    grid-auto-columns: 100%;
+    min-height: 12rem;
+  }
+}

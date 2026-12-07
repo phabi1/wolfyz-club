@@ -10,6 +10,8 @@ export type Permission =
   | 'membership.request.edit'
   | 'membership.subscription.view'
   | 'membership.subscription.edit'
+  | 'membership.attendance.view'
+  | 'membership.attendance.edit'
   | 'membership.registration'
   | 'event.registration'
   | 'event.view'
@@ -28,6 +30,8 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   'membership.request.edit': $localize`:@@permission.membership.request.edit:Process membership requests`,
   'membership.subscription.view': $localize`:@@permission.membership.subscription.view:View members`,
   'membership.subscription.edit': $localize`:@@permission.membership.subscription.edit:Edit members`,
+  'membership.attendance.view': $localize`:@@permission.membership.attendance.view:View the attendance of the lessons`,
+  'membership.attendance.edit': $localize`:@@permission.membership.attendance.edit:Take the attendance of the lessons`,
   'membership.registration': $localize`:@@permission.membership.registration:Use the membership registration form (website)`,
   'event.registration': $localize`:@@permission.event.registration:Use the event registration form (website)`,
   'event.view': $localize`:@@permission.event.view:View events`,
@@ -40,7 +44,19 @@ export const MEMBERSHIP_VIEW: Permission[] = [
   'membership.campaign.view',
   'membership.request.view',
   'membership.subscription.view',
+  'membership.attendance.view',
+  'membership.attendance.edit',
 ];
+
+/** Access to the attendance register of the lessons (the managers of the campaign included). */
+export const ATTENDANCE_VIEW: Permission[] = [
+  'membership.attendance.view',
+  'membership.attendance.edit',
+  'membership.campaign.edit',
+];
+
+/** Taking the attendance of the lessons. */
+export const ATTENDANCE_EDIT: Permission[] = ['membership.attendance.edit', 'membership.campaign.edit'];
 
 export function permissionLabel(id: string, fallback?: string): string {
   return PERMISSION_LABELS[id as Permission] ?? fallback ?? id;
