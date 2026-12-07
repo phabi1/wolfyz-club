@@ -3023,6 +3023,30 @@
           <context context-type="linenumber">131</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="membership.wheels.groups" datatype="html">
+        <source>Groups of wheels</source>
+        <target>Groupes de roues</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.previous" datatype="html">
+        <source>Previous groups</source>
+        <target>Groupes précédents</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.wheels.next" datatype="html">
+        <source>Next groups</source>
+        <target>Groupes suivants</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/wheels/wheels.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

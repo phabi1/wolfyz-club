@@ -1,10 +1,13 @@
-<app-ui-page
-  headingTitle="Wheels"
-  headingSubtitle="Wheels passed at the end of the season"
-  i18n-headingTitle="@@membership.wheels.pageTitle"
-  i18n-headingSubtitle="@@membership.wheels.pageSubtitle"
->
-  <div class="toolbar paper mb-4">
+<!-- Full width (no app-ui-page): the groups of wheels side by side -->
+<section class="page p-4 md:p-6 lg:p-8">
+  <app-ui-page-header
+    headingTitle="Wheels"
+    headingSubtitle="Wheels passed at the end of the season"
+    i18n-headingTitle="@@membership.wheels.pageTitle"
+    i18n-headingSubtitle="@@membership.wheels.pageSubtitle"
+  ></app-ui-page-header>
+
+  <div class="toolbar paper">
     <mat-form-field class="grow">
       <mat-label i18n="@@membership.wheels.search">Search a member</mat-label>
       <input
@@ -53,46 +56,97 @@
   } @else if (!store.groups().length) {
     <p class="text-sm text-slate-500" i18n="@@membership.wheels.empty">No member found.</p>
   } @else {
-    <div class="flex flex-col gap-4" [class.opacity-60]="store.saving()">
-      @for (group of store.groups(); track group.wheel?.id ?? 0) {
-        <section class="paper" [attr.aria-label]="group.wheel?.title ?? doneTitle">
-          <header class="mb-3 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
+    <!-- Navigation between the groups: 4 columns visible at most -->
+    <nav class="groups-nav" aria-label="Groups of wheels" i18n-aria-label="@@membership.wheels.groups">
+      <button
+        mat-icon-button
+        [disabled]="!canScrollBack()"
+        (click)="scrollColumns(-1)"
+        aria-label="Previous groups"
+        i18n-aria-label="@@membership.wheels.previous"
+      >
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <ul class="groups-nav-list">
+        @for (group of store.groups(); track group.wheel?.id ?? 0; let index = $index) {
+          <li>
+            <button
+              type="button"
+              class="group-chip"
+              [class.active]="visible().includes(index)"
+              [attr.aria-current]="visible().includes(index) ? 'true' : null"
+              (click)="showGroup(index)"
+            >
               @if (group.wheel; as wheel) {
                 <app-membership-wheel-badge
+                  size="small"
                   [color]="wheel.color"
                   [label]="wheel.title"
                 ></app-membership-wheel-badge>
               }
-              <div>
-                <h3 class="m-0 text-base font-bold text-slate-900">
-                  {{ group.wheel?.title ?? doneTitle }}
-                </h3>
-                <p class="m-0 text-sm text-slate-600">
-                  @if (group.wheel) {
-                    <span i18n="@@membership.wheels.candidates"
-                      >{group.rows.length, plural, =1 {1 member can pass it} other {{{ group.rows.length }} members can pass it}}</span
-                    >
-                  } @else {
-                    <span i18n="@@membership.wheels.doneCount"
-                      >{group.rows.length, plural, =1 {1 member} other {{{ group.rows.length }} members}}</span
-                    >
-                  }
-                </p>
-              </div>
-            </div>
+              <span>{{ group.wheel?.title ?? doneTitle }}</span>
+              <span class="group-chip-count">{{ group.rows.length }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+      <button
+        mat-icon-button
+        [disabled]="!canScrollForward()"
+        (click)="scrollColumns(1)"
+        aria-label="Next groups"
+        i18n-aria-label="@@membership.wheels.next"
+      >
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </nav>
+
+    <div
+      #columns
+      class="columns"
+      [class.opacity-60]="store.saving()"
+      (scroll)="updateNavigation()"
+    >
+      @for (group of store.groups(); track group.wheel?.id ?? 0) {
+        <section class="paper column" [attr.aria-label]="group.wheel?.title ?? doneTitle">
+          <!-- All on one line: wheel, title, number of members, select all -->
+          <header class="column-header">
+            @if (group.wheel; as wheel) {
+              <app-membership-wheel-badge
+                size="small"
+                [color]="wheel.color"
+                [label]="wheel.title"
+              ></app-membership-wheel-badge>
+            }
+            <h3 class="column-title" [title]="group.wheel?.title ?? doneTitle">
+              {{ group.wheel?.title ?? doneTitle }}
+            </h3>
+            <span class="column-count" aria-hidden="true">{{ group.rows.length }}</span>
+            <span class="sr-only">
+              @if (group.wheel) {
+                <span i18n="@@membership.wheels.candidates"
+                  >{group.rows.length, plural, =1 {1 member can pass it} other {{{ group.rows.length }} members can pass it}}</span
+                >
+              } @else {
+                <span i18n="@@membership.wheels.doneCount"
+                  >{group.rows.length, plural, =1 {1 member} other {{{ group.rows.length }} members}}</span
+                >
+              }
+            </span>
             @if (canEdit && group.wheel) {
-              <button mat-button (click)="toggleGroup(group)">
-                @if (groupSelectedCount(group)) {
-                  <span i18n="@@membership.wheels.unselectAll">Unselect all</span>
-                } @else {
-                  <span i18n="@@membership.wheels.selectAll">Select all</span>
-                }
+              <button
+                mat-icon-button
+                class="column-select"
+                [matTooltip]="groupSelectedCount(group) ? unselectAllLabel : selectAllLabel"
+                [attr.aria-label]="groupSelectedCount(group) ? unselectAllLabel : selectAllLabel"
+                (click)="toggleGroup(group)"
+              >
+                <mat-icon>{{ groupSelectedCount(group) ? 'remove_done' : 'done_all' }}</mat-icon>
               </button>
             }
           </header>
 
-          <ul class="m-0 list-none p-0">
+          <ul class="column-list m-0 list-none p-0">
             @for (row of group.rows; track row.member.member_id) {
               <li class="row">
                 @if (canEdit && group.wheel; as wheel) {
@@ -137,4 +191,4 @@
       }
     </div>
   }
-</app-ui-page>
+</section>

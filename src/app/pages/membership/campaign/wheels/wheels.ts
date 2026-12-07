@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  type ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -6,10 +16,11 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatTooltip } from '@angular/material/tooltip';
 import { Dispatcher } from '@ngrx/signals/events';
 import { firstValueFrom } from 'rxjs';
 import { WheelBadge } from '../../../../components/membership/wheel/badge/badge';
-import { Page } from '../../../../components/ui/page/page';
+import { Header } from '../../../../components/ui/page/header/header';
 import type { Wheel } from '../../../../models/membership/wheel';
 import { AuthService } from '../../../../services/auth.service';
 import { ConfirmDialogService } from '../../../../services/ui/confirm-dialog.service';
@@ -25,7 +36,7 @@ import { apiErrorMessage } from '../../../../utils/api-error';
 @Component({
   selector: 'app-pages-membership-campaign-wheels',
   imports: [
-    Page,
+    Header,
     WheelBadge,
     MatButtonModule,
     MatCheckboxModule,
@@ -34,6 +45,7 @@ import { apiErrorMessage } from '../../../../utils/api-error';
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
+    MatTooltip,
   ],
   providers: [membershipWheelProgress],
   templateUrl: './wheels.html',
@@ -52,6 +64,62 @@ export class Wheels {
   });
 
   readonly doneTitle = $localize`:@@membership.wheels.done:Path completed`;
+  readonly selectAllLabel = $localize`:@@membership.wheels.selectAll:Select all`;
+  readonly unselectAllLabel = $localize`:@@membership.wheels.unselectAll:Unselect all`;
+
+  /** The line of columns: 4 visible at most, the others reached by scrolling */
+  private readonly columns = viewChild<ElementRef<HTMLElement>>('columns');
+  /** Indexes of the groups whose column is visible */
+  readonly visible = signal<number[]>([]);
+  readonly canScrollBack = signal(false);
+  readonly canScrollForward = signal(false);
+
+  constructor() {
+    // Columns shown after a load, a search, a resize of the window...
+    afterRenderEffect(() => {
+      this.store.groups();
+      this.updateNavigation();
+    });
+    const onResize = () => this.updateNavigation();
+    window.addEventListener('resize', onResize);
+    inject(DestroyRef).onDestroy(() => window.removeEventListener('resize', onResize));
+  }
+
+  /** Which columns are visible and whether there are some hidden on each side */
+  updateNavigation(): void {
+    const container = this.columns()?.nativeElement;
+    if (!container) {
+      this.visible.set([]);
+      this.canScrollBack.set(false);
+      this.canScrollForward.set(false);
+      return;
+    }
+    const bounds = container.getBoundingClientRect();
+    const visible: number[] = [];
+    Array.from(container.children).forEach((child, index) => {
+      const rect = child.getBoundingClientRect();
+      // Mostly in view (the scroll snaps to the columns)
+      if (rect.left >= bounds.left - rect.width / 2 && rect.right <= bounds.right + rect.width / 2) {
+        visible.push(index);
+      }
+    });
+    this.visible.set(visible);
+    this.canScrollBack.set(container.scrollLeft > 1);
+    this.canScrollForward.set(
+      container.scrollLeft + container.clientWidth < container.scrollWidth - 1,
+    );
+  }
+
+  /** Shows the previous or the next columns, a screen at a time */
+  scrollColumns(direction: -1 | 1): void {
+    const container = this.columns()?.nativeElement;
+    container?.scrollBy({ left: direction * container.clientWidth, behavior: 'smooth' });
+  }
+
+  showGroup(index: number): void {
+    const column = this.columns()?.nativeElement.children.item(index);
+    column?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+  }
 
   memberName(row: WheelProgressRow): string {
     return `${row.member.lastname} ${row.member.firstname}`.trim();
