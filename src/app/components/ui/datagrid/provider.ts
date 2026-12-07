@@ -12,6 +12,7 @@ export function provideDatagrid(cells: Record<string, () => Promise<Type<Cell<an
     date: () => import('./table/cell/date/date').then((m) => m.DateCell),
     'date-ago': () => import('./table/cell/date-ago/date-ago').then((m) => m.DateAgo),
     amount: () => import('./table/cell/amount/amount').then((m) => m.Amount),
+    badge: () => import('./table/cell/badge/badge').then((m) => m.BadgeCell),
   };
 
   return [

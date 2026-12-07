@@ -26,8 +26,9 @@
 	color: #334155;
 }
 
+/* A cancelled participant of the registration: greyed, with its badge. */
 .cancelled {
-	color: #b91c1c;
+	color: #64748b;
 }
 
 .checkout-participants {
@@ -37,7 +38,9 @@
 }
 
 .checkout-participants .cancelled {
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
 	padding: 0.5rem 0 0.5rem 0.75rem;
 }
 

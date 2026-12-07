@@ -13,6 +13,7 @@ import { NotProvidedPipe } from '../../../../pipes/not-provided-pipe';
 import { eventTypeLabel } from '../../../../models/event/event';
 import { ParticipantService } from '../../../../services/event/participant.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { CHECKOUT_STATUSES, PARTICIPANT_STATUSES } from '../../../../models/event/status';
 
 @Component({
   selector: 'app-details',
@@ -79,9 +80,16 @@ export class Details {
       data: 'ticket.title',
     },
     {
-      header: 'Status',
+      header: $localize`:@@event.details.participantStatus:Participant`,
       name: 'status',
-      data: 'display_status',
+      data: 'status',
+      cell: { type: 'badge', options: { mapping: PARTICIPANT_STATUSES } },
+    },
+    {
+      header: $localize`:@@event.details.checkoutStatus:Registration`,
+      name: 'checkout_status',
+      data: 'checkout.status',
+      cell: { type: 'badge', options: { mapping: CHECKOUT_STATUSES } },
     },
     {
       header: 'Registered At',

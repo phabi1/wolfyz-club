@@ -23,4 +23,22 @@ describe('CellOutlet', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('gives the options of the column to the cell', async () => {
+    fixture.componentRef.setInput('row', { status: 'paid' });
+    fixture.componentRef.setInput('column', {
+      name: 'status',
+      header: 'Status',
+      cell: { type: 'badge', options: { mapping: { paid: { color: 'success', label: 'Paid' } } } },
+    });
+    // The cell is loaded lazily.
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('app-ui-badge')).not.toBeNull();
+    });
+
+    const badge = fixture.nativeElement.querySelector('app-ui-badge') as HTMLElement;
+    expect(badge.textContent?.trim()).toBe('Paid');
+    expect(badge.className).toContain('bg-green-500');
+  });
 });

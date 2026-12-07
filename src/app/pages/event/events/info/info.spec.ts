@@ -210,4 +210,13 @@ describe('Info', () => {
 
     http.expectNone({ method: 'POST', url: 'http://api.test/event/events/7/checkouts/12/cancel' });
   });
+
+  it('shows the status of the participant and of the registration as badges', async () => {
+    await load({ id: 12, status: 'pending', amount: 1500 });
+
+    const badges = (Array.from(document.querySelectorAll('app-ui-badge')) as HTMLElement[]).map((badge) =>
+      badge.textContent?.trim(),
+    );
+    expect(badges).toEqual(['Active', 'Pending payment']);
+  });
 });
