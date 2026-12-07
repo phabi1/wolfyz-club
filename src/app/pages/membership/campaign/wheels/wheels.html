@@ -1,5 +1,8 @@
 <!-- Full width (no app-ui-page): the groups of wheels side by side -->
-<section class="page p-4 md:p-6 lg:p-8">
+<section
+  class="page p-4 md:p-6 lg:p-8"
+  [class.with-actions]="canEdit && store.selectedCount() > 0"
+>
   <app-ui-page-header
     headingTitle="Wheels"
     headingSubtitle="Wheels passed at the end of the season"
@@ -20,26 +23,32 @@
     </mat-form-field>
 
     @if (canEdit) {
-      <mat-form-field>
-        <mat-label i18n="@@membership.wheels.date">Date obtained</mat-label>
-        <input
-          matInput
-          [matDatepicker]="picker"
-          [value]="store.date()"
-          (dateChange)="onDateChange($event.value)"
-        />
-        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker #picker></mat-datepicker>
-      </mat-form-field>
+      <!--
+        Date and save: in the toolbar on a computer, in a bar at the bottom
+        of the screen on a phone, shown only once a member is checked
+      -->
+      <div class="toolbar-actions" [class.has-selection]="store.selectedCount() > 0">
+        <mat-form-field>
+          <mat-label i18n="@@membership.wheels.date">Date obtained</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            [value]="store.date()"
+            (dateChange)="onDateChange($event.value)"
+          />
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
 
-      <button
-        mat-flat-button
-        [disabled]="!store.selectedCount() || store.saving()"
-        (click)="save()"
-        i18n="@@membership.wheels.save"
-      >
-        Save ({{ store.selectedCount() }})
-      </button>
+        <button
+          mat-flat-button
+          [disabled]="!store.selectedCount() || store.saving()"
+          (click)="save()"
+          i18n="@@membership.wheels.save"
+        >
+          Save ({{ store.selectedCount() }})
+        </button>
+      </div>
     }
   </div>
 

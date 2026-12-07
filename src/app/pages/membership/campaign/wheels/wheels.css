@@ -214,3 +214,126 @@
   height: 20px;
   font-size: 20px;
 }
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/*
+ * Phone: as many members as possible on the screen. Smaller margins, title
+ * alone, the date and save button in a bar at the bottom shown only once a
+ * member is checked, the groups on one line, one column, compact rows.
+ */
+@media (max-width: 767.98px) {
+  .page {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  /* Room for the bar at the bottom of the screen */
+  .page.with-actions {
+    padding-bottom: 4.5rem;
+  }
+
+  .page app-ui-page-header ::ng-deep h1 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  .page app-ui-page-header ::ng-deep p {
+    display: none;
+  }
+
+  .toolbar {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .toolbar mat-form-field {
+    --mat-form-field-container-height: 40px;
+    --mat-form-field-container-vertical-padding: 8px;
+    width: 100%;
+  }
+
+  .toolbar-actions {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-top: 1px solid rgb(226 232 240);
+    background: white;
+    box-shadow: 0 -2px 6px rgb(15 23 42 / 0.08);
+  }
+
+  .toolbar-actions:not(.has-selection) {
+    display: none;
+  }
+
+  .toolbar-actions mat-form-field {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: -1.25rem;
+  }
+
+  .toolbar-actions button {
+    flex-shrink: 0;
+  }
+
+  /* The groups on one line, scrolled with the finger, no arrows */
+  .groups-nav > button {
+    display: none;
+  }
+
+  .groups-nav-list {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .groups-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .group-chip {
+    padding: 0.15rem 0.5rem 0.15rem 0.25rem;
+    white-space: nowrap;
+  }
+
+  /* One column on the whole width */
+  .columns {
+    --gap: 0.5rem;
+    grid-auto-columns: 100%;
+    min-height: 12rem;
+  }
+
+  .column.paper {
+    padding: 0.75rem;
+  }
+
+  .column-header {
+    margin-bottom: 0.25rem;
+  }
+
+  .row {
+    min-height: 2.25rem;
+    --mat-checkbox-state-layer-size: 32px;
+  }
+
+  .row > mat-checkbox,
+  .name {
+    font-size: 0.875rem;
+  }
+
+  .undo {
+    --mat-icon-button-state-layer-size: 28px;
+    padding: 4px;
+  }
+}
