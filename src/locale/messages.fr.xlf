@@ -3047,6 +3047,114 @@
           <context context-type="linenumber">1</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="dashboard.editingDefault" datatype="html">
+        <source>Editing the default dashboard</source>
+        <target>Modification du tableau de bord par défaut</target>
+      </trans-unit>
+      <trans-unit id="dashboard.editingMine" datatype="html">
+        <source>Customizing your dashboard</source>
+        <target>Personnalisation de votre tableau de bord</target>
+      </trans-unit>
+      <trans-unit id="dashboard.addWidget" datatype="html">
+        <source>Add a widget</source>
+        <target>Ajouter un widget</target>
+      </trans-unit>
+      <trans-unit id="dashboard.customize" datatype="html">
+        <source>Customize</source>
+        <target>Personnaliser</target>
+      </trans-unit>
+      <trans-unit id="dashboard.reset" datatype="html">
+        <source>Reset</source>
+        <target>Réinitialiser</target>
+      </trans-unit>
+      <trans-unit id="dashboard.editDefault" datatype="html">
+        <source>Edit the default dashboard</source>
+        <target>Modifier le tableau de bord par défaut</target>
+      </trans-unit>
+      <trans-unit id="dashboard.reset.title" datatype="html">
+        <source>Reset the dashboard</source>
+        <target>Réinitialiser le tableau de bord</target>
+      </trans-unit>
+      <trans-unit id="dashboard.reset.message" datatype="html">
+        <source>Your customization will be lost and the default dashboard shown again.</source>
+        <target>Votre personnalisation sera perdue et le tableau de bord par défaut affiché à nouveau.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.reset.confirm" datatype="html">
+        <source>Reset</source>
+        <target>Réinitialiser</target>
+      </trans-unit>
+      <trans-unit id="dashboard.saved" datatype="html">
+        <source>Dashboard saved</source>
+        <target>Tableau de bord enregistré</target>
+      </trans-unit>
+      <trans-unit id="dashboard.error" datatype="html">
+        <source>The dashboard could not be loaded or saved.</source>
+        <target>Le tableau de bord n'a pas pu être chargé ou enregistré.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.actions" datatype="html">
+        <source>Dashboard actions</source>
+        <target>Actions du tableau de bord</target>
+      </trans-unit>
+      <trans-unit id="ui.dashboard.removeWidget" datatype="html">
+        <source>Remove the widget</source>
+        <target>Retirer le widget</target>
+      </trans-unit>
+      <trans-unit id="permission.dashboard.edit" datatype="html">
+        <source>Edit the default dashboards</source>
+        <target>Modifier les tableaux de bord par défaut</target>
+      </trans-unit>
+      <trans-unit id="dashboard.widget.welcome" datatype="html">
+        <source>Welcome</source>
+        <target>Bienvenue</target>
+      </trans-unit>
+      <trans-unit id="dashboard.widget.currentCampaign" datatype="html">
+        <source>Current campaign</source>
+        <target>Campagne en cours</target>
+      </trans-unit>
+      <trans-unit id="dashboard.widget.bankAmount" datatype="html">
+        <source>Bank amount</source>
+        <target>Montant bancaire</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequests" datatype="html">
+        <source>Total requests</source>
+        <target>Total des demandes</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequestStatus" datatype="html">
+        <source>Requests by status</source>
+        <target>Demandes par statut</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.latestRequests" datatype="html">
+        <source>Latest requests</source>
+        <target>Dernières demandes</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalSubscriptions" datatype="html">
+        <source>Total members</source>
+        <target>Total des adhérents</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalLessons" datatype="html">
+        <source>Total lessons</source>
+        <target>Total des cours</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalPeriods" datatype="html">
+        <source>Total periods</source>
+        <target>Total des périodes</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.lessonCompletude" datatype="html">
+        <source>Lesson fill rate</source>
+        <target>Remplissage des cours</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.printPeriod" datatype="html">
+        <source>Print a period</source>
+        <target>Imprimer une période</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.genderDistribution" datatype="html">
+        <source>Gender distribution</source>
+        <target>Répartition par genre</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.ageDistribution" datatype="html">
+        <source>Age distribution</source>
+        <target>Répartition par âge</target>
+      </trans-unit>
       <trans-unit id="nav.campaign.attendance" datatype="html">
         <source>Attendance</source>
         <target>Présences</target>

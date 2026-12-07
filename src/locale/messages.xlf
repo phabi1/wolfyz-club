@@ -2275,6 +2275,199 @@
           <context context-type="linenumber">97,98</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="dashboard.editingDefault" datatype="html">
+        <source>Editing the default dashboard</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.html</context>
+          <context context-type="linenumber">5,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.editingMine" datatype="html">
+        <source>Customizing your dashboard</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.addWidget" datatype="html">
+        <source>Add a widget</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.customize" datatype="html">
+        <source>Customize</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.html</context>
+          <context context-type="linenumber">55,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.reset" datatype="html">
+        <source>Reset</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.html</context>
+          <context context-type="linenumber">60,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.editDefault" datatype="html">
+        <source>Edit the default dashboard</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.html</context>
+          <context context-type="linenumber">66,69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.reset.title" datatype="html">
+        <source>Reset the dashboard</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.ts</context>
+          <context context-type="linenumber">123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.reset.message" datatype="html">
+        <source>Your customization will be lost and the default dashboard shown again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.ts</context>
+          <context context-type="linenumber">124</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.reset.confirm" datatype="html">
+        <source>Reset</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.ts</context>
+          <context context-type="linenumber">125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.saved" datatype="html">
+        <source>Dashboard saved</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.ts</context>
+          <context context-type="linenumber">148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.error" datatype="html">
+        <source>The dashboard could not be loaded or saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.ts</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.actions" datatype="html">
+        <source>Dashboard actions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.html</context>
+          <context context-type="linenumber">44,45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/dashboard/editable-dashboard/editable-dashboard.html</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.dashboard.removeWidget" datatype="html">
+        <source>Remove the widget</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/ui/dashboard/dashboard.html</context>
+          <context context-type="linenumber">17,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="permission.dashboard.edit" datatype="html">
+        <source>Edit the default dashboards</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/models/user/permission.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.widget.welcome" datatype="html">
+        <source>Welcome</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.widget.currentCampaign" datatype="html">
+        <source>Current campaign</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dashboard.widget.bankAmount" datatype="html">
+        <source>Bank amount</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequests" datatype="html">
+        <source>Total requests</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequestStatus" datatype="html">
+        <source>Requests by status</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.latestRequests" datatype="html">
+        <source>Latest requests</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalSubscriptions" datatype="html">
+        <source>Total members</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalLessons" datatype="html">
+        <source>Total lessons</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalPeriods" datatype="html">
+        <source>Total periods</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.lessonCompletude" datatype="html">
+        <source>Lesson fill rate</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.printPeriod" datatype="html">
+        <source>Print a period</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.genderDistribution" datatype="html">
+        <source>Gender distribution</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.ageDistribution" datatype="html">
+        <source>Age distribution</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/membership/campaign/dashboard/dashboard.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

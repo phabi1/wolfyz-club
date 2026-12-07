@@ -1,23 +1,15 @@
-import { Component, computed, inject } from '@angular/core';
-import { Dashboard } from '../../../../components/ui/dashboard/dashboard';
-import { Widget } from '../../../../components/ui/dashboard/widget';
+import { Component } from '@angular/core';
+import { EditableDashboard } from '../../../../components/dashboard/editable-dashboard/editable-dashboard';
 import { provideDashboardWidgets } from '../../../../components/ui/dashboard/widget-registry';
-import type { Permission } from '../../../../models/user/permission';
-import { AuthService } from '../../../../services/auth.service';
 
-/** Widgets whose data needs a permission (the API refuses it otherwise). */
-const WIDGET_PERMISSIONS: Record<string, Permission> = {
-  'total-requests': 'membership.request.view',
-  'total-request-status': 'membership.request.view',
-  'latest-requests': 'membership.request.view',
-  'total-subscriptions': 'membership.subscription.view',
-  'gender-distribution': 'membership.subscription.view',
-  'age-distribution': 'membership.subscription.view',
-};
-
+/**
+ * Dashboard of a membership campaign: its layout comes from the API (dashboard
+ * "membership-campaign", the same for every campaign), the widgets read the
+ * campaign of the route.
+ */
 @Component({
   selector: 'app-pages-membership-campaign-dashboard',
-  imports: [Dashboard],
+  imports: [EditableDashboard],
   providers: [
     provideDashboardWidgets({
       'total-requests': () =>
@@ -52,7 +44,7 @@ const WIDGET_PERMISSIONS: Record<string, Permission> = {
         import('../../../../components/membership/dashboard/widgets/last-requests/last-requests').then(
           (m) => m.LastRequests,
         ),
-        'gender-distribution': () =>
+      'gender-distribution': () =>
         import('../../../../components/membership/dashboard/widgets/gender-distribution/gender-distribution').then(
           (m) => m.GenderDistribution,
         ),
@@ -66,68 +58,16 @@ const WIDGET_PERMISSIONS: Record<string, Permission> = {
   styleUrls: ['./dashboard.css'],
 })
 export class CampaignDashboard {
-  private readonly authService = inject(AuthService);
-
-  private readonly allWidgets: Widget[] = [
-    { id: '6', cols: 2, rows: 1, y: 0, x: 0, type: 'total-requests', settings: {} },
-    { id: '1', cols: 2, rows: 1, y: 0, x: 2, type: 'total-subscriptions', settings: {} },
-    { id: '2', cols: 2, rows: 1, y: 0, x: 4, type: 'total-lessons', settings: {} },
-    { id: '3', cols: 2, rows: 1, y: 0, x: 6, type: 'total-periods', settings: {} },
-    { id: '4', cols: 2, rows: 4, y: 1, x: 4, type: 'lesson-completude', settings: {} },
-    { id: '5', cols: 2, rows: 2, y: 1, x: 6, type: 'print-period', settings: {} },
-    {
-      id: '7',
-      cols: 1,
-      rows: 1,
-      y: 1,
-      x: 0,
-      type: 'total-request-status',
-      settings: { status: 'pending' },
-    },
-    {
-      id: '8',
-      cols: 1,
-      rows: 1,
-      y: 1,
-      x: 1,
-      type: 'total-request-status',
-      settings: { status: 'paid' },
-    },
-    {
-      id: '9',
-      cols: 2,
-      rows: 4,
-      y: 2,
-      x: 0,
-      type: 'latest-requests',
-      settings: {},
-    },
-    {
-      id: '10',
-      cols: 2,
-      rows: 3,
-      y: 2,
-      x: 2,
-      type: 'gender-distribution',
-      settings: {},
-    },
-    {
-      id: '11',
-      cols: 4,
-      rows: 3,
-      y: 5,
-      x: 2,
-      type: 'age-distribution',
-      settings: {},
-    },
-  ];
-
-  /** Widgets the user's permissions give access to. */
-  readonly widgets = computed(() => {
-    this.authService.permissions();
-    return this.allWidgets.filter((widget) => {
-      const permission = WIDGET_PERMISSIONS[widget.type];
-      return !permission || this.authService.hasPermission(permission);
-    });
-  });
+  readonly labels: Record<string, string> = {
+    'total-requests': $localize`:@@membership.campaign.dashboard.widget.totalRequests:Total requests`,
+    'total-request-status': $localize`:@@membership.campaign.dashboard.widget.totalRequestStatus:Requests by status`,
+    'latest-requests': $localize`:@@membership.campaign.dashboard.widget.latestRequests:Latest requests`,
+    'total-subscriptions': $localize`:@@membership.campaign.dashboard.widget.totalSubscriptions:Total members`,
+    'total-lessons': $localize`:@@membership.campaign.dashboard.widget.totalLessons:Total lessons`,
+    'total-periods': $localize`:@@membership.campaign.dashboard.widget.totalPeriods:Total periods`,
+    'lesson-completude': $localize`:@@membership.campaign.dashboard.widget.lessonCompletude:Lesson fill rate`,
+    'print-period': $localize`:@@membership.campaign.dashboard.widget.printPeriod:Print a period`,
+    'gender-distribution': $localize`:@@membership.campaign.dashboard.widget.genderDistribution:Gender distribution`,
+    'age-distribution': $localize`:@@membership.campaign.dashboard.widget.ageDistribution:Age distribution`,
+  };
 }

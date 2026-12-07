@@ -15,7 +15,8 @@ export type Permission =
   | 'membership.registration'
   | 'event.registration'
   | 'event.view'
-  | 'event.edit';
+  | 'event.edit'
+  | 'dashboard.edit';
 
 /** Translated labels; permissions unknown to the club fall back to the API description. */
 export const PERMISSION_LABELS: Record<Permission, string> = {
@@ -35,6 +36,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   'event.registration': $localize`:@@permission.event.registration:Use the event registration form (website)`,
   'event.view': $localize`:@@permission.event.view:View events`,
   'event.edit': $localize`:@@permission.event.edit:Edit events`,
+  'dashboard.edit': $localize`:@@permission.dashboard.edit:Edit the default dashboards`,
 };
 
 /** Any of them gives access to the membership section (campaign dashboard). */
