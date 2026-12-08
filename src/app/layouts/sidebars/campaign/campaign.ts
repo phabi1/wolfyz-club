@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { map } from 'rxjs';
+import { Profile } from '../../../components/auth/profile/profile';
 import { Navbar } from '../../../components/ui/navbar/navbar';
 import { NavItem } from '../../../components/ui/navbar/nav-item';
 import { ATTENDANCE_VIEW, type Permission } from '../../../models/user/permission';
@@ -16,7 +17,7 @@ import { allowedLinks, DEFAULT_LINKS } from '../default/links';
 
 @Component({
   selector: 'app-layout-sidebar-membership-campaign',
-  imports: [RouterLink, Navbar],
+  imports: [RouterLink, Navbar, Profile],
   templateUrl: './campaign.html',
   styleUrl: './campaign.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
