@@ -14,6 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { distinctUntilChanged, filter, map, shareReplay, startWith, withLatestFrom } from 'rxjs';
+import { ImpersonationBanner } from '../../components/auth/impersonation-banner/impersonation-banner';
 
 @Component({
   selector: 'app-layouts-default',
@@ -24,6 +25,7 @@ import { distinctUntilChanged, filter, map, shareReplay, startWith, withLatestFr
     NgClass,
     MatIconModule,
     MatButtonModule,
+    ImpersonationBanner,
   ],
   templateUrl: './default.html',
   styleUrls: ['./default.css'],

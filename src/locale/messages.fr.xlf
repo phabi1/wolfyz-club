@@ -1939,6 +1939,54 @@
           <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="user.users.impersonate.button" datatype="html">
+        <source>Sign in as this user</source>
+        <target>Se connecter en tant que cet utilisateur</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/user/users/details/details.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="user.users.impersonate.title" datatype="html">
+        <source>Sign in as this user</source>
+        <target>Se connecter en tant que cet utilisateur</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/user/users/details/details.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="user.users.impersonate.confirm" datatype="html">
+        <source>Sign in as this user</source>
+        <target>Se connecter en tant que lui</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/user/users/details/details.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="user.users.impersonate.message" datatype="html">
+        <source>Sign in as <x id="name" equiv-text="user.name"/> (<x id="email" equiv-text="user.email"/>)? You will see the club and the website as this user until you stop the impersonation from the banner.</source>
+        <target>Se connecter en tant que <x id="name" equiv-text="user.name"/> (<x id="email" equiv-text="user.email"/>) ? Vous verrez le club et le site comme cet utilisateur jusqu’à ce que vous arrêtiez l’impersonation depuis le bandeau.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/user/users/details/details.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.impersonation.banner" datatype="html">
+        <source> You are signed in as <x id="INTERPOLATION" equiv-text="{{ authService.displayName() }}"/>, by <x id="INTERPOLATION_1" equiv-text="{{ impersonator.username || impersonator.id }}"/>. </source>
+        <target> Vous êtes connecté en tant que <x id="INTERPOLATION" equiv-text="{{ authService.displayName() }}"/>, par <x id="INTERPOLATION_1" equiv-text="{{ impersonator.username || impersonator.id }}"/>. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/auth/impersonation-banner/impersonation-banner.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.impersonation.stop" datatype="html">
+        <source> Stop the impersonation </source>
+        <target> Arrêter l’impersonation </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/auth/impersonation-banner/impersonation-banner.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="user.users.delete.title" datatype="html">
         <source>Delete user</source>
         <target>Supprimer l’utilisateur</target>
@@ -1997,6 +2045,14 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/models/user/permission.ts</context>
           <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="permission.users.impersonate" datatype="html">
+        <source>Sign in as another user</source>
+        <target>Se connecter en tant qu’un autre utilisateur</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/models/user/permission.ts</context>
+          <context context-type="linenumber">1</context>
         </context-group>
       </trans-unit>
       <trans-unit id="permission.billing.view" datatype="html">

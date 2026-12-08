@@ -45,6 +45,16 @@ export class UserService {
     return this.httpClient.put<any>(`${this.endpoint}/${id}`, data).pipe(map(this.unserialize));
   }
 
+  /**
+   * Ticket to sign in as the user ("users.impersonate"): returns the auth
+   * server URL to send the browser to (see AuthService.startImpersonation).
+   */
+  public impersonate(id: string, client: { client_id: string; redirect_uri: string }): Observable<string> {
+    return this.httpClient
+      .post<{ redirect: string }>(`${this.endpoint}/${id}/impersonation`, client)
+      .pipe(map((response) => response.redirect));
+  }
+
   public delete(id: string): Observable<void> {
     return this.httpClient.delete<void>(`${this.endpoint}/${id}`);
   }

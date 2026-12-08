@@ -24,6 +24,26 @@ export class AuthService {
    */
   readonly permissions = computed(() => this.stringList(this.claims()?.['permissions']));
 
+  /**
+   * Administrator signed in as the current user ("impersonator" claim, set by
+   * the auth server during an impersonation), or null.
+   */
+  readonly impersonator = computed<Impersonator | null>(() => {
+    const value = this.claims()?.['impersonator'];
+    if (!value || typeof value !== 'object') {
+      return null;
+    }
+    const { id, username } = value as Record<string, unknown>;
+    return typeof id === 'string' ? { id, username: typeof username === 'string' ? username : null } : null;
+  });
+
+  /** Name (or email) of the signed-in user, from the ID token. */
+  readonly displayName = computed(() => {
+    const claims = this.claims();
+    const name = claims?.['name'] ?? claims?.['email'];
+    return typeof name === 'string' ? name : '';
+  });
+
   constructor() {
     // The ID token, and so the roles, is renewed with every token refresh.
     this.oauthService.events.subscribe(() => this.refreshClaims());
@@ -116,6 +136,44 @@ export class AuthService {
   }
 
   /**
+   * Client of the club on the auth server and its registered redirect URI:
+   * where the browser comes back after starting or stopping an impersonation.
+   */
+  impersonationClient(): { client_id: string; redirect_uri: string } {
+    return {
+      client_id: this.configService.get('auth.clientId', ''),
+      redirect_uri: this.configService.get('auth.redirectUri', ''),
+    };
+  }
+
+  /**
+   * Starts an impersonation: the URL comes from POST /api/users/{id}/impersonation.
+   * The club's tokens are dropped, then the auth server's session (only a
+   * top-level navigation can change it) becomes the user's. Back in the club,
+   * the login signs in as the user without asking anything.
+   */
+  startImpersonation(url: string): void {
+    this.leaveFor(url);
+  }
+
+  /** Back to the administrator's own session, on the auth server then in the club. */
+  stopImpersonation(): void {
+    const params = new URLSearchParams(this.impersonationClient());
+    this.leaveFor(`${this.configService.get('auth.issuer')}/impersonate/stop?${params}`);
+  }
+
+  private leaveFor(url: string): void {
+    // Only the local tokens: the auth server's session is handled by the URL.
+    this.oauthService.logOut(true);
+    this.navigate(url);
+  }
+
+  /** Full page navigation (replaced in the tests). */
+  navigate(url: string): void {
+    window.location.assign(url);
+  }
+
+  /**
    * Redirects to the identity provider login page.
    */
   login(returnUrl?: string) {
@@ -132,4 +190,11 @@ export class AuthService {
     this.oauthService.logOut();
     return redirects;
   }
+}
+
+/** Administrator signed in as another user (Keycloak-like "impersonator" claim). */
+export interface Impersonator {
+  id: string;
+  /** Email of the administrator. */
+  username: string | null;
 }

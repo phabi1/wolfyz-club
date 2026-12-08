@@ -2,6 +2,7 @@
 export type Permission =
   | 'users.manage'
   | 'roles.manage'
+  | 'users.impersonate'
   | 'billing.view'
   | 'billing.edit'
   | 'membership.campaign.view'
@@ -22,6 +23,7 @@ export type Permission =
 export const PERMISSION_LABELS: Record<Permission, string> = {
   'users.manage': $localize`:@@permission.users.manage:Manage users`,
   'roles.manage': $localize`:@@permission.roles.manage:Manage roles`,
+  'users.impersonate': $localize`:@@permission.users.impersonate:Sign in as another user`,
   'billing.view': $localize`:@@permission.billing.view:View billing`,
   'billing.edit': $localize`:@@permission.billing.edit:Edit billing`,
   'membership.campaign.view': $localize`:@@permission.membership.campaign.view:View membership campaigns`,

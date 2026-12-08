@@ -1,4 +1,6 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AuthService } from '../../services/auth.service';
 
 import { DefaultLayout } from './default';
 
@@ -9,6 +11,7 @@ describe('DefaultLayout', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DefaultLayout],
+      providers: [{ provide: AuthService, useValue: { impersonator: signal(null), displayName: signal('') } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DefaultLayout);
