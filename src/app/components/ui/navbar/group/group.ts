@@ -6,6 +6,7 @@ import { Badge } from "../badge/badge";
 
 @Component({
   selector: 'app-ui-navbar-group',
+  host: { class: 'block pt-8' },
   imports: [Link, Divider, Badge],
   templateUrl: './group.html',
   styleUrls: ['./group.css'],
