@@ -86,6 +86,54 @@
           <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="nav.group.club" datatype="html">
+        <source>Club</source>
+        <target>Club</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/default/links.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.finances" datatype="html">
+        <source>Finances</source>
+        <target>Finances</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/default/links.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.administration" datatype="html">
+        <source>Administration</source>
+        <target>Administration</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/default/links.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.campaign" datatype="html">
+        <source>Campaign</source>
+        <target>Campagne</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.members" datatype="html">
+        <source>Members</source>
+        <target>Adhérents</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.lessons" datatype="html">
+        <source>Lessons</source>
+        <target>Cours</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="nav.default.billing" datatype="html">
         <source>Billing</source>
         <target>Facturation</target>

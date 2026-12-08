@@ -1911,6 +1911,48 @@
           <context context-type="linenumber">94</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="nav.group.club" datatype="html">
+        <source>Club</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/default/links.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.finances" datatype="html">
+        <source>Finances</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/default/links.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.administration" datatype="html">
+        <source>Administration</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/default/links.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.campaign" datatype="html">
+        <source>Campaign</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.members" datatype="html">
+        <source>Members</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.group.lessons" datatype="html">
+        <source>Lessons</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="nav.default.billing" datatype="html">
         <source>Billing</source>
         <context-group purpose="location">
