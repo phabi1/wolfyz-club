@@ -6,7 +6,6 @@ import { redirectToCampaignGuard } from './guards/redirect-to-campaign-guard';
 import { homeGuard } from './guards/home-guard';
 import { selectCampaignGuard } from './guards/select-campaign-guard';
 import { unsavedChangesGuard } from './guards/unsaved-changes-guard';
-import { sectionInCampaignGuard } from './guards/section-in-campaign-guard';
 
 export const routes: Routes = [
   {
@@ -188,13 +187,9 @@ export const routes: Routes = [
         path: 'forbidden',
         loadComponent: () => import('./pages/forbidden/forbidden').then((m) => m.Forbidden),
       },
-      {
-        // The sections without campaign in the URL: redirected under the
-        // campaign when one is known, else shown without sidebar.
-        path: '',
-        canActivateChild: [sectionInCampaignGuard],
-        children: sectionRoutes(),
-      },
+      // The sections without campaign in the URL, shown without sidebar
+      // (e.g. the users who cannot read the campaigns).
+      ...sectionRoutes(),
     ],
   },
   {
@@ -210,7 +205,7 @@ export const routes: Routes = [
 
 /**
  * The sections of the club outside the memberships, mounted under a campaign
- * and at the root (old URLs).
+ * (with its sidebar) and at the root (without).
  */
 function sectionRoutes(): Routes {
   return [
