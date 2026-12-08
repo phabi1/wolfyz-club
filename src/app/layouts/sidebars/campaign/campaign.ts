@@ -12,6 +12,7 @@ import { Navbar } from '../../../components/ui/navbar/navbar';
 import { NavItem } from '../../../components/ui/navbar/nav-item';
 import { ATTENDANCE_VIEW, type Permission } from '../../../models/user/permission';
 import { AuthService } from '../../../services/auth.service';
+import { allowedLinks, DEFAULT_LINKS } from '../default/links';
 
 @Component({
   selector: 'app-layout-sidebar-membership-campaign',
@@ -26,7 +27,10 @@ export class Campaign {
 
   campaignId = signal<string | null>('2');
 
-  /** Links the user's permissions give access to (the dashboard only needs the section access). */
+  /**
+   * Links the user's permissions give access to (the dashboard only needs the
+   * section access), then the sections of the club (default sidebar).
+   */
   links = computed<NavItem[]>(() => {
     const campaignId = this.campaignId();
     this.authService.permissions();
@@ -96,10 +100,14 @@ export class Campaign {
         },
       },
     ];
-    return links
+    const campaignLinks = links
       .filter((link) => !link.permission || this.authService.hasPermission(link.permission))
       .filter((link) => !link.permissions || this.authService.hasPermission(...link.permissions))
       .map((link) => link.item);
+    const clubLinks = allowedLinks(DEFAULT_LINKS, (...anyOf) =>
+      this.authService.hasPermission(...anyOf),
+    );
+    return clubLinks.length ? [...campaignLinks, { type: 'divider' }, ...clubLinks] : campaignLinks;
   });
 
   constructor() {
