@@ -1,5 +1,5 @@
 import type { NavGroup, NavLink } from '../../../components/ui/navbar/nav-item';
-import { MEMBERSHIP_VIEW, type Permission } from '../../../models/user/permission';
+import type { Permission } from '../../../models/user/permission';
 
 /** A link shown when the user has at least one of the permissions (none: every user). */
 export type SidebarLink = { item: NavLink; permissions?: Permission[] };
@@ -7,21 +7,11 @@ export type SidebarLink = { item: NavLink; permissions?: Permission[] };
 /** A part of the menu, hidden when none of its links is allowed. */
 export type SidebarGroup = { label: string; links: SidebarLink[] };
 
-export const MEMBERSHIPS_LINK: SidebarLink = {
-  permissions: MEMBERSHIP_VIEW,
-  item: {
-    type: 'link',
-    label: $localize`:@@nav.default.membership:Memberships`,
-    to: '/membership',
-  },
-};
-
-/** The sections of the club: the default sidebar, also under the campaign one. */
+/** The sections of the club, under the links of the campaign sidebar. */
 export const DEFAULT_GROUPS: SidebarGroup[] = [
   {
     label: $localize`:@@nav.group.club:Club`,
     links: [
-      MEMBERSHIPS_LINK,
       {
         permissions: ['event.view'],
         item: {
@@ -30,11 +20,6 @@ export const DEFAULT_GROUPS: SidebarGroup[] = [
           to: '/event/events',
         },
       },
-    ],
-  },
-  {
-    label: $localize`:@@nav.group.finances:Finances`,
-    links: [
       {
         permissions: ['billing.view'],
         item: {

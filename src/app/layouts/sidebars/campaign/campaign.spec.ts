@@ -20,7 +20,6 @@ describe('Campaign', () => {
           provide: AuthService,
           useValue: {
             permissions,
-            displayName: signal('Jane Doe'),
             hasPermission: (...anyOf: string[]) => anyOf.some((p) => permissions().includes(p)),
           },
         },
@@ -54,26 +53,25 @@ describe('Campaign', () => {
     expect(groups()).toEqual([
       'Campaign: Dashboard, Settings',
       'Members: Members',
-      'Lessons: Periods, Lessons, Wheels',
+      'Planning: Periods, Lessons, Wheels',
     ]);
 
     permissions.set(['membership.campaign.view', 'membership.campaign.edit']);
     expect(groups()).toEqual([
       'Campaign: Dashboard, Settings',
-      'Lessons: Periods, Lessons, Attendance, Wheels',
+      'Planning: Periods, Lessons, Attendance, Wheels',
     ]);
   });
 
   it('gives the coaches only the attendance register', () => {
     permissions.set(['membership.attendance.edit']);
-    expect(groups()).toEqual(['Campaign: Dashboard', 'Lessons: Attendance']);
+    expect(groups()).toEqual(['Campaign: Dashboard', 'Planning: Attendance']);
   });
 
   it('adds the other sections of the club the permissions give access to', () => {
     permissions.set(['membership.request.view', 'billing.view', 'event.view', 'users.manage', 'roles.manage']);
     expect(groups().slice(2)).toEqual([
-      'Club: Events',
-      'Finances: Billing',
+      'Club: Events, Billing',
       'Administration: Users, Roles',
     ]);
   });

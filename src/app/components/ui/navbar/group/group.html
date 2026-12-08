@@ -12,7 +12,7 @@
   </span>
 </div>
 @if (hasChildren()) {
-  <div class="ml-4 border-l border-slate-700 pl-4">
+  <div>
     @for (item of item().children; track $index) {
       @switch (item.type) {
         @case ('divider') {

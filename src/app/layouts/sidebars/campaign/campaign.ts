@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { map } from 'rxjs';
-import { Profile } from '../../../components/auth/profile/profile';
 import { Navbar } from '../../../components/ui/navbar/navbar';
 import { NavItem } from '../../../components/ui/navbar/nav-item';
 import { ATTENDANCE_VIEW, type Permission } from '../../../models/user/permission';
@@ -16,14 +15,13 @@ import { AuthService } from '../../../services/auth.service';
 import {
   allowedGroups,
   DEFAULT_GROUPS,
-  MEMBERSHIPS_LINK,
   type SidebarGroup,
   type SidebarLink,
-} from '../default/links';
+} from './club-links';
 
 @Component({
   selector: 'app-layout-sidebar-membership-campaign',
-  imports: [RouterLink, Navbar, Profile],
+  imports: [RouterLink, Navbar],
   templateUrl: './campaign.html',
   styleUrl: './campaign.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,9 +34,7 @@ export class Campaign {
 
   /**
    * Groups of the links the user's permissions give access to (the dashboard
-   * only needs the section access), then the other sections of the club
-   * (default sidebar, without "Memberships": it reopens the campaign the user
-   * is already in).
+   * only needs the section access), then the other sections of the club.
    */
   links = computed<NavItem[]>(() => {
     const base = `/membership/campaign/${this.campaignId()}`;
@@ -63,7 +59,7 @@ export class Campaign {
         ],
       },
       {
-        label: $localize`:@@nav.group.lessons:Lessons`,
+        label: $localize`:@@nav.group.lessons:Planning`,
         links: [
           link($localize`:@@nav.campaign.periods:Periods`, `${base}/periods`, ['membership.campaign.view']),
           link($localize`:@@nav.campaign.lessons:Lessons`, `${base}/lessons`, ['membership.campaign.view']),
@@ -72,11 +68,7 @@ export class Campaign {
         ],
       },
     ];
-    const clubGroups = DEFAULT_GROUPS.map((group) => ({
-      ...group,
-      links: group.links.filter((l) => l !== MEMBERSHIPS_LINK),
-    }));
-    return allowedGroups([...campaignGroups, ...clubGroups], (...anyOf) =>
+    return allowedGroups([...campaignGroups, ...DEFAULT_GROUPS], (...anyOf) =>
       this.authService.hasPermission(...anyOf),
     );
   });
