@@ -8,6 +8,7 @@ import type { PageAction } from '../../../../components/ui/page/action';
 import { Page } from '../../../../components/ui/page/page';
 import type { User } from '../../../../models/user/user';
 import { userUserList, userUserListEvents } from '../../../../stores/user/users/list';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-user-users-list',
@@ -30,6 +31,7 @@ import { userUserList, userUserListEvents } from '../../../../stores/user/users/
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class List {
+  readonly section = injectSectionUrl();
   readonly store = inject(userUserList);
   private readonly router = inject(Router);
   private readonly dispatcher = inject(Dispatcher);
@@ -38,7 +40,7 @@ export class List {
     {
       label: $localize`:@@common.button.new:New`,
       primary: true,
-      handler: () => this.router.navigate(['/users/new'], { queryParamsHandling: 'preserve' }),
+      handler: () => this.router.navigate([this.section('/users/new')], { queryParamsHandling: 'preserve' }),
     },
   ];
 
@@ -50,7 +52,7 @@ export class List {
   ];
 
   open(row: User): void {
-    this.router.navigate(['/users', row.id]);
+    this.router.navigate([this.section('/users'), row.id]);
   }
 
   onPaginationChange({ page, size }: { page: number; size: number }): void {

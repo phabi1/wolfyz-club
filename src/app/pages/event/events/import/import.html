@@ -5,7 +5,7 @@
     [headingTitle]="event().title"
     headingSubtitle="Import participants"
     i18n-headingSubtitle="@@event.import.title"
-    [backLink]="'/event/events/' + eventId"
+    [backLink]="section('/event/events/') + eventId"
   >
     @if (result(); as res) {
       <div class="paper">
@@ -21,7 +21,7 @@
           }
         </ul>
         <div class="actions">
-          <a mat-raised-button color="primary" [routerLink]="['/event/events', eventId]" i18n="@@event.import.backToEvent">
+          <a mat-raised-button color="primary" [routerLink]="[section('/event/events'), eventId]" i18n="@@event.import.backToEvent">
             Back to the event
           </a>
           <button mat-button type="button" (click)="reset()" i18n="@@event.import.another">Import another file</button>

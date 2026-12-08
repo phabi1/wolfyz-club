@@ -18,6 +18,7 @@ import { RoleService } from '../../../../services/user/role.service';
 import { UserService } from '../../../../services/user/user.service';
 import { apiErrorMessage } from '../../../../utils/api-error';
 import { emptyUserFormModel, userFormFields, UserFormModel } from '../form';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-user-users-new',
@@ -27,6 +28,7 @@ import { emptyUserFormModel, userFormFields, UserFormModel } from '../form';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class New implements AfterViewInit {
+  readonly section = injectSectionUrl();
   private readonly dialog = inject(MatDialog);
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
@@ -45,7 +47,7 @@ export class New implements AfterViewInit {
     this.dialogRef = this.dialog.open(this.formTpl(), { width: '38rem', maxWidth: '96vw' });
     this.dialogRef.afterClosed().subscribe((result) => {
       if (result !== 'submitted') {
-        this.router.navigate(['/users'], { queryParamsHandling: 'preserve' });
+        this.router.navigate([this.section('/users')], { queryParamsHandling: 'preserve' });
       }
     });
   }
@@ -74,7 +76,7 @@ export class New implements AfterViewInit {
         }),
       );
       this.dialogRef?.close('submitted');
-      await this.router.navigate(['/users', user.id]);
+      await this.router.navigate([this.section('/users'), user.id]);
     } catch (error) {
       this.error.set(apiErrorMessage(error));
     } finally {

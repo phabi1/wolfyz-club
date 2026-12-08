@@ -14,6 +14,7 @@ import { ConfirmDialogService } from '../../../../services/ui/confirm-dialog.ser
 import { UserService } from '../../../../services/user/user.service';
 import { userUserDetails } from '../../../../stores/user/users/details';
 import { apiErrorMessage } from '../../../../utils/api-error';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-user-users-details',
@@ -24,6 +25,7 @@ import { apiErrorMessage } from '../../../../utils/api-error';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Details {
+  readonly section = injectSectionUrl();
   readonly store = inject(userUserDetails);
   private readonly router = inject(Router);
   private readonly userService = inject(UserService);
@@ -56,7 +58,7 @@ export class Details {
       {
         label: $localize`:@@common.button.edit:Edit`,
         primary: true,
-        handler: () => this.router.navigate(['/users', user.id, 'edit']),
+        handler: () => this.router.navigate([this.section('/users'), user.id, 'edit']),
       },
     ];
     if (!this.isSelf()) {
@@ -121,7 +123,7 @@ export class Details {
     this.actionError.set(null);
     try {
       await firstValueFrom(this.userService.delete(user.id));
-      await this.router.navigate(['/users']);
+      await this.router.navigate([this.section('/users')]);
     } catch (error) {
       this.actionError.set(apiErrorMessage(error));
     }

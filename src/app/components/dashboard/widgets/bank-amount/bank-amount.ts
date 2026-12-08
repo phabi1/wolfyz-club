@@ -5,6 +5,7 @@ import { BillingService } from '../../../../services/billing/billing.service';
 import { Card } from '../../../ui/dashboard/widgets/card/card';
 import { GhostingRectangle } from '../../../ui/ghosting/rectangle/rectangle';
 import { AmountPipe } from '../../../../pipes/amount-pipe';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-dashboard-widget-bank-amount',
@@ -13,6 +14,7 @@ import { AmountPipe } from '../../../../pipes/amount-pipe';
   styleUrls: ['./bank-amount.css'],
 })
 export class BankAmount {
+  readonly section = injectSectionUrl();
   private billingService: BillingService = inject(BillingService);
   loading = signal(true);
   amount = signal(0);

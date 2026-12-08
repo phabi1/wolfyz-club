@@ -14,7 +14,7 @@
       }
     </div>
     <div>
-        <a mat-button routerLink="/billing/payments" i18n=":@@dashboard.widgets.bankAmount.manage">Manage Bank Amount</a>
+        <a mat-button [routerLink]="section('/billing/payments')" i18n=":@@dashboard.widgets.bankAmount.manage">Manage Bank Amount</a>
     </div>
   </div>
 </app-ui-dashboard-widget-card>

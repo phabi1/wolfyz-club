@@ -22,6 +22,7 @@ import {
   paymentMethodsWarnings,
   paymentTypeLabel,
 } from '../payment-methods';
+import { injectSectionUrl } from '../../../../utils/route';
 
 type SessionModel = { id: string; title: string; session_start: string; session_end: string };
 type TicketModel = {
@@ -71,6 +72,7 @@ type EventModel = {
   styleUrl: './new.css',
 })
 export class New implements OnInit {
+  readonly section = injectSectionUrl();
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
   private readonly eventService = inject(EventService);
@@ -155,7 +157,7 @@ export class New implements OnInit {
         ),
       )
       .subscribe({
-        next: (event) => this.router.navigate(['/event/events', event.id]),
+        next: (event) => this.router.navigate([this.section('/event/events'), event.id]),
         error: () => {
           if (createdId) {
             this.snackBar.open(
@@ -163,7 +165,7 @@ export class New implements OnInit {
               $localize`:@@common.button.close:Close`,
               { duration: 10000 },
             );
-            this.router.navigate(['/event/events', createdId, 'configure']);
+            this.router.navigate([this.section('/event/events'), createdId, 'configure']);
             return;
           }
           this.saving.set(false);

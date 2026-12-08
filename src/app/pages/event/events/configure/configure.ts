@@ -23,6 +23,7 @@ import {
   paymentTypeLabel,
   toPaymentMethodsModel,
 } from '../payment-methods';
+import { injectSectionUrl } from '../../../../utils/route';
 
 type EventModel = {
   title: string;
@@ -47,6 +48,7 @@ type EventModel = {
   styleUrl: './configure.css',
 })
 export class Configure implements AfterViewInit {
+  readonly section = injectSectionUrl();
   public readonly store = inject(eventEventConfigureStore);
   private readonly dispatcher = inject(Dispatcher);
   public readonly ticketTpl = viewChild<TemplateRef<any>>('ticketItemTpl');

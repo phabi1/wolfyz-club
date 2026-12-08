@@ -1,7 +1,7 @@
 <app-ui-page
   headingTitle="New event"
   i18n-headingTitle="@@event.new.pageTitle"
-  backLink="/event/events"
+  [backLink]="section('/event/events')"
 >
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <formly-form [form]="form" [fields]="fields" [model]="model"></formly-form>
