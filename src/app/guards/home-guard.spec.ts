@@ -58,11 +58,17 @@ describe('homeGuard', () => {
 
   it('sends the users without access to the memberships to their first section', async () => {
     permissions = ['billing.view', 'users.manage'];
+    current = of({ id: 7 } as Campaign);
+    expect(await run()).toBe('/membership/campaign/7/billing/payments');
+  });
+
+  it('falls back on the last campaign opened when none is running', async () => {
+    permissions = ['billing.view'];
     localStorage.setItem('campaignId', '4');
     expect(await run()).toBe('/membership/campaign/4/billing/payments');
   });
 
-  it('shows the forbidden page to them when no campaign was opened', async () => {
+  it('shows the forbidden page to them when no campaign is known', async () => {
     permissions = ['billing.view'];
     expect(await run()).toBe('/forbidden');
   });
