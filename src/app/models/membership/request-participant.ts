@@ -19,6 +19,9 @@ export type RequestParticipant = {
   health_questionnaire?: string | null;
   identity_photo?: string | null;
   medical_certificate?: string | null;
+  /** Date written on the medical certificate (YYYY-MM-DD), competition license. */
+  medical_certificate_date?: string | null;
+  doctor?: string | null;
   tutor1?: {
     firstname: string;
     lastname: string;

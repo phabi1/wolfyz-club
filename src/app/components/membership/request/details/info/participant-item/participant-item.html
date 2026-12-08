@@ -148,6 +148,26 @@
           >
             {{ participant().medical_certificate | notProvided }}
           </ng-template>
+          @if (participant().license_type === 'competition') {
+            <ng-template
+              appUiDetailItem
+              label="Medical certificate date"
+              i18n-label="@@membership.requests.participants.medicalCertificateDate"
+            >
+              @if (participant().medical_certificate_date) {
+                {{ participant().medical_certificate_date || '' | date: 'dd/MM/yyyy' }}
+              } @else {
+                {{ '' | notProvided }}
+              }
+            </ng-template>
+            <ng-template
+              appUiDetailItem
+              label="Doctor"
+              i18n-label="@@membership.requests.participants.doctor"
+            >
+              {{ participant().doctor | notProvided }}
+            </ng-template>
+          }
           <ng-template
             appUiDetailItem
             label="Identity photo"
