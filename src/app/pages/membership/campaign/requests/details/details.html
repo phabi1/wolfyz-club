@@ -18,6 +18,8 @@
         <app-membership-request-details
           [item]="item"
           [lessons]="store.lessons()"
+          [canCheckPassSport]="canEdit && item.status === 'pending'"
+          (passSportStatusChange)="onPassSportStatusChange($event)"
         ></app-membership-request-details>
       </div>
       <aside

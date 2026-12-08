@@ -15,6 +15,8 @@ const CAMPAIGN_END_DATE_KEY = '__campaign_end_date';
 const CAMPAIGN_REGISTRATION_START_KEY = '__campaign_registration_start';
 const CAMPAIGN_REGISTRATION_END_KEY = '__campaign_registration_end';
 const CUSTOM_FIELDS_KEY = 'participant_fields';
+/** Pass'Sport amount deducted once the staff validated the code: stored in cents, edited in euros. */
+const PASS_SPORT_AMOUNT_KEY = 'pass_sport_amount';
 
 export type CampaignCustomField = {
   name: string;
@@ -24,7 +26,7 @@ export type CampaignCustomField = {
   options?: string;
 };
 
-type FieldKind = 'string' | 'number' | 'boolean' | 'json' | 'custom';
+type FieldKind = 'string' | 'number' | 'boolean' | 'json' | 'custom' | 'cents';
 
 type State = {
   loading: boolean;
@@ -282,8 +284,22 @@ function toFormlyFields(settings: Record<string, unknown>): {
   fieldKinds[CUSTOM_FIELDS_KEY] = 'custom';
   const customFieldsFields: FormlyFieldConfig[] = [toCustomFieldsCollectionField()];
 
+  // Always editable, even when the campaign has no Pass'Sport amount yet.
+  fieldKinds[PASS_SPORT_AMOUNT_KEY] = 'cents';
+  generalFields.push({
+    key: PASS_SPORT_AMOUNT_KEY,
+    type: 'input',
+    props: {
+      label: "Pass'Sport amount (€)",
+      type: 'number',
+      min: 0,
+      step: 0.01,
+      description: "Deducted for each participant whose Pass'Sport code is validated. Empty or 0: no deduction.",
+    },
+  });
+
   for (const key of Object.keys(settings)) {
-    if (key === CUSTOM_FIELDS_KEY) {
+    if (key === CUSTOM_FIELDS_KEY || key === PASS_SPORT_AMOUNT_KEY) {
       continue;
     }
 
@@ -530,6 +546,9 @@ function toFormModel(campaign: Campaign): Record<string, unknown> {
     model[CUSTOM_FIELDS_KEY] = [];
   }
 
+  const passSportCents = Number(settings[PASS_SPORT_AMOUNT_KEY] ?? 0);
+  model[PASS_SPORT_AMOUNT_KEY] = Number.isFinite(passSportCents) && passSportCents > 0 ? passSportCents / 100 : null;
+
   return model;
 }
 
@@ -619,6 +638,15 @@ function toSettingsPayload(
         const parsed = Number(value);
         payload[key] = Number.isNaN(parsed) ? 0 : parsed;
       }
+      continue;
+    }
+
+    if (kind === 'cents') {
+      const euros = value == null || value === '' ? 0 : Number(String(value).replace(',', '.'));
+      if (!Number.isFinite(euros) || euros < 0) {
+        return { errorMessage: `Invalid amount for ${key}.` };
+      }
+      payload[key] = Math.round(euros * 100);
       continue;
     }
 

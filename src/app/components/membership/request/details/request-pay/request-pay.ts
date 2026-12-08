@@ -24,7 +24,7 @@ export class RequestPay {
   /** False hides the discount and invoice controls (no membership.request.edit permission). */
   readonly canEdit = input<boolean>(true);
   readonly totalAmount = computed(() => this.pay().total_amount || 0);
-  readonly enterAmountLabel = $localize`:@@membership.requests.pay.enterAmount:Enter amount`;
+  readonly enterAmountLabel = $localize`:@@membership.requests.pay.enterAmount:Discount amount (€)`;
   readonly applyLabel = $localize`:@@membership.requests.pay.apply:Apply`;
   readonly sendInvoiceEmailLabel = $localize`:@@membership.requests.pay.sendInvoiceEmail:Send invoice by email`;
   readonly sendingInvoiceEmailLabel = $localize`:@@membership.requests.pay.sendingInvoiceEmail:Sending...`;
@@ -66,8 +66,15 @@ export class RequestPay {
     this.value.set(newValue);
   }
 
+  /** The amount is entered in euros ("12,50" or "12.50"); the API stores cents. Empty means no discount. */
   applyDiscount() {
-    this.discountChange.emit(Number(this.value()));
+    const raw = this.value().trim().replace(',', '.');
+    const euros = raw === '' ? 0 : Number(raw);
+    if (!Number.isFinite(euros) || euros < 0) {
+      return;
+    }
+
+    this.discountChange.emit(Math.round(euros * 100));
   }
 
   onSendInvoiceEmail() {

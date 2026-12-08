@@ -1,4 +1,5 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 import { NotProvidedPipe } from '../../../../../../pipes/not-provided-pipe';
 import { GhostingLine } from '../../../../../ui/ghosting/line/line';
@@ -37,7 +38,8 @@ type Participant = Omit<RequestParticipant, 'address'> & {
     DatePipe,
     LessonCapacity,
     Address,
-    LessonTimePipe
+    LessonTimePipe,
+    MatButtonModule,
 ],
   templateUrl: './participant-item.html',
   styleUrl: './participant-item.css',
@@ -46,6 +48,21 @@ export class ParticipantItem {
   participant = input.required<Participant>();
   index = input<number>(0);
   lessons = input<Lesson[]>([]);
+  /** Shows the buttons to validate or refuse the Pass'Sport code (pending request, edit permission). */
+  canCheckPassSport = input<boolean>(false);
+
+  readonly passSportStatusChange = output<'validated' | 'refused'>();
+
+  readonly passSportStatusLabel = computed(() => {
+    switch (this.participant().pass_sport_status) {
+      case 'validated':
+        return $localize`:@@membership.requests.participants.passSport.validated:Validated`;
+      case 'refused':
+        return $localize`:@@membership.requests.participants.passSport.refused:Refused`;
+      default:
+        return $localize`:@@membership.requests.participants.passSport.pending:To check`;
+    }
+  });
 
   lesson = computed(() => {
     if (!this.participant().lesson_id) {

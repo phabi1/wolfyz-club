@@ -22,4 +22,27 @@ describe('ParticipantItem', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it("shows the Pass'Sport code without check buttons by default", async () => {
+    fixture.componentRef.setInput('participant', { ...component.participant(), pass_sport_code: 'AB12', pass_sport_status: 'pending' });
+    await fixture.whenStable();
+
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.textContent).toContain('AB12');
+    expect(el.querySelector('[data-testid="pass-sport-status"]')).toBeTruthy();
+    expect(el.querySelector('[data-testid="pass-sport-validate"]')).toBeNull();
+  });
+
+  it("emits the Pass'Sport check of the staff", async () => {
+    const emitted: string[] = [];
+    component.passSportStatusChange.subscribe((status) => emitted.push(status));
+    fixture.componentRef.setInput('participant', { ...component.participant(), pass_sport_code: 'AB12', pass_sport_status: 'validated' });
+    fixture.componentRef.setInput('canCheckPassSport', true);
+    await fixture.whenStable();
+
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('[data-testid="pass-sport-validate"]')).toBeNull();
+    (el.querySelector('[data-testid="pass-sport-refuse"]') as HTMLButtonElement).click();
+    expect(emitted).toEqual(['refused']);
+  });
 });

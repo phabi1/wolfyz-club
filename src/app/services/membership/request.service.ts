@@ -141,6 +141,21 @@ export class RequestService {
       .pipe(map(() => undefined));
   }
 
+  /** The staff validates or refuses the Pass'Sport code of a participant (pending request only). */
+  public setPassSportStatus(
+    campaignId: number,
+    id: number,
+    participantIndex: number,
+    status: 'validated' | 'refused',
+  ): Observable<void> {
+    return this.httpClient
+      .post<{ success: boolean }>(
+        `${this.endpoint}/membership/campaigns/${campaignId}/requests/${id}/participants/${participantIndex}/pass-sport`,
+        { status },
+      )
+      .pipe(map(() => undefined));
+  }
+
   public calculatePay(
     campaignId: number,
     data: any,

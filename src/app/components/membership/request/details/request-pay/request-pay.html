@@ -20,11 +20,14 @@
         <mat-form-field>
           <input
             matInput
-            type="number"
+            type="text"
+            inputmode="decimal"
+            data-testid="discount-input"
             [placeholder]="enterAmountLabel"
             [value]="value()"
             (input)="onValueChange($event.target.value)"
           />
+          <span matTextSuffix>€</span>
         </mat-form-field>
         <button type="button" mat-button (click)="applyDiscount()">{{ applyLabel }}</button>
       </div>
