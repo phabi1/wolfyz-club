@@ -29,7 +29,7 @@ export class Campaign {
 
   /**
    * Links the user's permissions give access to (the dashboard only needs the
-   * section access), then the sections of the club (default sidebar).
+   * section access), then the other sections of the club (default sidebar).
    */
   links = computed<NavItem[]>(() => {
     const campaignId = this.campaignId();
@@ -104,8 +104,10 @@ export class Campaign {
       .filter((link) => !link.permission || this.authService.hasPermission(link.permission))
       .filter((link) => !link.permissions || this.authService.hasPermission(...link.permissions))
       .map((link) => link.item);
-    const clubLinks = allowedLinks(DEFAULT_LINKS, (...anyOf) =>
-      this.authService.hasPermission(...anyOf),
+    // Without "Memberships": it reopens the campaign the user is already in
+    const clubLinks = allowedLinks(
+      DEFAULT_LINKS.filter((link) => link.item.to !== '/membership'),
+      (...anyOf) => this.authService.hasPermission(...anyOf),
     );
     return clubLinks.length ? [...campaignLinks, { type: 'divider' }, ...clubLinks] : campaignLinks;
   });
