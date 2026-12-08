@@ -79,6 +79,9 @@ export const membershipRequestDetailsEvents = eventGroup({
     setDiscountAmount: type<{ discountAmount: number }>(),
     setDiscountAmountSuccess: type<void>(),
     setDiscountAmountFailure: type<{ error: any }>(),
+    setPassSportStatus: type<{ participantIndex: number; status: 'validated' | 'refused' }>(),
+    setPassSportStatusSuccess: type<{ participantIndex: number; status: 'validated' | 'refused' }>(),
+    setPassSportStatusFailure: type<{ error: any }>(),
     changeStatus: type<{
       campaignId: number;
       id: number;
@@ -146,6 +149,29 @@ export const membershipRequestDetails = signalStore(
     on(membershipRequestDetailsEvents.setDiscountAmount, ({ payload: { discountAmount } }) => ({
       discountAmount,
       invoiceEmailSent: false,
+    })),
+    on(membershipRequestDetailsEvents.setPassSportStatus, () => ({ error: null })),
+    on(
+      membershipRequestDetailsEvents.setPassSportStatusSuccess,
+      ({ payload: { participantIndex, status } }, state) => ({
+        invoiceEmailSent: false,
+        item: state.item
+          ? {
+              ...state.item,
+              data: {
+                ...state.item.data,
+                participants: state.item.data['participants'].map((participant: any, index: number) =>
+                  index === participantIndex
+                    ? { ...participant, pass_sport_status: status }
+                    : participant,
+                ),
+              },
+            }
+          : null,
+      }),
+    ),
+    on(membershipRequestDetailsEvents.setPassSportStatusFailure, ({ payload: { error } }) => ({
+      error,
     })),
     on(membershipRequestDetailsEvents.changeStatus, () => ({ loading: true, error: null })),
     on(membershipRequestDetailsEvents.calculatePay, () => ({ calculating: true, error: null })),
@@ -308,10 +334,28 @@ export const membershipRequestDetails = signalStore(
               ),
           ),
         ),
+        setPassSportStatus$: events.on(membershipRequestDetailsEvents.setPassSportStatus).pipe(
+          switchMap(({ payload: { participantIndex, status } }) =>
+            requestService
+              .setPassSportStatus(state.campaignId() || 0, state.id() || 0, participantIndex, status)
+              .pipe(
+                mapResponse({
+                  next: () =>
+                    membershipRequestDetailsEvents.setPassSportStatusSuccess({
+                      participantIndex,
+                      status,
+                    }),
+                  error: (error) =>
+                    membershipRequestDetailsEvents.setPassSportStatusFailure({ error }),
+                }),
+              ),
+          ),
+        ),
         refreshPay$: events
           .on(
             membershipRequestDetailsEvents.loadSuccess,
             membershipRequestDetailsEvents.setDiscountAmountSuccess,
+            membershipRequestDetailsEvents.setPassSportStatusSuccess,
           )
           .pipe(
             map(() => {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Lesson } from '../../../../models/membership/lesson';
 import { RequestDetails } from '../../../../models/membership/request-details';
 import { NotProvidedPipe } from '../../../../pipes/not-provided-pipe';
@@ -17,6 +17,9 @@ import { Status } from '../status/status';
 export class Details {
   item = input.required<RequestDetails>();
   lessons = input.required<Lesson[]>();
+  canCheckPassSport = input<boolean>(false);
+
+  readonly passSportStatusChange = output<{ participantIndex: number; status: 'validated' | 'refused' }>();
 
   formatDate(value: Date | string | null | undefined): string {
     if (!value) {

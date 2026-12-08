@@ -69,5 +69,7 @@
   <app-membership-request-details-info-participants
     [participants]="item().data.participants"
     [lessons]="lessons()"
+    [canCheckPassSport]="canCheckPassSport()"
+    (passSportStatusChange)="passSportStatusChange.emit($event)"
   ></app-membership-request-details-info-participants>
 </div>

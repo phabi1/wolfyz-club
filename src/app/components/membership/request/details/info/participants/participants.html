@@ -16,6 +16,8 @@
       [participant]="participant"
       [index]="$index"
       [lessons]="lessons()"
+      [canCheckPassSport]="canCheckPassSport()"
+      (passSportStatusChange)="passSportStatusChange.emit({ participantIndex: $index, status: $event })"
     ></app-membership-request-details-info-participant-item>
   }
 </section>

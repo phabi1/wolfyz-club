@@ -23,4 +23,16 @@ describe('RequestPay', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('emits the discount in cents from an amount in euros', () => {
+    const emitted: number[] = [];
+    component.discountChange.subscribe((value) => emitted.push(value));
+
+    for (const value of ['50', '12,5', '12.34', ' ', 'abc', '-3']) {
+      component.onValueChange(value);
+      component.applyDiscount();
+    }
+
+    expect(emitted).toEqual([5000, 1250, 1234, 0]);
+  });
 });

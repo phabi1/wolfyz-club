@@ -74,6 +74,57 @@
           </ng-template>
           <ng-template
             appUiDetailItem
+            label="Pass'Sport"
+            i18n-label="@@membership.requests.participants.passSport"
+          >
+            @if (participant().pass_sport_code; as code) {
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono">{{ code }}</span>
+                <span
+                  class="rounded-full px-2 py-0.5 text-xs ring-1"
+                  [class.bg-amber-50]="!participant().pass_sport_status || participant().pass_sport_status === 'pending'"
+                  [class.text-amber-800]="!participant().pass_sport_status || participant().pass_sport_status === 'pending'"
+                  [class.ring-amber-200]="!participant().pass_sport_status || participant().pass_sport_status === 'pending'"
+                  [class.bg-green-50]="participant().pass_sport_status === 'validated'"
+                  [class.text-green-800]="participant().pass_sport_status === 'validated'"
+                  [class.ring-green-200]="participant().pass_sport_status === 'validated'"
+                  [class.bg-red-50]="participant().pass_sport_status === 'refused'"
+                  [class.text-red-800]="participant().pass_sport_status === 'refused'"
+                  [class.ring-red-200]="participant().pass_sport_status === 'refused'"
+                  data-testid="pass-sport-status"
+                  >{{ passSportStatusLabel() }}</span
+                >
+                @if (canCheckPassSport()) {
+                  @if (participant().pass_sport_status !== 'validated') {
+                    <button
+                      type="button"
+                      mat-button
+                      data-testid="pass-sport-validate"
+                      (click)="passSportStatusChange.emit('validated')"
+                      i18n="@@membership.requests.participants.passSport.validate"
+                    >
+                      Validate
+                    </button>
+                  }
+                  @if (participant().pass_sport_status !== 'refused') {
+                    <button
+                      type="button"
+                      mat-button
+                      data-testid="pass-sport-refuse"
+                      (click)="passSportStatusChange.emit('refused')"
+                      i18n="@@membership.requests.participants.passSport.refuse"
+                    >
+                      Refuse
+                    </button>
+                  }
+                }
+              </div>
+            } @else {
+              {{ '' | notProvided }}
+            }
+          </ng-template>
+          <ng-template
+            appUiDetailItem
             label="Address"
             i18n-label="@@membership.requests.participants.addressLine1"
           >

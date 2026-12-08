@@ -41,6 +41,10 @@ export class Details {
     this.dispatcher.dispatch(membershipRequestDetailsEvents.setDiscountAmount({ discountAmount }));
   }
 
+  onPassSportStatusChange(change: { participantIndex: number; status: 'validated' | 'refused' }) {
+    this.dispatcher.dispatch(membershipRequestDetailsEvents.setPassSportStatus(change));
+  }
+
   onSendInvoiceEmail() {
     const campaignId = this.store.campaignId();
     const id = this.store.id();

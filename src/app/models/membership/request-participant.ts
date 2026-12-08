@@ -1,5 +1,8 @@
 import type { Address } from "./address";
 
+/** Pass'Sport check by the staff: only a validated code is deducted from the price. */
+export type PassSportStatus = 'pending' | 'validated' | 'refused';
+
 export type RequestParticipant = {
   firstname: string;
   lastname: string;
@@ -30,4 +33,6 @@ export type RequestParticipant = {
   };
   agree_photo: boolean;
   agree_exit: boolean;
+  pass_sport_code?: string | null;
+  pass_sport_status?: PassSportStatus | null;
 };

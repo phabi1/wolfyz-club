@@ -410,6 +410,54 @@
           <context context-type="linenumber">59,60</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="membership.requests.participants.passSport" datatype="html">
+        <source>Pass&apos;Sport</source>
+        <target>Pass&apos;Sport</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/request/details/info/participant-item/participant-item.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.requests.participants.passSport.validate" datatype="html">
+        <source> Validate </source>
+        <target> Valider </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/request/details/info/participant-item/participant-item.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.requests.participants.passSport.refuse" datatype="html">
+        <source> Refuse </source>
+        <target> Refuser </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/request/details/info/participant-item/participant-item.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.requests.participants.passSport.validated" datatype="html">
+        <source>Validated</source>
+        <target>Validé</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/request/details/info/participant-item/participant-item.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.requests.participants.passSport.refused" datatype="html">
+        <source>Refused</source>
+        <target>Refusé</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/request/details/info/participant-item/participant-item.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="membership.requests.participants.passSport.pending" datatype="html">
+        <source>To check</source>
+        <target>À vérifier</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/membership/request/details/info/participant-item/participant-item.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="membership.requests.participants.licenseType" datatype="html">
         <source>License type</source>
         <target>Type de licence</target>
@@ -559,8 +607,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="membership.requests.pay.enterAmount" datatype="html">
-        <source>Enter amount</source>
-        <target>Entrer le montant</target>
+        <source>Discount amount (€)</source>
+        <target>Montant de la remise (€)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/membership/request/details/request-pay/request-pay.ts</context>
           <context context-type="linenumber">19</context>

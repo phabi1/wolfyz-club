@@ -116,6 +116,23 @@ describe('Settings', () => {
     );
   });
 
+  it("should edit the Pass'Sport amount in euros and save it in cents", async () => {
+    campaignServiceMock.item.mockReturnValueOnce(
+      of({ id: 1, title: 'Campaign test', settings: { pass_sport_amount: 7000 } }),
+    );
+    await setup(['membership.campaign.view', 'membership.campaign.edit']);
+    expect(component.store.model()['pass_sport_amount']).toBe(70);
+
+    (component.store.model() as Record<string, unknown>)['pass_sport_amount'] = '50,5';
+    component.onSubmit();
+    await fixture.whenStable();
+
+    expect(campaignServiceMock.updateSettings).toHaveBeenCalledWith(
+      1,
+      expect.objectContaining({ pass_sport_amount: 5050 }),
+    );
+  });
+
   it('is read only without membership.campaign.edit', async () => {
     await setup(['membership.campaign.view']);
 
