@@ -6,6 +6,7 @@ import { Page } from '../../../../components/ui/page/page';
 import { PAYMENT_TYPES, Payment } from '../../../../models/billing/payment';
 import { PaymentService } from '../../../../services/billing/payment.service';
 import { DatagridAction } from '../../../../components/ui/datagrid/action';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-billing-payments-list',
@@ -14,6 +15,7 @@ import { DatagridAction } from '../../../../components/ui/datagrid/action';
   styleUrl: './list.css',
 })
 export class List {
+  readonly section = injectSectionUrl();
   private paymentService: PaymentService = inject(PaymentService);
   private router: Router = inject(Router);
 
@@ -55,7 +57,7 @@ export class List {
     {
       label: 'View',
       handler: (row: Payment) => {
-        this.router.navigate(['/billing/payments', row.id]);
+        this.router.navigate([this.section('/billing/payments'), row.id]);
       },
     },
   ]);
@@ -64,7 +66,7 @@ export class List {
   actions = [
     {
       label: $localize`:@@common.button.new:New`,
-      to: '/billing/payments/new',
+      to: this.section('/billing/payments/new'),
       primary: true,
     },
   ];
@@ -79,6 +81,6 @@ export class List {
 
   onRowClick(event: { row: Payment }) {
     console.log('Navigating to payment details for ID:', event.row.id);
-    this.router.navigate(['/billing/payments', event.row.id]);
+    this.router.navigate([this.section('/billing/payments'), event.row.id]);
   }
 }

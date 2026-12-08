@@ -8,6 +8,7 @@ import { DatagridAction } from '../../../../components/ui/datagrid/action';
 import { eventEventList, eventEventListEvents } from '../../../../stores/event/events/list';
 import type { Event } from '../../../../models/event/event';
 import { provideDatagrid } from '../../../../components/ui/datagrid/provider';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-event-events-list',
@@ -25,6 +26,7 @@ import { provideDatagrid } from '../../../../components/ui/datagrid/provider';
   styleUrl: './list.css',
 })
 export class List {
+  readonly section = injectSectionUrl();
   readonly store = inject(eventEventList);
   readonly router = inject(Router);
   readonly route = inject(ActivatedRoute);
@@ -36,7 +38,7 @@ export class List {
       primary: true,
       handler: () => {
         this.router.navigate([
-          '/event/events/new',
+          this.section('/event/events/new'),
         ]);
       },
     }
@@ -47,7 +49,7 @@ export class List {
       label: $localize`:@@common.button.view:View`,
       handler: (row: Event) => {
         this.router.navigate([
-          '/event/events',
+          this.section('/event/events'),
           row.id,
         ]);
       },
@@ -56,7 +58,7 @@ export class List {
       label: $localize`:@@common.button.copy:Copy`,
       handler: (row: Event) => {
         this.router.navigate([
-          '/event/events',
+          this.section('/event/events'),
           row.id,
           'copy',
         ]);
@@ -66,7 +68,7 @@ export class List {
 
   onRowClick(row: Event) {
     this.router.navigate([
-      '/event/events',
+      this.section('/event/events'),
       row.id,
     ]);
   }

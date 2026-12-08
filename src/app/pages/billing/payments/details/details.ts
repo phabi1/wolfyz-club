@@ -7,6 +7,7 @@ import { distinctUntilChanged, startWith } from 'rxjs';
 import { map } from 'rxjs/internal/operators/map';
 import { Payment } from '../../../../models/billing/payment';
 import { PaymentService } from '../../../../services/billing/payment.service';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-billing-payments-details',
@@ -15,6 +16,7 @@ import { PaymentService } from '../../../../services/billing/payment.service';
   styleUrl: './details.css',
 })
 export class Details {
+  readonly section = injectSectionUrl();
   private dialog: MatDialog = inject(MatDialog);
   private router: Router = inject(Router);
   private route: ActivatedRoute = inject(ActivatedRoute);
@@ -46,7 +48,7 @@ export class Details {
         .open(dialogTpl)
         .afterClosed()
         .subscribe(() => {
-          this.router.navigate(['/billing/payments']);
+          this.router.navigate([this.section('/billing/payments')]);
         });
     }
   }

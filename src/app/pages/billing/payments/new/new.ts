@@ -14,6 +14,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { PaymentService } from '../../../../services/billing/payment.service';
 import { Router } from '@angular/router';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-billing-payments-new',
@@ -22,6 +23,7 @@ import { Router } from '@angular/router';
   styleUrl: './new.css',
 })
 export class New implements AfterViewInit {
+  readonly section = injectSectionUrl();
   private dialog: MatDialog = inject(MatDialog);
   private router: Router = inject(Router);
   private paymentService: PaymentService = inject(PaymentService);
@@ -112,7 +114,7 @@ export class New implements AfterViewInit {
         .open(dialogTpl)
         .afterClosed()
         .subscribe(() => {
-          this.router.navigate(['/billing/payments']);
+          this.router.navigate([this.section('/billing/payments')]);
         });
     }
   }

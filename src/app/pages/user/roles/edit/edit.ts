@@ -23,6 +23,7 @@ import { AuthService } from '../../../../services/auth.service';
 import { RoleService } from '../../../../services/user/role.service';
 import { userRoleListEvents } from '../../../../stores/user/roles/list';
 import { apiErrorMessage } from '../../../../utils/api-error';
+import { injectSectionUrl } from '../../../../utils/route';
 
 type PermissionOption = { id: Permission; label: string; grantable: boolean };
 type PermissionGroup = { label: string; options: PermissionOption[] };
@@ -54,6 +55,7 @@ const GROUP_LABELS: Record<string, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Edit implements AfterViewInit {
+  readonly section = injectSectionUrl();
   private readonly dialog = inject(MatDialog);
   private readonly roleService = inject(RoleService);
   private readonly authService = inject(AuthService);
@@ -97,7 +99,7 @@ export class Edit implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.dialogRef = this.dialog.open(this.formTpl(), { width: '40rem', maxWidth: '96vw' });
-    this.dialogRef.afterClosed().subscribe(() => this.router.navigate(['/roles']));
+    this.dialogRef.afterClosed().subscribe(() => this.router.navigate([this.section('/roles')]));
     this.load();
   }
 

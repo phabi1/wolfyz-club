@@ -22,6 +22,7 @@ import { UserService } from '../../../../services/user/user.service';
 import { userUserDetailsEvents } from '../../../../stores/user/users/details';
 import { apiErrorMessage } from '../../../../utils/api-error';
 import { emptyUserFormModel, userFormFields, UserFormModel } from '../form';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-user-users-edit',
@@ -31,6 +32,7 @@ import { emptyUserFormModel, userFormFields, UserFormModel } from '../form';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Edit implements AfterViewInit {
+  readonly section = injectSectionUrl();
   private readonly dialog = inject(MatDialog);
   private readonly userService = inject(UserService);
   private readonly authService = inject(AuthService);
@@ -58,7 +60,7 @@ export class Edit implements AfterViewInit {
   ngAfterViewInit(): void {
     this.dialogRef = this.dialog.open(this.formTpl(), { width: '38rem', maxWidth: '96vw' });
     this.dialogRef.afterClosed().subscribe(() => {
-      this.router.navigate(['/users', this.userId]);
+      this.router.navigate([this.section('/users'), this.userId]);
     });
     this.prefill();
   }

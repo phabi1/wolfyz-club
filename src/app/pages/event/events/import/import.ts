@@ -22,6 +22,7 @@ import {
   importTargets,
   StatusChoice,
 } from './mapping';
+import { injectSectionUrl } from '../../../../utils/route';
 
 type PreviewRow = {
   line: number;
@@ -40,6 +41,7 @@ type PreviewRow = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Import {
+  readonly section = injectSectionUrl();
   private readonly route = inject(ActivatedRoute);
   private readonly eventService = inject(EventService);
   private readonly participantService = inject(ParticipantService);

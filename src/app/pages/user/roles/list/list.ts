@@ -13,6 +13,7 @@ import { ConfirmDialogService } from '../../../../services/ui/confirm-dialog.ser
 import { RoleService } from '../../../../services/user/role.service';
 import { userRoleList, userRoleListEvents } from '../../../../stores/user/roles/list';
 import { apiErrorMessage } from '../../../../utils/api-error';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-pages-user-roles-list',
@@ -23,6 +24,7 @@ import { apiErrorMessage } from '../../../../utils/api-error';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class List {
+  readonly section = injectSectionUrl();
   readonly store = inject(userRoleList);
   private readonly router = inject(Router);
   private readonly dispatcher = inject(Dispatcher);
@@ -42,7 +44,7 @@ export class List {
     {
       label: $localize`:@@common.button.new:New`,
       primary: true,
-      handler: () => this.router.navigate(['/roles/new']),
+      handler: () => this.router.navigate([this.section('/roles/new')]),
     },
   ];
 
@@ -55,7 +57,7 @@ export class List {
   }
 
   onEdit(role: Role): void {
-    this.router.navigate(['/roles', role.id, 'edit']);
+    this.router.navigate([this.section('/roles'), role.id, 'edit']);
   }
 
   async onDelete(role: Role): Promise<void> {

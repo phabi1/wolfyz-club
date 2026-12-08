@@ -5,6 +5,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { EMPTY, switchMap } from 'rxjs';
 import { EventService } from '../../../../services/event/event.service';
 import { CopyDialog, CopyDialogData } from './dialog/copy-dialog';
+import { injectSectionUrl } from '../../../../utils/route';
 
 @Component({
   selector: 'app-copy',
@@ -14,6 +15,7 @@ import { CopyDialog, CopyDialogData } from './dialog/copy-dialog';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Copy {
+  readonly section = injectSectionUrl();
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
@@ -24,7 +26,7 @@ export class Copy {
   constructor() {
     const eventId = Number(this.route.snapshot.paramMap.get('eventId'));
     if (!Number.isFinite(eventId) || eventId <= 0) {
-      this.router.navigate(['/event/events']);
+      this.router.navigate([this.section('/event/events')]);
       return;
     }
 
@@ -43,7 +45,7 @@ export class Copy {
           return dialogRef.afterClosed().pipe(
             switchMap((newTitle: string | undefined) => {
               if (!newTitle) {
-                this.router.navigate(['/event/events', eventId]);
+                this.router.navigate([this.section('/event/events'), eventId]);
                 return EMPTY;
               }
 
@@ -57,11 +59,11 @@ export class Copy {
       .subscribe({
         next: (copiedEvent) => {
           this.loading.set(false);
-          this.router.navigate(['/event/events', copiedEvent.id]);
+          this.router.navigate([this.section('/event/events'), copiedEvent.id]);
         },
         error: () => {
           this.loading.set(false);
-          this.router.navigate(['/event/events', eventId]);
+          this.router.navigate([this.section('/event/events'), eventId]);
         },
       });
   }
