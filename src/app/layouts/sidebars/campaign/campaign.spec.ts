@@ -40,24 +40,24 @@ describe('Campaign', () => {
 
   it('shows only the sections the permissions give access to', () => {
     permissions.set(['membership.request.view']);
-    expect(labels()).toEqual(['Dashboard', 'Requests', '---', 'Memberships']);
+    expect(labels()).toEqual(['Dashboard', 'Requests']);
 
     permissions.set(['membership.campaign.view', 'membership.subscription.view']);
-    expect(labels()).toEqual(['Dashboard', 'Members', 'Periods', 'Lessons', 'Wheels', 'Settings', '---', 'Memberships']);
+    expect(labels()).toEqual(['Dashboard', 'Members', 'Periods', 'Lessons', 'Wheels', 'Settings']);
 
     permissions.set(['membership.campaign.view', 'membership.campaign.edit']);
-    expect(labels()).toEqual(['Dashboard', 'Periods', 'Lessons', 'Attendance', 'Wheels', 'Settings', '---', 'Memberships']);
+    expect(labels()).toEqual(['Dashboard', 'Periods', 'Lessons', 'Attendance', 'Wheels', 'Settings']);
   });
 
   it('gives the coaches only the attendance register', () => {
     permissions.set(['membership.attendance.edit']);
-    expect(labels()).toEqual(['Dashboard', 'Attendance', '---', 'Memberships']);
+    expect(labels()).toEqual(['Dashboard', 'Attendance']);
   });
 
   it('adds the sections of the club the permissions give access to', () => {
     permissions.set(['membership.campaign.view', 'billing.view', 'event.view', 'users.manage', 'roles.manage']);
     expect(labels().slice(labels().indexOf('---'))).toEqual([
-      '---', 'Billing', 'Events', 'Memberships', 'Users', 'Roles',
+      '---', 'Billing', 'Events', 'Users', 'Roles',
     ]);
   });
 });
