@@ -19,14 +19,6 @@ export class Default {
 
   private readonly allLinks: Link[] = [
     {
-      item: {
-        type: "link",
-        label: $localize`:@@nav.default.dashboard:Dashboard`,
-        to: "/",
-        exact: true
-      },
-    },
-    {
       permissions: ['billing.view'],
       item: {
         type: "link",

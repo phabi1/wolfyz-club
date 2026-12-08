@@ -250,38 +250,6 @@
         </context-group>
         <note priority="1" from="description">:</note>
       </trans-unit>
-      <trans-unit id="dashboard.widgets.currentCampaign.title" datatype="html">
-        <source>Current Campaign</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/dashboard/widgets/current-campaign/current-campaign.html</context>
-          <context context-type="linenumber">3,4</context>
-        </context-group>
-        <note priority="1" from="description">:</note>
-      </trans-unit>
-      <trans-unit id="dashboard.widgets.currentCampaign.description" datatype="html">
-        <source>Quick access to membership management.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/dashboard/widgets/current-campaign/current-campaign.html</context>
-          <context context-type="linenumber">4,5</context>
-        </context-group>
-        <note priority="1" from="description">:</note>
-      </trans-unit>
-      <trans-unit id="dashboard.widgets.currentCampaign.open" datatype="html">
-        <source>Open Campaign</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/dashboard/widgets/current-campaign/current-campaign.html</context>
-          <context context-type="linenumber">14,18</context>
-        </context-group>
-        <note priority="1" from="description">:</note>
-      </trans-unit>
-      <trans-unit id="dashboard.widgets.currentCampaign.noCampaign" datatype="html">
-        <source> No campaign selected. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/dashboard/widgets/current-campaign/current-campaign.html</context>
-          <context context-type="linenumber">21,25</context>
-        </context-group>
-        <note priority="1" from="description">:</note>
-      </trans-unit>
       <trans-unit id="common.button.reorder" datatype="html">
         <source>Reorder item</source>
         <context-group purpose="location">
@@ -1943,13 +1911,6 @@
           <context context-type="linenumber">94</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="nav.default.dashboard" datatype="html">
-        <source>Dashboard</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/layouts/sidebars/default/default.ts</context>
-          <context context-type="linenumber">24</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="nav.default.billing" datatype="html">
         <source>Billing</source>
         <context-group purpose="location">
@@ -2218,13 +2179,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/dashboard/dashboard.ts</context>
           <context context-type="linenumber">28</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="dashboard.widget.currentCampaign" datatype="html">
-        <source>Current campaign</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/dashboard/dashboard.ts</context>
-          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dashboard.widget.bankAmount" datatype="html">

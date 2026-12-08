@@ -5,13 +5,20 @@ import { provideDashboardWidgets } from '../../../../components/ui/dashboard/wid
 /**
  * Dashboard of a membership campaign: its layout comes from the API (dashboard
  * "membership-campaign", the same for every campaign), the widgets read the
- * campaign of the route.
+ * campaign of the route. It is also the home page of the club (current
+ * campaign, see homeGuard).
  */
 @Component({
   selector: 'app-pages-membership-campaign-dashboard',
   imports: [EditableDashboard],
   providers: [
     provideDashboardWidgets({
+      welcome: () =>
+        import('../../../../components/dashboard/widgets/welcome/welcome').then((m) => m.Welcome),
+      'bank-amount': () =>
+        import('../../../../components/dashboard/widgets/bank-amount/bank-amount').then(
+          (m) => m.BankAmount,
+        ),
       'total-requests': () =>
         import('../../../../components/membership/dashboard/widgets/total-requests/total-requests').then(
           (m) => m.TotalRequests,
@@ -59,6 +66,8 @@ import { provideDashboardWidgets } from '../../../../components/ui/dashboard/wid
 })
 export class CampaignDashboard {
   readonly labels: Record<string, string> = {
+    welcome: $localize`:@@dashboard.widget.welcome:Welcome`,
+    'bank-amount': $localize`:@@dashboard.widget.bankAmount:Bank amount`,
     'total-requests': $localize`:@@membership.campaign.dashboard.widget.totalRequests:Total requests`,
     'total-request-status': $localize`:@@membership.campaign.dashboard.widget.totalRequestStatus:Requests by status`,
     'latest-requests': $localize`:@@membership.campaign.dashboard.widget.latestRequests:Latest requests`,

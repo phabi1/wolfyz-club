@@ -3,6 +3,7 @@ import { isLoggedGuard } from './guards/is-logged-guard';
 import { permissionGuard } from './guards/permission-guard';
 import { ATTENDANCE_VIEW, MEMBERSHIP_VIEW } from './models/user/permission';
 import { redirectToCampaignGuard } from './guards/redirect-to-campaign-guard';
+import { homeGuard } from './guards/home-guard';
 import { selectCampaignGuard } from './guards/select-campaign-guard';
 import { unsavedChangesGuard } from './guards/unsaved-changes-guard';
 
@@ -18,8 +19,11 @@ export const routes: Routes = [
     loadComponent: () => import('./layouts/default/default').then((m) => m.DefaultLayout),
     children: [
       {
+        // Home page: the dashboard of the current campaign (see homeGuard).
         path: '',
-        loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.RootDashboard),
+        pathMatch: 'full',
+        canActivate: [homeGuard],
+        children: [],
       },
       {
         path: 'billing/payments',
