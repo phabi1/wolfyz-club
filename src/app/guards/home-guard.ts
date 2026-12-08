@@ -5,19 +5,23 @@ import { MEMBERSHIP_VIEW, type Permission } from '../models/user/permission';
 import { AuthService } from '../services/auth.service';
 import { CampaignService } from '../services/membership/campaign.service';
 
-/** Where the users without access to the memberships land, first allowed wins. */
-const FALLBACKS: { url: string; permissions: Permission[] }[] = [
-  { url: '/event/events', permissions: ['event.view'] },
-  { url: '/billing/payments', permissions: ['billing.view'] },
-  { url: '/users', permissions: ['users.manage'] },
-  { url: '/roles', permissions: ['roles.manage'] },
+/**
+ * Where the users without access to the memberships land, first allowed wins
+ * (paths under the campaign).
+ */
+const FALLBACKS: { path: string; permissions: Permission[] }[] = [
+  { path: '/event/events', permissions: ['event.view'] },
+  { path: '/billing/payments', permissions: ['billing.view'] },
+  { path: '/users', permissions: ['users.manage'] },
+  { path: '/roles', permissions: ['roles.manage'] },
 ];
 
 /**
  * The home page of the club is the dashboard of the current campaign (the one
  * running today), else the list of the campaigns. The users without access to
- * the memberships go to the first section they can open. Must run after
- * isLoggedGuard.
+ * the memberships cannot read the campaigns: they go to the first section they
+ * can open under the last campaign opened in this browser, else to the
+ * forbidden page. Must run after isLoggedGuard.
  */
 export const homeGuard: CanActivateFn = (): UrlTree | Observable<UrlTree> => {
   const router = inject(Router);
@@ -25,7 +29,10 @@ export const homeGuard: CanActivateFn = (): UrlTree | Observable<UrlTree> => {
 
   if (!authService.hasPermission(...MEMBERSHIP_VIEW)) {
     const fallback = FALLBACKS.find((f) => authService.hasPermission(...f.permissions));
-    return router.parseUrl(fallback?.url ?? '/forbidden');
+    const campaignId = localStorage.getItem('campaignId');
+    return router.parseUrl(
+      fallback && campaignId ? `/membership/campaign/${campaignId}${fallback.path}` : '/forbidden',
+    );
   }
 
   return inject(CampaignService)
