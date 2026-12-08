@@ -19,10 +19,8 @@
       <div class="flex-1 p-4">
         <ng-container *ngComponentOutlet="sidebar()"></ng-container>
       </div>
-      <div class="h-16 shrink-0">
-        <div class="flex items-center justify-between px-4 py-2 border-t border-slate-600">
-          <button mat-button (click)="logout()" i18n=":@@common.button.logout">Logout</button>
-        </div>
+      <div class="shrink-0 border-t border-slate-600 p-4">
+        <app-auth-profile></app-auth-profile>
       </div>
     </div>
   </mat-sidenav>

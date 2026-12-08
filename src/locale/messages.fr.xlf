@@ -94,14 +94,6 @@
           <context context-type="linenumber">1</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="nav.group.finances" datatype="html">
-        <source>Finances</source>
-        <target>Finances</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/layouts/sidebars/default/links.ts</context>
-          <context context-type="linenumber">1</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="nav.group.administration" datatype="html">
         <source>Administration</source>
         <target>Administration</target>
@@ -127,8 +119,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="nav.group.lessons" datatype="html">
-        <source>Lessons</source>
-        <target>Cours</target>
+        <source>Planning</source>
+        <target>Planning</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
           <context context-type="linenumber">1</context>
@@ -148,14 +140,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/layouts/sidebars/default/default.ts</context>
           <context context-type="linenumber">27</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="nav.default.membership" datatype="html">
-        <source>Memberships</source>
-        <target>Adhésions</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/layouts/sidebars/default/default.ts</context>
-          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="membership.requests.summary.title" datatype="html">

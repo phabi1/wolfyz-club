@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { Profile } from './profile';
 
@@ -29,5 +30,12 @@ describe('Profile', () => {
   it('falls back on the email', async () => {
     const element = await render('jane.doe@example.org');
     expect(element.textContent).toContain('JD');
+  });
+
+  it('logs out', async () => {
+    const element = await render('Jane Doe');
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    element.querySelector('button')!.click();
+    expect(navigate).toHaveBeenCalledWith('/logout');
   });
 });

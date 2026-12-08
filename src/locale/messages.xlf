@@ -1918,13 +1918,6 @@
           <context context-type="linenumber">1</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="nav.group.finances" datatype="html">
-        <source>Finances</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/layouts/sidebars/default/links.ts</context>
-          <context context-type="linenumber">1</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="nav.group.administration" datatype="html">
         <source>Administration</source>
         <context-group purpose="location">
@@ -1947,7 +1940,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="nav.group.lessons" datatype="html">
-        <source>Lessons</source>
+        <source>Planning</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layouts/sidebars/campaign/campaign.ts</context>
           <context context-type="linenumber">1</context>
@@ -1973,17 +1966,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/user/roles/edit/edit.ts</context>
           <context context-type="linenumber">35</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="nav.default.membership" datatype="html">
-        <source>Memberships</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/layouts/sidebars/default/default.ts</context>
-          <context context-type="linenumber">49</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/user/roles/edit/edit.ts</context>
-          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.default.users" datatype="html">

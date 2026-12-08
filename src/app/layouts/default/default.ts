@@ -15,6 +15,7 @@ import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { distinctUntilChanged, filter, map, shareReplay, startWith, withLatestFrom } from 'rxjs';
 import { ImpersonationBanner } from '../../components/auth/impersonation-banner/impersonation-banner';
+import { Profile } from '../../components/auth/profile/profile';
 
 @Component({
   selector: 'app-layouts-default',
@@ -26,6 +27,7 @@ import { ImpersonationBanner } from '../../components/auth/impersonation-banner/
     MatIconModule,
     MatButtonModule,
     ImpersonationBanner,
+    Profile,
   ],
   templateUrl: './default.html',
   styleUrls: ['./default.css'],
@@ -36,8 +38,6 @@ export class DefaultLayout {
   private breakpointObserver = inject(BreakpointObserver);
 
   private sidebars: Record<string, () => Promise<Type<any>>> = {
-    default: () =>
-      import('../sidebars/default/default').then((m) => m.Default),
     'membership-campaign': () =>
       import('../sidebars/campaign/campaign').then((m) => m.Campaign),
   };
@@ -97,9 +97,5 @@ export class DefaultLayout {
         });
       return () => subciption.unsubscribe();
     });
-  }
-
-  logout() {
-    this.router.navigateByUrl('/logout');
   }
 }
