@@ -34,6 +34,13 @@ export class CampaignService {
       .pipe(map((item) => this.unserialize(item)));
   }
 
+  /** The campaign running today (between its start and end dates), null when none */
+  public current(): Observable<Campaign | null> {
+    return this.httpClient
+      .get<{ item: Campaign | null }>(`${this.endpoint}/current`)
+      .pipe(map((response) => (response.item ? this.unserialize(response.item) : null)));
+  }
+
   public update(campaignId: number, campaign: Partial<Campaign>): Observable<Campaign> {
     return this.httpClient
       .put<Campaign>(`${this.endpoint}/${campaignId}`, this.serialize(campaign))
