@@ -23,6 +23,23 @@ describe('ParticipantItem', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows the certificate date and the doctor for a competition license only', async () => {
+    fixture.componentRef.setInput('participant', {
+      ...component.participant(),
+      license_type: 'competition',
+      medical_certificate_date: '2026-09-15',
+      doctor: 'Dr Exemple',
+    });
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.textContent).toContain('15/09/2026');
+    expect(el.textContent).toContain('Dr Exemple');
+
+    fixture.componentRef.setInput('participant', { ...component.participant(), license_type: 'hobby' });
+    await fixture.whenStable();
+    expect(el.textContent).not.toContain('Dr Exemple');
+  });
+
   it("shows the Pass'Sport code without check buttons by default", async () => {
     fixture.componentRef.setInput('participant', { ...component.participant(), pass_sport_code: 'AB12', pass_sport_status: 'pending' });
     await fixture.whenStable();
