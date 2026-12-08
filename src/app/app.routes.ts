@@ -6,6 +6,7 @@ import { redirectToCampaignGuard } from './guards/redirect-to-campaign-guard';
 import { homeGuard } from './guards/home-guard';
 import { selectCampaignGuard } from './guards/select-campaign-guard';
 import { unsavedChangesGuard } from './guards/unsaved-changes-guard';
+import { sectionInCampaignGuard } from './guards/section-in-campaign-guard';
 
 export const routes: Routes = [
   {
@@ -26,22 +27,6 @@ export const routes: Routes = [
         children: [],
       },
       {
-        path: 'billing/payments',
-        canActivate: [permissionGuard('billing.view')],
-        loadComponent: () => import('./pages/billing/payments/list/list').then((m) => m.List),
-        children: [
-          {
-            path: 'new',
-            loadComponent: () => import('./pages/billing/payments/new/new').then((m) => m.New),
-          },
-          {
-            path: ':id',
-            loadComponent: () =>
-              import('./pages/billing/payments/details/details').then((m) => m.Details),
-          },
-        ],
-      },
-      {
         path: 'membership',
         canActivate: [permissionGuard(...MEMBERSHIP_VIEW), redirectToCampaignGuard],
         loadComponent: () => import('./pages/membership/home/home').then((m) => m.Home),
@@ -53,12 +38,15 @@ export const routes: Routes = [
           import('./pages/membership/campaigns/campaigns').then((m) => m.Campaigns),
       },
       {
+        // Every section of the club under the campaign, for its sidebar.
         path: 'membership/campaign/:campaignId',
-        canActivate: [permissionGuard(...MEMBERSHIP_VIEW), selectCampaignGuard],
+        canActivate: [selectCampaignGuard],
         data: { sidebar: 'membership-campaign' },
         children: [
+          ...sectionRoutes(),
           {
             path: '',
+            canActivate: [permissionGuard(...MEMBERSHIP_VIEW)],
             loadComponent: () =>
               import('./pages/membership/campaign/dashboard/dashboard').then(
                 (m) => m.CampaignDashboard,
@@ -197,90 +185,15 @@ export const routes: Routes = [
         ],
       },
       {
-        path: 'users',
-        canActivate: [permissionGuard('users.manage')],
-        children: [
-          {
-            path: '',
-            loadComponent: () => import('./pages/user/users/list/list').then((m) => m.List),
-            children: [
-              {
-                path: 'new',
-                loadComponent: () => import('./pages/user/users/new/new').then((m) => m.New),
-              },
-            ],
-          },
-          {
-            path: ':userId',
-            loadComponent: () =>
-              import('./pages/user/users/details/details').then((m) => m.Details),
-            children: [
-              {
-                path: 'edit',
-                loadComponent: () => import('./pages/user/users/edit/edit').then((m) => m.Edit),
-              },
-            ],
-          },
-        ],
-      },
-      {
-        path: 'roles',
-        canActivate: [permissionGuard('roles.manage')],
-        loadComponent: () => import('./pages/user/roles/list/list').then((m) => m.List),
-        children: [
-          {
-            path: 'new',
-            loadComponent: () => import('./pages/user/roles/edit/edit').then((m) => m.Edit),
-          },
-          {
-            path: ':roleId/edit',
-            loadComponent: () => import('./pages/user/roles/edit/edit').then((m) => m.Edit),
-          },
-        ],
-      },
-      {
         path: 'forbidden',
         loadComponent: () => import('./pages/forbidden/forbidden').then((m) => m.Forbidden),
       },
       {
-        path: 'event/events',
-        canActivate: [permissionGuard('event.view')],
-        children: [
-          {
-            path: '',
-            loadComponent: () => import('./pages/event/events/list/list').then((m) => m.List),
-          },
-          {
-            path: 'new',
-            loadComponent: () => import('./pages/event/events/new/new').then((m) => m.New),
-          },
-          {
-            path: ':eventId',
-            loadComponent: () =>
-              import('./pages/event/events/details/details').then((m) => m.Details),
-            children: [
-              {
-                path: 'participant/:participantId',
-                loadComponent: () => import('./pages/event/events/info/info').then((m) => m.Info),
-              },
-              {
-                path: 'copy',
-                loadComponent: () => import('./pages/event/events/copy/copy').then((m) => m.Copy),
-              },
-            ],
-          },
-          {
-            path: ':eventId/import',
-            canActivate: [permissionGuard('event.edit')],
-            loadComponent: () =>
-              import('./pages/event/events/import/import').then((m) => m.Import),
-          },
-          {
-            path: ':eventId/configure',
-            loadComponent: () =>
-              import('./pages/event/events/configure/configure').then((m) => m.Configure),
-          },
-        ],
+        // The sections without campaign in the URL: redirected under the
+        // campaign when one is known, else shown without sidebar.
+        path: '',
+        canActivateChild: [sectionInCampaignGuard],
+        children: sectionRoutes(),
       },
     ],
   },
@@ -294,3 +207,110 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
   },
 ];
+
+/**
+ * The sections of the club outside the memberships, mounted under a campaign
+ * and at the root (old URLs).
+ */
+function sectionRoutes(): Routes {
+  return [
+    {
+      path: 'billing/payments',
+      canActivate: [permissionGuard('billing.view')],
+      loadComponent: () => import('./pages/billing/payments/list/list').then((m) => m.List),
+      children: [
+        {
+          path: 'new',
+          loadComponent: () => import('./pages/billing/payments/new/new').then((m) => m.New),
+        },
+        {
+          path: ':id',
+          loadComponent: () =>
+            import('./pages/billing/payments/details/details').then((m) => m.Details),
+        },
+      ],
+    },
+    {
+      path: 'event/events',
+      canActivate: [permissionGuard('event.view')],
+      children: [
+        {
+          path: '',
+          loadComponent: () => import('./pages/event/events/list/list').then((m) => m.List),
+        },
+        {
+          path: 'new',
+          loadComponent: () => import('./pages/event/events/new/new').then((m) => m.New),
+        },
+        {
+          path: ':eventId',
+          loadComponent: () =>
+            import('./pages/event/events/details/details').then((m) => m.Details),
+          children: [
+            {
+              path: 'participant/:participantId',
+              loadComponent: () => import('./pages/event/events/info/info').then((m) => m.Info),
+            },
+            {
+              path: 'copy',
+              loadComponent: () => import('./pages/event/events/copy/copy').then((m) => m.Copy),
+            },
+          ],
+        },
+        {
+          path: ':eventId/import',
+          canActivate: [permissionGuard('event.edit')],
+          loadComponent: () =>
+            import('./pages/event/events/import/import').then((m) => m.Import),
+        },
+        {
+          path: ':eventId/configure',
+          loadComponent: () =>
+            import('./pages/event/events/configure/configure').then((m) => m.Configure),
+        },
+      ],
+    },
+    {
+      path: 'users',
+      canActivate: [permissionGuard('users.manage')],
+      children: [
+        {
+          path: '',
+          loadComponent: () => import('./pages/user/users/list/list').then((m) => m.List),
+          children: [
+            {
+              path: 'new',
+              loadComponent: () => import('./pages/user/users/new/new').then((m) => m.New),
+            },
+          ],
+        },
+        {
+          path: ':userId',
+          loadComponent: () =>
+            import('./pages/user/users/details/details').then((m) => m.Details),
+          children: [
+            {
+              path: 'edit',
+              loadComponent: () => import('./pages/user/users/edit/edit').then((m) => m.Edit),
+            },
+          ],
+        },
+      ],
+    },
+    {
+      path: 'roles',
+      canActivate: [permissionGuard('roles.manage')],
+      loadComponent: () => import('./pages/user/roles/list/list').then((m) => m.List),
+      children: [
+        {
+          path: 'new',
+          loadComponent: () => import('./pages/user/roles/edit/edit').then((m) => m.Edit),
+        },
+        {
+          path: ':roleId/edit',
+          loadComponent: () => import('./pages/user/roles/edit/edit').then((m) => m.Edit),
+        },
+      ],
+    },
+  ];
+}
