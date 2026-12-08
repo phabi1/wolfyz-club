@@ -2,6 +2,7 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { filter, tap } from 'rxjs';
+import { AppUpdateService } from './services/app-update.service';
 import { ConfigService } from './services/config.service';
 
 @Component({
@@ -15,8 +16,11 @@ export class App implements OnInit {
 
   private readonly oauthService = inject(OAuthService);
   private readonly configService = inject(ConfigService);
+  private readonly appUpdate = inject(AppUpdateService);
 
   ngOnInit() {
+    this.appUpdate.init();
+
     const debug = this.configService.get('debug', false) === true;
 
     // OIDC initialization and login are handled by isLoggedGuard (AuthService.init).
