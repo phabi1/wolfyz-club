@@ -17,30 +17,33 @@ const FALLBACKS: { path: string; permissions: Permission[] }[] = [
 ];
 
 /**
- * The home page of the club is the dashboard of the current campaign (the one
- * running today), else the list of the campaigns. The users without access to
- * the memberships cannot read the campaigns: they go to the first section they
- * can open under the last campaign opened in this browser, else to the
+ * The home page of the club is the current campaign (the one running today):
+ * its dashboard, else the list of the campaigns. The users without access to
+ * the memberships go to the first section they can open under the current
+ * campaign, else under the last campaign opened in this browser, else to the
  * forbidden page. Must run after isLoggedGuard.
  */
-export const homeGuard: CanActivateFn = (): UrlTree | Observable<UrlTree> => {
+export const homeGuard: CanActivateFn = (): Observable<UrlTree> => {
   const router = inject(Router);
   const authService = inject(AuthService);
+  const membership = authService.hasPermission(...MEMBERSHIP_VIEW);
+  const fallback = FALLBACKS.find((f) => authService.hasPermission(...f.permissions));
 
-  if (!authService.hasPermission(...MEMBERSHIP_VIEW)) {
-    const fallback = FALLBACKS.find((f) => authService.hasPermission(...f.permissions));
-    const campaignId = localStorage.getItem('campaignId');
-    return router.parseUrl(
-      fallback && campaignId ? `/membership/campaign/${campaignId}${fallback.path}` : '/forbidden',
-    );
-  }
+  const target = (campaignId: string | number | null): string => {
+    if (membership) {
+      return campaignId ? `/membership/campaign/${campaignId}` : '/membership/campaigns';
+    }
+    return fallback && campaignId ? `/membership/campaign/${campaignId}${fallback.path}` : '/forbidden';
+  };
 
   return inject(CampaignService)
     .current()
     .pipe(
       catchError(() => of(null)),
       map((campaign) =>
-        router.parseUrl(campaign ? `/membership/campaign/${campaign.id}` : '/membership/campaigns'),
+        router.parseUrl(
+          target(campaign?.id ?? (membership ? null : localStorage.getItem('campaignId'))),
+        ),
       ),
     );
 };
