@@ -32,8 +32,15 @@ describe('Campaign', () => {
     await fixture.whenStable();
   });
 
-  const labels = () =>
-    component.links().map((item) => (item.type === 'divider' ? '---' : (item as NavLink).label));
+  /** "Group: link, link" for each group of the menu */
+  const groups = () =>
+    component
+      .links()
+      .map((group) =>
+        group.type === 'group'
+          ? `${group.label}: ${group.children.map((link) => (link as NavLink).label).join(', ')}`
+          : group.type,
+      );
 
   it('should create', () => {
     expect(component).toBeTruthy();
@@ -41,24 +48,33 @@ describe('Campaign', () => {
 
   it('shows only the sections the permissions give access to', () => {
     permissions.set(['membership.request.view']);
-    expect(labels()).toEqual(['Dashboard', 'Requests']);
+    expect(groups()).toEqual(['Campaign: Dashboard', 'Members: Requests']);
 
     permissions.set(['membership.campaign.view', 'membership.subscription.view']);
-    expect(labels()).toEqual(['Dashboard', 'Members', 'Periods', 'Lessons', 'Wheels', 'Settings']);
+    expect(groups()).toEqual([
+      'Campaign: Dashboard, Settings',
+      'Members: Members',
+      'Lessons: Periods, Lessons, Wheels',
+    ]);
 
     permissions.set(['membership.campaign.view', 'membership.campaign.edit']);
-    expect(labels()).toEqual(['Dashboard', 'Periods', 'Lessons', 'Attendance', 'Wheels', 'Settings']);
+    expect(groups()).toEqual([
+      'Campaign: Dashboard, Settings',
+      'Lessons: Periods, Lessons, Attendance, Wheels',
+    ]);
   });
 
   it('gives the coaches only the attendance register', () => {
     permissions.set(['membership.attendance.edit']);
-    expect(labels()).toEqual(['Dashboard', 'Attendance']);
+    expect(groups()).toEqual(['Campaign: Dashboard', 'Lessons: Attendance']);
   });
 
-  it('adds the sections of the club the permissions give access to', () => {
-    permissions.set(['membership.campaign.view', 'billing.view', 'event.view', 'users.manage', 'roles.manage']);
-    expect(labels().slice(labels().indexOf('---'))).toEqual([
-      '---', 'Billing', 'Events', 'Users', 'Roles',
+  it('adds the other sections of the club the permissions give access to', () => {
+    permissions.set(['membership.request.view', 'billing.view', 'event.view', 'users.manage', 'roles.manage']);
+    expect(groups().slice(2)).toEqual([
+      'Club: Events',
+      'Finances: Billing',
+      'Administration: Users, Roles',
     ]);
   });
 });

@@ -13,7 +13,13 @@ import { Navbar } from '../../../components/ui/navbar/navbar';
 import { NavItem } from '../../../components/ui/navbar/nav-item';
 import { ATTENDANCE_VIEW, type Permission } from '../../../models/user/permission';
 import { AuthService } from '../../../services/auth.service';
-import { allowedLinks, DEFAULT_LINKS } from '../default/links';
+import {
+  allowedGroups,
+  DEFAULT_GROUPS,
+  MEMBERSHIPS_LINK,
+  type SidebarGroup,
+  type SidebarLink,
+} from '../default/links';
 
 @Component({
   selector: 'app-layout-sidebar-membership-campaign',
@@ -29,88 +35,50 @@ export class Campaign {
   campaignId = signal<string | null>('2');
 
   /**
-   * Links the user's permissions give access to (the dashboard only needs the
-   * section access), then the other sections of the club (default sidebar).
+   * Groups of the links the user's permissions give access to (the dashboard
+   * only needs the section access), then the other sections of the club
+   * (default sidebar, without "Memberships": it reopens the campaign the user
+   * is already in).
    */
   links = computed<NavItem[]>(() => {
-    const campaignId = this.campaignId();
+    const base = `/membership/campaign/${this.campaignId()}`;
     this.authService.permissions();
-    const links: { item: NavItem; permission?: Permission; permissions?: Permission[] }[] = [
+    const link = (label: string, to: string, permissions?: Permission[], exact = false): SidebarLink => ({
+      permissions,
+      item: { type: 'link', label, to, exact },
+    });
+    const campaignGroups: SidebarGroup[] = [
       {
-        item: {
-          type: 'link',
-          label: $localize`:@@nav.campaign.dashboard:Dashboard`,
-          to: `/membership/campaign/${campaignId}`,
-          exact: true,
-        },
+        label: $localize`:@@nav.group.campaign:Campaign`,
+        links: [
+          link($localize`:@@nav.campaign.dashboard:Dashboard`, base, undefined, true),
+          link($localize`:@@nav.campaign.settings:Settings`, `${base}/settings`, ['membership.campaign.view']),
+        ],
       },
       {
-        permission: 'membership.subscription.view',
-        item: {
-          type: 'link',
-          label: $localize`:@@nav.campaign.members:Members`,
-          to: `/membership/campaign/${campaignId}/subscriptions`,
-        },
+        label: $localize`:@@nav.group.members:Members`,
+        links: [
+          link($localize`:@@nav.campaign.members:Members`, `${base}/subscriptions`, ['membership.subscription.view']),
+          link($localize`:@@nav.campaign.requests:Requests`, `${base}/requests`, ['membership.request.view']),
+        ],
       },
       {
-        permission: 'membership.campaign.view',
-        item: {
-          type: 'link',
-          label: $localize`:@@nav.campaign.periods:Periods`,
-          to: `/membership/campaign/${campaignId}/periods`,
-        },
-      },
-      {
-        permission: 'membership.campaign.view',
-        item: {
-          type: 'link',
-          label: $localize`:@@nav.campaign.lessons:Lessons`,
-          to: `/membership/campaign/${campaignId}/lessons`,
-        },
-      },
-      {
-        permissions: ATTENDANCE_VIEW,
-        item: {
-          type: 'link',
-          label: $localize`:@@nav.campaign.attendance:Attendance`,
-          to: `/membership/campaign/${campaignId}/attendance`,
-        },
-      },
-      {
-        permission: 'membership.campaign.view',
-        item: {
-          type: 'link',
-          label: $localize`:@@nav.campaign.wheels:Wheels`,
-          to: `/membership/campaign/${campaignId}/wheels`,
-        },
-      },
-      {
-        permission: 'membership.request.view',
-        item: {
-          type: 'link',
-          label: $localize`:@@nav.campaign.requests:Requests`,
-          to: `/membership/campaign/${campaignId}/requests`,
-        },
-      },
-      {
-        permission: 'membership.campaign.view',
-        item: {
-          type: 'link',
-          label: $localize`:@@nav.campaign.settings:Settings`,
-          to: `/membership/campaign/${campaignId}/settings`,
-        },
+        label: $localize`:@@nav.group.lessons:Lessons`,
+        links: [
+          link($localize`:@@nav.campaign.periods:Periods`, `${base}/periods`, ['membership.campaign.view']),
+          link($localize`:@@nav.campaign.lessons:Lessons`, `${base}/lessons`, ['membership.campaign.view']),
+          link($localize`:@@nav.campaign.attendance:Attendance`, `${base}/attendance`, ATTENDANCE_VIEW),
+          link($localize`:@@nav.campaign.wheels:Wheels`, `${base}/wheels`, ['membership.campaign.view']),
+        ],
       },
     ];
-    const campaignLinks = links
-      .filter((link) => !link.permission || this.authService.hasPermission(link.permission))
-      .filter((link) => !link.permissions || this.authService.hasPermission(...link.permissions))
-      .map((link) => link.item);
-    // Without "Memberships": it reopens the campaign the user is already in
-    const clubLinks = allowedLinks(
-      DEFAULT_LINKS.filter((link) => link.item.to !== '/membership'),
-      (...anyOf) => this.authService.hasPermission(...anyOf),
+    const clubGroups = DEFAULT_GROUPS.map((group) => ({
+      ...group,
+      links: group.links.filter((l) => l !== MEMBERSHIPS_LINK),
+    }));
+    return allowedGroups([...campaignGroups, ...clubGroups], (...anyOf) =>
+      this.authService.hasPermission(...anyOf),
     );
-    return clubLinks.length ? [...campaignLinks, { type: 'divider' }, ...clubLinks] : campaignLinks;
   });
 
   constructor() {
