@@ -20,6 +20,7 @@ describe('Campaign', () => {
           provide: AuthService,
           useValue: {
             permissions,
+            displayName: signal('Jane Doe'),
             hasPermission: (...anyOf: string[]) => anyOf.some((p) => permissions().includes(p)),
           },
         },
