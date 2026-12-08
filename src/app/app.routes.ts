@@ -187,9 +187,6 @@ export const routes: Routes = [
         path: 'forbidden',
         loadComponent: () => import('./pages/forbidden/forbidden').then((m) => m.Forbidden),
       },
-      // The sections without campaign in the URL, shown without sidebar
-      // (e.g. the users who cannot read the campaigns).
-      ...sectionRoutes(),
     ],
   },
   {
@@ -205,7 +202,7 @@ export const routes: Routes = [
 
 /**
  * The sections of the club outside the memberships, mounted under a campaign
- * (with its sidebar) and at the root (without).
+ * (for its sidebar).
  */
 function sectionRoutes(): Routes {
   return [

@@ -20,7 +20,10 @@ describe('homeGuard', () => {
     return TestBed.inject(Router).serializeUrl(tree);
   };
 
+  afterEach(() => localStorage.removeItem('campaignId'));
+
   beforeEach(() => {
+    localStorage.removeItem('campaignId');
     permissions = [];
     current = of(null);
     TestBed.configureTestingModule({
@@ -55,7 +58,13 @@ describe('homeGuard', () => {
 
   it('sends the users without access to the memberships to their first section', async () => {
     permissions = ['billing.view', 'users.manage'];
-    expect(await run()).toBe('/billing/payments');
+    localStorage.setItem('campaignId', '4');
+    expect(await run()).toBe('/membership/campaign/4/billing/payments');
+  });
+
+  it('shows the forbidden page to them when no campaign was opened', async () => {
+    permissions = ['billing.view'];
+    expect(await run()).toBe('/forbidden');
   });
 
   it('shows the forbidden page to the users without any section', async () => {
