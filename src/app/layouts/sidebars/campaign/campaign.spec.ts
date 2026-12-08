@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { provideTestDefaults } from '../../../../testing/test-providers';
-import type { NavLink } from '../../../components/ui/navbar/nav-item';
+import type { NavGroup, NavLink } from '../../../components/ui/navbar/nav-item';
 import { AuthService } from '../../../services/auth.service';
 import { Campaign } from './campaign';
 
@@ -74,5 +74,12 @@ describe('Campaign', () => {
       'Club: Events, Billing',
       'Administration: Users, Roles',
     ]);
+  });
+
+  it('keeps the sections of the club under the campaign', () => {
+    permissions.set(['billing.view']);
+    expect(groups()).toEqual(['Club: Billing']);
+    const billing = (component.links()[0] as NavGroup).children[0] as NavLink;
+    expect(billing.to).toBe(`/membership/campaign/${component.campaignId()}/billing/payments`);
   });
 });

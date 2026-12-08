@@ -10,7 +10,7 @@ import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { map } from 'rxjs';
 import { Navbar } from '../../../components/ui/navbar/navbar';
 import { NavItem } from '../../../components/ui/navbar/nav-item';
-import { ATTENDANCE_VIEW, type Permission } from '../../../models/user/permission';
+import { ATTENDANCE_VIEW, MEMBERSHIP_VIEW, type Permission } from '../../../models/user/permission';
 import { AuthService } from '../../../services/auth.service';
 import {
   allowedGroups,
@@ -47,7 +47,7 @@ export class Campaign {
       {
         label: $localize`:@@nav.group.campaign:Campaign`,
         links: [
-          link($localize`:@@nav.campaign.dashboard:Dashboard`, base, undefined, true),
+          link($localize`:@@nav.campaign.dashboard:Dashboard`, base, MEMBERSHIP_VIEW, true),
           link($localize`:@@nav.campaign.settings:Settings`, `${base}/settings`, ['membership.campaign.view']),
         ],
       },
@@ -68,7 +68,11 @@ export class Campaign {
         ],
       },
     ];
-    return allowedGroups([...campaignGroups, ...DEFAULT_GROUPS], (...anyOf) =>
+    const clubGroups = DEFAULT_GROUPS.map((group) => ({
+      ...group,
+      links: group.links.map((l) => ({ ...l, item: { ...l.item, to: `${base}/${l.item.to}` } })),
+    }));
+    return allowedGroups([...campaignGroups, ...clubGroups], (...anyOf) =>
       this.authService.hasPermission(...anyOf),
     );
   });

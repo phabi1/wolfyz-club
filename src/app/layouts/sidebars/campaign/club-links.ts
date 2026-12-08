@@ -7,7 +7,10 @@ export type SidebarLink = { item: NavLink; permissions?: Permission[] };
 /** A part of the menu, hidden when none of its links is allowed. */
 export type SidebarGroup = { label: string; links: SidebarLink[] };
 
-/** The sections of the club, under the links of the campaign sidebar. */
+/**
+ * The sections of the club, under the links of the campaign sidebar: their
+ * paths are relative to the campaign (see app.routes.ts).
+ */
 export const DEFAULT_GROUPS: SidebarGroup[] = [
   {
     label: $localize`:@@nav.group.club:Club`,
@@ -17,7 +20,7 @@ export const DEFAULT_GROUPS: SidebarGroup[] = [
         item: {
           type: 'link',
           label: $localize`:@@nav.default.events:Events`,
-          to: '/event/events',
+          to: 'event/events',
         },
       },
       {
@@ -25,7 +28,7 @@ export const DEFAULT_GROUPS: SidebarGroup[] = [
         item: {
           type: 'link',
           label: $localize`:@@nav.default.billing:Billing`,
-          to: '/billing/payments',
+          to: 'billing/payments',
         },
       },
     ],
@@ -38,7 +41,7 @@ export const DEFAULT_GROUPS: SidebarGroup[] = [
         item: {
           type: 'link',
           label: $localize`:@@nav.default.users:Users`,
-          to: '/users',
+          to: 'users',
         },
       },
       {
@@ -46,7 +49,7 @@ export const DEFAULT_GROUPS: SidebarGroup[] = [
         item: {
           type: 'link',
           label: $localize`:@@nav.default.roles:Roles`,
-          to: '/roles',
+          to: 'roles',
         },
       },
     ],
