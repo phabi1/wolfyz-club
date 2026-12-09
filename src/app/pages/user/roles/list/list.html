@@ -11,7 +11,7 @@
 
   @for (message of [store.error(), actionError()]; track $index) {
     @if (message) {
-      <p class="mb-3 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[0.8rem] text-red-700" role="alert">
+      <p class="mb-3 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-2.5 py-2 text-[0.8rem] text-red-700 dark:text-red-300" role="alert">
         {{ message }}
       </p>
     }
@@ -22,9 +22,9 @@
       <section class="paper flex flex-col gap-3" [attr.aria-labelledby]="'role-' + role.id">
         <header class="flex flex-wrap items-start justify-between gap-2">
           <div class="min-w-0">
-            <h2 [id]="'role-' + role.id" class="m-0 text-base font-bold text-slate-900">{{ role.label }}</h2>
+            <h2 [id]="'role-' + role.id" class="m-0 text-base font-bold text-slate-900 dark:text-slate-100">{{ role.label }}</h2>
             @if (role.description) {
-              <p class="mt-1 text-sm text-slate-600">{{ role.description }}</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ role.description }}</p>
             }
           </div>
           <div class="flex flex-wrap items-center gap-1">
@@ -39,7 +39,7 @@
 
         <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" [attr.aria-label]="permissionsAria">
           @for (permission of role.permissions; track permission) {
-            <li class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700">
+            <li class="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs text-slate-700 dark:text-slate-300">
               {{ permissionLabel(permission) }}
             </li>
           } @empty {

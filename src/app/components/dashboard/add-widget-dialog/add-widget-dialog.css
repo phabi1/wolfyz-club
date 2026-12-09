@@ -13,9 +13,9 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #334155);
   border-radius: 0.75rem;
-  background: #fff;
+  background: light-dark(#fff, #0f172a);
   text-align: left;
   cursor: pointer;
   transition:
@@ -26,11 +26,11 @@
 .preset:hover,
 .preset:focus-visible {
   border-color: #7dd3fc;
-  background-color: #f0f9ff;
+  background-color: light-dark(#f0f9ff, #102e41);
 }
 
 .preset:focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid light-dark(#0284c7, #94d7f9);
   outline-offset: 1px;
 }
 
@@ -41,13 +41,13 @@
   height: 2.5rem;
   place-items: center;
   border-radius: 0.6rem;
-  color: #0369a1;
-  background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
-  border: 1px solid #bae6fd;
+  color: light-dark(#0369a1, #94d6f9);
+  background: linear-gradient(135deg, light-dark(#e0f2fe, #102e41) 0%, light-dark(#dbeafe, #102541) 100%);
+  border: 1px solid light-dark(#bae6fd, #103041);
 }
 
 .empty {
   margin: 1.5rem 0 0.5rem;
   text-align: center;
-  color: #64748b;
+  color: light-dark(#64748b, #94a3b8);
 }

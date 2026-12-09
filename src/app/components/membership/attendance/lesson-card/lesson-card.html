@@ -4,7 +4,7 @@
     <div class="title-row">
       <!-- Only the hours: the title for the tooltip and the screen readers -->
       <div class="title">
-        <h3 class="m-0 text-base font-bold text-slate-900" [title]="lesson().title">
+        <h3 class="m-0 text-base font-bold text-slate-900 dark:text-slate-100" [title]="lesson().title">
           <span class="hours">{{ hours() }}</span>
           <span class="sr-only">{{ lesson().title }}</span>
         </h3>
@@ -65,13 +65,13 @@
       </div>
     </div>
     @if (!loading() && sheet()) {
-      <p class="m-0 text-sm text-slate-600">
+      <p class="m-0 text-sm text-slate-600 dark:text-slate-400">
         <span i18n="@@membership.attendance.counts"
           >{{ presentCount() }} present, {{ absentCount() }} absent</span
         >
         @if (pendingCount()) {
           ·
-          <span class="text-amber-700" i18n="@@membership.attendance.pending"
+          <span class="text-amber-700 dark:text-amber-300" i18n="@@membership.attendance.pending"
             >{pendingCount(), plural, =1 {1 to take} other {{{ pendingCount() }} to take}}</span
           >
         }
@@ -81,20 +81,20 @@
 
   <div class="body">
   @if (error(); as message) {
-    <p class="mb-2 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[0.8rem] text-red-700">
+    <p class="mb-2 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-2.5 py-2 text-[0.8rem] text-red-700 dark:text-red-300">
       {{ message }}
     </p>
   }
 
   @if (historyOpen()) {
     <div class="history mb-3">
-      <h4 class="m-0 mb-1 text-sm font-bold text-slate-700" i18n="@@membership.attendance.history">
+      <h4 class="m-0 mb-1 text-sm font-bold text-slate-700 dark:text-slate-300" i18n="@@membership.attendance.history">
         Previous lessons
       </h4>
       @if (history() === null) {
         <p class="m-0 text-sm" i18n="@@common.label.loading">Loading...</p>
       } @else if (!history()!.length) {
-        <p class="m-0 text-sm text-slate-500" i18n="@@membership.attendance.noHistory">
+        <p class="m-0 text-sm text-slate-500 dark:text-slate-400" i18n="@@membership.attendance.noHistory">
           The attendance has not been taken yet.
         </p>
       } @else {
@@ -123,12 +123,12 @@
   @if (loading()) {
     <p class="text-sm" i18n="@@common.label.loading">Loading...</p>
   } @else if (sheet() && !members().length) {
-    <p class="text-sm text-slate-500" i18n="@@membership.attendance.noMember">
+    <p class="text-sm text-slate-500 dark:text-slate-400" i18n="@@membership.attendance.noMember">
       No member is enrolled in this lesson.
     </p>
   } @else if (sheet()) {
     @if (readOnlyReason(); as reason) {
-      <p class="mb-2 text-sm text-slate-500">{{ reason }}</p>
+      <p class="mb-2 text-sm text-slate-500 dark:text-slate-400">{{ reason }}</p>
     }
     <app-membership-attendance-members
       [members]="members()"

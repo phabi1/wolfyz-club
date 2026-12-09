@@ -1,7 +1,7 @@
 <div class="flex items-center justify-between mb-3">
   <div>
     <div>{{ props.label }}</div>
-    <div class="text-sm text-slate-500">{{ props.description ?? '' }}</div>
+    <div class="text-sm text-slate-500 dark:text-slate-400">{{ props.description ?? '' }}</div>
   </div>
   <div>
     <button type="button" mat-button (click)="addItem()" aria-label="Add item">
@@ -16,14 +16,14 @@
   (cdkDropListDropped)="onDrop($event)"
 >
   @if ((field.fieldGroup?.length ?? 0) === 0) {
-    <div class="border border-dashed border-slate-300 p-3 text-center">
+    <div class="border border-dashed border-slate-300 dark:border-slate-600 p-3 text-center">
       {{ props.emptyText ?? 'No item' }}
     </div>
   }
 
   @for (child of field.fieldGroup; track child) {
     <div
-      class="mb-2 flex items-center gap-3 rounded border border-slate-200 p-3"
+      class="mb-2 flex items-center gap-3 rounded border border-slate-200 dark:border-slate-700 p-3"
       cdkDrag
       cdkDragLockAxis="y"
     >

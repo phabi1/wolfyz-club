@@ -64,6 +64,18 @@ export class ParticipantItem {
     }
   });
 
+  /** Colors of the badge of the Pass'Sport check, light and dark */
+  readonly passSportStatusClass = computed(() => {
+    switch (this.participant().pass_sport_status) {
+      case 'validated':
+        return 'bg-green-50 text-green-800 ring-green-200 dark:bg-green-950/40 dark:text-green-200 dark:ring-green-900';
+      case 'refused':
+        return 'bg-red-50 text-red-800 ring-red-200 dark:bg-red-950/40 dark:text-red-200 dark:ring-red-900';
+      default:
+        return 'bg-amber-50 text-amber-800 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:ring-amber-900';
+    }
+  });
+
   lesson = computed(() => {
     if (!this.participant().lesson_id) {
       return null;

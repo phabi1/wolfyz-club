@@ -9,7 +9,7 @@
 
   @if (store.error(); as error) {
     <p
-      class="mb-3 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[0.8rem] text-red-700"
+      class="mb-3 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-2.5 py-2 text-[0.8rem] text-red-700 dark:text-red-300"
     >
       {{ error?.message || error }}
     </p>
@@ -21,15 +21,15 @@
         <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
             <p
-              class="m-0 text-xs uppercase tracking-widest text-slate-500"
+              class="m-0 text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400"
               i18n="@@membership.periods.details.period"
             >
               Period
             </p>
-            <h2 id="period-overview-title" class="mt-1 text-xl font-bold text-slate-900">
+            <h2 id="period-overview-title" class="mt-1 text-xl font-bold text-slate-900 dark:text-slate-100">
               {{ item.title || untitledPeriodLabel }}
             </h2>
-            <p class="mt-1 text-sm text-slate-600">
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
               <span i18n="@@membership.periods.details.periodDetail">Period details</span>
               <app-ui-badge [label]="'#' + item.id"></app-ui-badge>
             </p>
@@ -50,34 +50,34 @@
         <dl class="mt-6 grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2 xl:grid-cols-3">
           <div>
             <dt
-              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500"
+              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400"
               i18n="@@membership.periods.details.startDate"
             >
               Start date
             </dt>
-            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900">
+            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
               {{ formatDate(item.start_date) }}
             </dd>
           </div>
           <div>
             <dt
-              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500"
+              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400"
               i18n="@@membership.periods.details.endDate"
             >
               End date
             </dt>
-            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900">
+            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
               {{ formatDate(item.end_date) }}
             </dd>
           </div>
           <div>
             <dt
-              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500"
+              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400"
               i18n="@@membership.periods.details.duration"
             >
               Duration
             </dt>
-            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900">
+            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
               {{ periodDays(item.start_date, item.end_date) }}
               <span i18n="@@membership.periods.details.days">days</span>
             </dd>
@@ -86,29 +86,29 @@
       </section>
 
       <section class="paper" aria-labelledby="period-meta-title">
-        <h3 id="period-meta-title" class="m-0 text-base font-bold tracking-[0.01em] text-slate-900">
+        <h3 id="period-meta-title" class="m-0 text-base font-bold tracking-[0.01em] text-slate-900 dark:text-slate-100">
           <span i18n="@@membership.periods.details.metadata">Metadata</span>
         </h3>
         <dl class="mt-4 grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
           <div>
             <dt
-              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500"
+              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400"
               i18n="@@membership.periods.details.periodId"
             >
               Period ID
             </dt>
-            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900">
+            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
               <app-ui-badge [label]="'#' + item.id"></app-ui-badge>
             </dd>
           </div>
           <div>
             <dt
-              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500"
+              class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400"
               i18n="@@membership.periods.details.campaignId"
             >
               Campaign ID
             </dt>
-            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900">
+            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
               <app-ui-badge [label]="'#' + item.campaign_id"></app-ui-badge>
             </dd>
           </div>

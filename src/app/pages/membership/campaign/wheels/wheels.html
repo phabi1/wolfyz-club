@@ -54,7 +54,7 @@
 
   @if (errorMessage(); as message) {
     <p
-      class="mb-3 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[0.8rem] text-red-700"
+      class="mb-3 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-2.5 py-2 text-[0.8rem] text-red-700 dark:text-red-300"
     >
       {{ message }}
     </p>
@@ -63,7 +63,7 @@
   @if (store.loading()) {
     <p i18n="@@common.label.loading">Loading...</p>
   } @else if (!store.groups().length) {
-    <p class="text-sm text-slate-500" i18n="@@membership.wheels.empty">No member found.</p>
+    <p class="text-sm text-slate-500 dark:text-slate-400" i18n="@@membership.wheels.empty">No member found.</p>
   } @else {
     <!-- Navigation between the groups: 4 columns visible at most -->
     <nav class="groups-nav" aria-label="Groups of wheels" i18n-aria-label="@@membership.wheels.groups">

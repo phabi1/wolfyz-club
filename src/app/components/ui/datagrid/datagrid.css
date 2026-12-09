@@ -3,15 +3,15 @@
 }
 
 .controls-panel {
-	border: 1px solid rgb(226 232 240 / 0.95);
+	border: 1px solid light-dark(rgb(226 232 240 / 0.95), rgb(51 65 85 / 0.95));
 	border-radius: 0.9rem;
 	padding: 0.65rem;
 }
 
 .controls-panel-filters {
-	background: rgb(255 255 255 / 0.88);
+	background: light-dark(rgb(255 255 255 / 0.88), rgb(15 23 42 / 0.88));
 }
 
 .controls-panel-bulk {
-	background: rgb(248 250 252 / 0.92);
+	background: light-dark(rgb(248 250 252 / 0.92), rgb(23 32 51 / 0.92));
 }

@@ -10,7 +10,7 @@
     }
   </div>
 </div>
-<div class="rounded-md overflow-hidden overflow-x-auto border shadow bg-white">
+<div class="rounded-md overflow-hidden overflow-x-auto border shadow bg-white dark:bg-slate-900">
   <table mat-table [dataSource]="rows()" class="datagrid-table">
     @for (column of columns(); track column.name) {
       <ng-container [matColumnDef]="column.name">

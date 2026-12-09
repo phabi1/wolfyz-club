@@ -11,6 +11,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { ArcElement, Chart, Legend, PieController, Tooltip } from 'chart.js';
 import { SubscriptionService } from '../../../../../services/membership/subscription.service';
+import { ThemeService } from '../../../../../services/ui/theme.service';
 import { campaignIdSnapshot } from '../../../../../utils/route';
 
 Chart.register(PieController, ArcElement, Tooltip, Legend);
@@ -43,7 +44,10 @@ export class GenderDistribution {
   private readonly subscriptionService = inject(SubscriptionService);
   private readonly campaignId = campaignIdSnapshot(inject(ActivatedRoute));
   private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly dark = inject(ThemeService).dark;
   private chart: Chart<'pie'> | null = null;
+  /** Theme the chart was drawn for (drawn again when it changes: a canvas cannot follow the CSS) */
+  private chartDark = false;
 
   readonly loading = signal(true);
   readonly counts = signal<Record<string, number>>({});
@@ -63,8 +67,9 @@ export class GenderDistribution {
     effect(() => {
       const canvas = this.canvas()?.nativeElement;
       const counts = this.counts();
+      const dark = this.dark();
 
-      if (this.chart && this.chart.canvas !== canvas) {
+      if (this.chart && (this.chart.canvas !== canvas || this.chartDark !== dark)) {
         this.chart.destroy();
         this.chart = null;
       }
@@ -80,7 +85,8 @@ export class GenderDistribution {
           {
             data: genders.map((g) => counts[g.key] ?? 0),
             backgroundColor: genders.map((g) => g.color),
-            borderColor: '#ffffff',
+            // The surface of the widget between the slices
+            borderColor: dark ? '#0f172a' : '#ffffff',
             borderWidth: 2,
           },
         ],
@@ -92,6 +98,7 @@ export class GenderDistribution {
         return;
       }
 
+      this.chartDark = dark;
       this.chart = new Chart(canvas, {
         type: 'pie',
         data,
@@ -99,7 +106,7 @@ export class GenderDistribution {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'bottom' },
+            legend: { position: 'bottom', labels: { color: dark ? '#cbd5e1' : '#475569' } },
             tooltip: {
               callbacks: {
                 label: (ctx) => {

@@ -19,21 +19,21 @@
 	align-items: center;
 	gap: 0.5rem;
 	padding: 0.5rem 0 0.5rem 0.75rem;
-	color: #64748b;
+	color: light-dark(#64748b, #94a3b8);
 }
 
 .warning {
 	border-radius: 0.5rem;
-	background: #fef3c7;
+	background: light-dark(#fef3c7, #413710);
 	padding: 0.5rem 0.75rem;
-	color: #92400e;
+	color: light-dark(#92400e, #f5bc99);
 }
 
 .error {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #f09e9e);
 }
 
 .confirm:not(:disabled) {
-	--mat-button-filled-container-color: #b91c1c;
-	--mat-button-filled-label-text-color: #fff;
+	--mat-button-filled-container-color: light-dark(#b91c1c, #f09e9e);
+	--mat-button-filled-label-text-color: light-dark(#fff, #0f172a);
 }

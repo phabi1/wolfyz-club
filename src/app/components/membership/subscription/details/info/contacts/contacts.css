@@ -2,22 +2,22 @@
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
+  border: 1px solid light-dark(#cbd5e1, #475569);
+  background: light-dark(#ffffff, #0f172a);
   padding: 0.2rem 0.65rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #0f172a;
+  color: light-dark(#0f172a, #f1f5f9);
 }
 
 .field-input {
   width: 100%;
   border-radius: 0.65rem;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
+  border: 1px solid light-dark(#cbd5e1, #475569);
+  background: light-dark(#ffffff, #0f172a);
   padding: 0.5rem 0.65rem;
   font-size: 0.92rem;
-  color: #0f172a;
+  color: light-dark(#0f172a, #f1f5f9);
 }
 
 .field-input:focus {
@@ -26,7 +26,7 @@
 }
 
 .action-btn-danger {
-  border-color: #fecaca;
-  background: #fef2f2;
-  color: #991b1b;
+  border-color: light-dark(#fecaca, #411010);
+  background: light-dark(#fef2f2, #411010);
+  color: light-dark(#991b1b, #eea0a0);
 }

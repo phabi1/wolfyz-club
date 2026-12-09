@@ -2,9 +2,8 @@
 
 @import 'tailwindcss';
 
-:root {
-  color-scheme: light;
-}
+/* dark: variants under the class set by ThemeService (not the device setting) */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   html,
@@ -18,28 +17,33 @@
     background-image: radial-gradient(circle at 0% 0%, #e0f2fe 0, transparent 35%), radial-gradient(circle at 100% 100%, #dbeafe 0, transparent 40%);
   }
 
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+    background-image: radial-gradient(circle at 0% 0%, rgb(14 165 233 / 0.12) 0, transparent 35%), radial-gradient(circle at 100% 100%, rgb(59 130 246 / 0.1) 0, transparent 40%);
+  }
+
   * {
-    @apply border-slate-200;
+    @apply border-slate-200 dark:border-slate-700;
   }
 
   h1 {
-    @apply text-2xl font-extrabold tracking-tight text-slate-900;
+    @apply text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50;
   }
 
   h2 {
-    @apply text-xl font-bold tracking-tight text-slate-800;
+    @apply text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100;
   }
 
   h3 {
-    @apply text-lg font-semibold text-slate-800;
+    @apply text-lg font-semibold text-slate-800 dark:text-slate-100;
   }
 
   a {
-    @apply text-blue-700 no-underline transition-colors;
+    @apply text-blue-700 no-underline transition-colors dark:text-sky-400;
   }
 
   a:hover {
-    @apply text-blue-900;
+    @apply text-blue-900 dark:text-sky-300;
   }
 
   #splashscreen {
@@ -51,6 +55,6 @@
   }
 
   .paper {
-    @apply rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm;
+    @apply rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
   }
 }

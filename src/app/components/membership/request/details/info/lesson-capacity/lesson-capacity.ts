@@ -18,11 +18,11 @@ export class LessonCapacity {
     const nb = this.nb();
     const max = this.max();
     if (nb >= max) {
-      return 'bg-red-200';
+      return 'bg-red-200 dark:bg-red-900';
     }
     if (nb / max >= 0.8) {
-      return 'bg-yellow-200';
+      return 'bg-yellow-200 dark:bg-yellow-900';
     }
-    return 'bg-green-200';
+    return 'bg-green-200 dark:bg-green-900';
   });
 }

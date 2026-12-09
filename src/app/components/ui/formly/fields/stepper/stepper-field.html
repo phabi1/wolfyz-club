@@ -6,7 +6,7 @@
   @for (step of steps; track step; let first = $first; let last = $last) {
     <mat-step [completed]="isValid(step)" [label]="step.props?.label ?? ''">
       @if (step.props?.description) {
-        <p class="mb-4 text-sm text-slate-500">{{ step.props?.description }}</p>
+        <p class="mb-4 text-sm text-slate-500 dark:text-slate-400">{{ step.props?.description }}</p>
       }
 
       <formly-field [field]="step"></formly-field>

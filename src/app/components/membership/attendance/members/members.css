@@ -5,7 +5,7 @@
   gap: 0.5rem;
   min-height: 3.25rem;
   padding: 0.25rem 0.375rem;
-  border-top: 1px solid rgb(226 232 240);
+  border-top: 1px solid light-dark(rgb(226 232 240), #334155);
   border-left: 4px solid transparent;
 }
 
@@ -14,12 +14,12 @@
 }
 
 .row.present {
-  border-left-color: rgb(22 163 74);
+  border-left-color: light-dark(rgb(22 163 74), #9cf2bc);
 }
 
 .row.absent {
   border-left-color: rgb(220 38 38);
-  background: rgb(254 242 242 / 0.6);
+  background: light-dark(rgb(254 242 242 / 0.6), rgb(65 16 16 / 0.6));
 }
 
 .who {
@@ -52,10 +52,10 @@
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 2px solid rgb(203 213 225);
+  border: 2px solid light-dark(rgb(203 213 225), #475569);
   border-radius: 0.5rem;
-  background: white;
-  color: rgb(100 116 139);
+  background: light-dark(white, #0f172a);
+  color: light-dark(rgb(100 116 139), #94a3b8);
   cursor: pointer;
 }
 
@@ -65,8 +65,8 @@
 }
 
 .choice-present:hover:not(:disabled) {
-  border-color: rgb(22 163 74);
-  color: rgb(22 163 74);
+  border-color: light-dark(rgb(22 163 74), #9cf2bc);
+  color: light-dark(rgb(22 163 74), #9cf2bc);
 }
 
 .choice-absent:hover:not(:disabled) {
@@ -87,13 +87,13 @@
 }
 
 .chip-present {
-  background: rgb(220 252 231);
-  color: rgb(21 128 61);
+  background: light-dark(rgb(220 252 231), #104121);
+  color: light-dark(rgb(21 128 61), #9fefbd);
 }
 
 .chip-absent {
-  background: rgb(254 226 226);
-  color: rgb(185 28 28);
+  background: light-dark(rgb(254 226 226), #411010);
+  color: light-dark(rgb(185 28 28), #f09e9e);
 }
 
 /* Phone: compact rows, the buttons still large enough for a finger */

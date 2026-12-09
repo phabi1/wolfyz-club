@@ -69,14 +69,14 @@
 }
 
 button.active {
-  background: rgb(226 232 240);
+  background: light-dark(rgb(226 232 240), #334155);
 }
 
 /* Comment and save button: under the members, always visible */
 .footer {
   flex-shrink: 0;
   padding-top: 0.75rem;
-  border-top: 1px solid rgb(226 232 240);
+  border-top: 1px solid light-dark(rgb(226 232 240), #334155);
 }
 
 .footer:empty {
@@ -96,7 +96,7 @@ button.active {
 .history {
   padding: 0.5rem;
   border-radius: 0.5rem;
-  background: rgb(248 250 252);
+  background: light-dark(rgb(248 250 252), #172033);
 }
 
 .occurrence {
@@ -112,23 +112,23 @@ button.active {
 }
 
 .occurrence:hover {
-  background: rgb(241 245 249);
+  background: light-dark(rgb(241 245 249), #1e293b);
 }
 
 .occurrence.current {
-  background: rgb(226 232 240);
+  background: light-dark(rgb(226 232 240), #334155);
   font-weight: 600;
 }
 
 .occurrence .count {
   font-variant-numeric: tabular-nums;
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), #94a3b8);
 }
 
 .occurrence .comment {
   grid-column: 1 / -1;
   font-size: 0.8rem;
-  color: rgb(100 116 139);
+  color: light-dark(rgb(100 116 139), #94a3b8);
 }
 
 /* Phone: as on the wheels page, smaller margins to show more members */

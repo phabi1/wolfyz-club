@@ -21,29 +21,29 @@ svg {
 
 /* keeps light colors (white, yellow...) visible on the paper background */
 .wheel-tire {
-  stroke: rgb(15 23 42 / 0.35);
+  stroke: light-dark(rgb(15 23 42 / 0.35), rgb(241 245 249 / 0.35));
   stroke-width: 1;
 }
 
 .wheel-edge {
-  stroke: rgb(15 23 42 / 0.18);
+  stroke: light-dark(rgb(15 23 42 / 0.18), rgb(241 245 249 / 0.18));
   stroke-width: 1;
 }
 
 .wheel-hub {
-  fill: #f1f5f9;
-  stroke: rgb(15 23 42 / 0.4);
+  fill: light-dark(#f1f5f9, #1e293b);
+  stroke: light-dark(rgb(15 23 42 / 0.4), rgb(241 245 249 / 0.4));
   stroke-width: 0.8;
 }
 
 .wheel-hole {
-  fill: rgb(15 23 42 / 0.55);
+  fill: light-dark(rgb(15 23 42 / 0.55), rgb(241 245 249 / 0.55));
 }
 
 .wheel-bearing {
-  fill: #475569;
+  fill: light-dark(#475569, #94a3b8);
 }
 
 .wheel-axle {
-  fill: #cbd5e1;
+  fill: light-dark(#cbd5e1, #475569);
 }

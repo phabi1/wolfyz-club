@@ -14,16 +14,18 @@ import {
   AgeDistribution as AgeDistributionData,
   SubscriptionService,
 } from '../../../../../services/membership/subscription.service';
+import { ThemeService } from '../../../../../services/ui/theme.service';
 import { formatDate } from '../../../../../utils/date';
 import { campaignIdSnapshot } from '../../../../../utils/route';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 
-// Single series: one hue (validated against the white surface), recessive axes
-const BAR_COLOR = '#257de0';
-const BAR_HOVER_COLOR = '#1c64b8';
-const GRID_COLOR = '#e7e7e7';
-const TICK_COLOR = '#64748b';
+// Single series: one hue (validated against the surface), recessive axes; a
+// canvas cannot follow the CSS theme: colors by theme
+const COLORS = {
+  light: { bar: '#257de0', barHover: '#1c64b8', grid: '#e7e7e7', tick: '#64748b' },
+  dark: { bar: '#60a5fa', barHover: '#93c5fd', grid: '#334155', tick: '#94a3b8' },
+};
 
 type AgeBar = { age: number; count: number };
 
@@ -37,7 +39,10 @@ export class AgeDistribution {
   private readonly subscriptionService = inject(SubscriptionService);
   private readonly campaignId = campaignIdSnapshot(inject(ActivatedRoute));
   private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly dark = inject(ThemeService).dark;
   private chart: Chart<'bar'> | null = null;
+  /** Theme the chart was drawn for (drawn again when it changes) */
+  private chartDark = false;
 
   readonly loading = signal(true);
   readonly error = signal(false);
@@ -111,8 +116,10 @@ export class AgeDistribution {
     effect(() => {
       const canvas = this.canvas()?.nativeElement;
       const bars = this.bars();
+      const dark = this.dark();
+      const colors = dark ? COLORS.dark : COLORS.light;
 
-      if (this.chart && this.chart.canvas !== canvas) {
+      if (this.chart && (this.chart.canvas !== canvas || this.chartDark !== dark)) {
         this.chart.destroy();
         this.chart = null;
       }
@@ -125,8 +132,8 @@ export class AgeDistribution {
         datasets: [
           {
             data: bars.map((bar) => bar.count),
-            backgroundColor: BAR_COLOR,
-            hoverBackgroundColor: BAR_HOVER_COLOR,
+            backgroundColor: colors.bar,
+            hoverBackgroundColor: colors.barHover,
             // Rounded data-end, square at the baseline
             borderRadius: { topLeft: 4, topRight: 4, bottomLeft: 0, bottomRight: 0 },
             borderSkipped: false as const,
@@ -143,6 +150,7 @@ export class AgeDistribution {
         return;
       }
 
+      this.chartDark = dark;
       this.chart = new Chart(canvas, {
         type: 'bar',
         data,
@@ -154,16 +162,16 @@ export class AgeDistribution {
           interaction: { mode: 'index', intersect: false },
           scales: {
             x: {
-              title: { display: true, text: 'Âge (ans)', color: TICK_COLOR },
+              title: { display: true, text: 'Âge (ans)', color: colors.tick },
               grid: { display: false },
-              border: { color: GRID_COLOR },
-              ticks: { color: TICK_COLOR, autoSkip: true, maxRotation: 0 },
+              border: { color: colors.grid },
+              ticks: { color: colors.tick, autoSkip: true, maxRotation: 0 },
             },
             y: {
               beginAtZero: true,
-              grid: { color: GRID_COLOR },
+              grid: { color: colors.grid },
               border: { display: false },
-              ticks: { color: TICK_COLOR, precision: 0 },
+              ticks: { color: colors.tick, precision: 0 },
             },
           },
           plugins: {

@@ -6,7 +6,7 @@
 >
   @if (store.error(); as error) {
     <p
-      class="mb-3 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[0.8rem] text-red-700"
+      class="mb-3 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-2.5 py-2 text-[0.8rem] text-red-700 dark:text-red-300"
     >
       {{ error?.message || error }}
     </p>

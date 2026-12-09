@@ -14,7 +14,7 @@
           <li i18n="@@event.import.summary.created">{{ res.created }} participant(s) imported</li>
           <li i18n="@@event.import.summary.duplicates">{{ res.duplicates }} already registered, skipped</li>
           @if (res.errors > 0) {
-            <li class="text-red-600" i18n="@@event.import.summary.errors">{{ res.errors }} row(s) with errors</li>
+            <li class="text-red-600 dark:text-red-400" i18n="@@event.import.summary.errors">{{ res.errors }} row(s) with errors</li>
           }
           @if (built()?.ignored) {
             <li i18n="@@event.import.summary.ignored">{{ built()?.ignored }} row(s) left out because of their status</li>
@@ -47,7 +47,7 @@
           }
         </div>
         @if (fileError()) {
-          <p class="text-red-600">{{ fileError() }}</p>
+          <p class="text-red-600 dark:text-red-400">{{ fileError() }}</p>
         }
       </div>
 
@@ -71,7 +71,7 @@
                   <td>
                     {{ target.label }}
                     @if (target.required) {
-                      <span class="text-red-600">*</span>
+                      <span class="text-red-600 dark:text-red-400">*</span>
                     }
                   </td>
                   <td>
@@ -96,7 +96,7 @@
         <div class="paper">
           <p class="font-bold" i18n="@@event.import.step.values">3. Tickets and statuses</p>
           @if (tickets().length === 0) {
-            <p class="text-red-600" i18n="@@event.import.noTicket">This event has no ticket: create one first.</p>
+            <p class="text-red-600 dark:text-red-400" i18n="@@event.import.noTicket">This event has no ticket: create one first.</p>
           } @else if (mapping()['ticket'] == null) {
             <div class="value-row">
               <span i18n="@@event.import.fixedTicket">Ticket of every participant</span>
@@ -147,7 +147,7 @@
         <div class="paper">
           <p class="font-bold" i18n="@@event.import.step.check">4. Check and import</p>
           @if (missing().length > 0) {
-            <p class="text-amber-700">
+            <p class="text-amber-700 dark:text-amber-300">
               <span i18n="@@event.import.missing">To choose:</span> {{ missing().join(', ') }}
             </p>
           }
@@ -175,7 +175,7 @@
             }
           </div>
           @if (error()) {
-            <p class="text-red-600">{{ error() }}</p>
+            <p class="text-red-600 dark:text-red-400">{{ error() }}</p>
           }
 
           @if (preview(); as p) {
@@ -183,7 +183,7 @@
               <li i18n="@@event.import.preview.created">{{ p.created }} new participant(s)</li>
               <li i18n="@@event.import.preview.duplicates">{{ p.duplicates }} already registered, will be skipped</li>
               @if (p.errors > 0) {
-                <li class="text-red-600" i18n="@@event.import.preview.errors">{{ p.errors }} row(s) with errors, will be skipped</li>
+                <li class="text-red-600 dark:text-red-400" i18n="@@event.import.preview.errors">{{ p.errors }} row(s) with errors, will be skipped</li>
               }
               @if (built()?.ignored) {
                 <li i18n="@@event.import.summary.ignored">{{ built()?.ignored }} row(s) left out because of their status</li>

@@ -15,8 +15,8 @@
 <ng-template #sessionItemTpl let-session let-editing="editing">
   <header class="mb-3 flex items-start justify-between gap-3">
     <div>
-      <h4 class="m-0 text-sm font-bold text-slate-900">{{ sessionTitle(session) }}</h4>
-      <h5 class="text-sm font-medium text-slate-500">{{ sessionSubtitle(session) }}</h5>
+      <h4 class="m-0 text-sm font-bold text-slate-900 dark:text-slate-100">{{ sessionTitle(session) }}</h4>
+      <h5 class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ sessionSubtitle(session) }}</h5>
     </div>
     <app-ui-badge [label]="'#' + session.id"></app-ui-badge>
   </header>

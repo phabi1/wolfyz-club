@@ -1,18 +1,18 @@
 <details
-  class="group mb-2 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 last:mb-0"
+  class="group mb-2 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 last:mb-0"
   [attr.aria-label]="'Participant ' + (index() + 1)"
 >
   <summary
-    class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 hover:bg-slate-100 [&::-webkit-details-marker]:hidden"
+    class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 hover:bg-slate-100 dark:hover:bg-slate-800 [&::-webkit-details-marker]:hidden"
   >
     <div class="min-w-0">
-      <h3 class="m-0 text-base font-bold text-slate-900">
+      <h3 class="m-0 text-base font-bold text-slate-900 dark:text-slate-100">
         {{ participant().firstname }} {{ participant().lastname }}
       </h3>
-      <p class="mt-1 text-[0.82rem] text-slate-500">
+      <p class="mt-1 text-[0.82rem] text-slate-500 dark:text-slate-400">
         {{ participant().birthdate || '' | date: 'dd/MM/yyyy' }}
       </p>
-      <p class="mt-1 text-[0.82rem] text-slate-500">
+      <p class="mt-1 text-[0.82rem] text-slate-500 dark:text-slate-400">
         {{ lesson() | lessonTime | notProvided }}
       </p>
     </div>
@@ -30,14 +30,14 @@
       </ng-container>
       <ng-template #memberStatusTpl>
         <span
-          class="rounded-full bg-white px-2 py-0.5 text-xs text-slate-700 ring-1 ring-slate-200"
+          class="rounded-full bg-white dark:bg-slate-900 px-2 py-0.5 text-xs text-slate-700 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700"
         >
           {{ participant().member?.status | notProvided }}
         </span>
       </ng-template>
     </div>
 
-    <span class="whitespace-nowrap text-xs font-semibold text-slate-700" aria-hidden="true">
+    <span class="whitespace-nowrap text-xs font-semibold text-slate-700 dark:text-slate-300" aria-hidden="true">
       <span class="group-open:hidden" i18n="@@membership.requests.participants.showDetails"
         >Show details</span
       >
@@ -47,9 +47,9 @@
     </span>
   </summary>
 
-  <div class="border-t border-slate-200 px-4 pb-4">
+  <div class="border-t border-slate-200 dark:border-slate-700 px-4 pb-4">
     <div class="mt-4">
-      <div class="rounded-xl border border-slate-200 bg-white p-3">
+      <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3">
         <app-ui-details>
           <ng-template
             appUiDetailItem
@@ -82,15 +82,7 @@
                 <span class="font-mono">{{ code }}</span>
                 <span
                   class="rounded-full px-2 py-0.5 text-xs ring-1"
-                  [class.bg-amber-50]="!participant().pass_sport_status || participant().pass_sport_status === 'pending'"
-                  [class.text-amber-800]="!participant().pass_sport_status || participant().pass_sport_status === 'pending'"
-                  [class.ring-amber-200]="!participant().pass_sport_status || participant().pass_sport_status === 'pending'"
-                  [class.bg-green-50]="participant().pass_sport_status === 'validated'"
-                  [class.text-green-800]="participant().pass_sport_status === 'validated'"
-                  [class.ring-green-200]="participant().pass_sport_status === 'validated'"
-                  [class.bg-red-50]="participant().pass_sport_status === 'refused'"
-                  [class.text-red-800]="participant().pass_sport_status === 'refused'"
-                  [class.ring-red-200]="participant().pass_sport_status === 'refused'"
+                  [class]="passSportStatusClass()"
                   data-testid="pass-sport-status"
                   >{{ passSportStatusLabel() }}</span
                 >
@@ -195,7 +187,7 @@
 
     <div class="mt-4">
       <h4
-        class="mb-2 text-sm font-bold text-slate-700"
+        class="mb-2 text-sm font-bold text-slate-700 dark:text-slate-300"
         i18n="@@membership.requests.participants.contactsTitle"
       >
         Participant contacts
@@ -204,19 +196,19 @@
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <article
             *ngFor="let contact of participant().contacts || []"
-            class="rounded-xl border border-slate-200 bg-white p-3"
+            class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3"
           >
-            <h5 class="mb-1 text-sm font-bold text-slate-900">
+            <h5 class="mb-1 text-sm font-bold text-slate-900 dark:text-slate-100">
               {{ contact.firstname }} {{ contact.lastname }}
             </h5>
-            <p class="my-0.5 text-sm text-slate-600">{{ contact.email | notProvided }}</p>
-            <p class="my-0.5 text-sm text-slate-600">{{ contact.phone | notProvided }}</p>
+            <p class="my-0.5 text-sm text-slate-600 dark:text-slate-400">{{ contact.email | notProvided }}</p>
+            <p class="my-0.5 text-sm text-slate-600 dark:text-slate-400">{{ contact.phone | notProvided }}</p>
           </article>
         </div>
       </ng-container>
       <ng-template #emptyContactsTpl>
         <p
-          class="m-0 text-sm text-slate-500"
+          class="m-0 text-sm text-slate-500 dark:text-slate-400"
           i18n="@@membership.requests.participants.emptyContacts"
         >
           No contact provided.

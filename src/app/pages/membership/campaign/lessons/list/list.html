@@ -10,7 +10,7 @@
 
   @if (store.error(); as error) {
     <p
-      class="mb-3 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[0.8rem] text-red-700"
+      class="mb-3 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-2.5 py-2 text-[0.8rem] text-red-700 dark:text-red-300"
     >
       {{ error?.message || error }}
     </p>
@@ -39,10 +39,10 @@
 <ng-template #lessonItemTpl let-lesson>
   <header class="mb-3 flex items-start justify-between gap-3">
     <div>
-      <h4 class="m-0 text-sm font-bold text-slate-900">
+      <h4 class="m-0 text-sm font-bold text-slate-900 dark:text-slate-100">
         {{ lesson.title || untitledLessonLabel }}
       </h4>
-      <h5 class="text-sm font-medium text-slate-500">
+      <h5 class="text-sm font-medium text-slate-500 dark:text-slate-400">
         {{ formatTime(lesson.lesson_start) }} - {{ formatTime(lesson.lesson_end) }}
       </h5>
     </div>
@@ -52,23 +52,23 @@
   <dl class="grid grid-cols-1 gap-y-3 md:grid-cols-2 md:gap-x-4">
     <div>
       <dt
-        class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500"
+        class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400"
         i18n="@@membership.lessons.participants"
       >
         Participants
       </dt>
-      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900">
+      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
         {{ participantsLabel(lesson.participant_nb, lesson.participant_max) }}
       </dd>
     </div>
     <div>
       <dt
-        class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500"
+        class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400"
         i18n="@@membership.lessons.ageRange"
       >
         Age range
       </dt>
-      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900">
+      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
         {{ lesson.age_min ?? notAvailableLabel }} - {{ lesson.age_max ?? notAvailableLabel }}
       </dd>
     </div>

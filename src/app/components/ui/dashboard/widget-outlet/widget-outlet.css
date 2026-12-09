@@ -5,9 +5,9 @@
 
 .widget-shell {
   height: 100%;
-  border: 1px solid rgb(203 213 225 / 0.8);
+  border: 1px solid light-dark(rgb(203 213 225 / 0.8), rgb(71 85 105 / 0.8));
   border-radius: 1rem;
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.95) 0%, rgb(248 250 252 / 0.94) 100%);
+  background: linear-gradient(160deg, light-dark(rgb(255 255 255 / 0.95), rgb(15 23 42 / 0.95)) 0%, light-dark(rgb(248 250 252 / 0.94), rgb(23 32 51 / 0.94)) 100%);
   box-shadow: 0 8px 24px rgb(15 23 42 / 0.08);
   backdrop-filter: blur(4px);
   transition:

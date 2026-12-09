@@ -20,7 +20,7 @@
       @for (place of search.places; track $index) {
         <mat-option [value]="place">
           <span>{{ place.name }}</span>
-          <small class="text-gray-500"> {{ describe(place) }}</small>
+          <small class="text-gray-500 dark:text-gray-400"> {{ describe(place) }}</small>
         </mat-option>
       } @empty {
         <mat-option disabled>

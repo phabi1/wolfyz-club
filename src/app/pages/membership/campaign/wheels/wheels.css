@@ -52,22 +52,22 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.25rem 0.6rem 0.25rem 0.35rem;
-  border: 1px solid rgb(203 213 225);
+  border: 1px solid light-dark(rgb(203 213 225), #475569);
   border-radius: 9999px;
-  background: white;
+  background: light-dark(white, #0f172a);
   font-size: 0.8rem;
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), #94a3b8);
   cursor: pointer;
 }
 
 .group-chip.active {
-  border-color: rgb(71 85 105);
-  color: rgb(15 23 42);
+  border-color: light-dark(rgb(71 85 105), #94a3b8);
+  color: light-dark(rgb(15 23 42), #f1f5f9);
   font-weight: 600;
 }
 
 .group-chip-count {
-  color: rgb(100 116 139);
+  color: light-dark(rgb(100 116 139), #94a3b8);
   font-weight: 400;
 }
 
@@ -76,7 +76,7 @@
   width: 18px;
   height: 18px;
   font-size: 18px;
-  color: rgb(180 83 9);
+  color: light-dark(rgb(180 83 9), #f9c094);
 }
 
 /*
@@ -134,7 +134,7 @@
   overflow: hidden;
   font-size: 1rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: light-dark(rgb(15 23 42), #f1f5f9);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -144,11 +144,11 @@
   min-width: 1.5rem;
   padding: 0.1rem 0.45rem;
   border-radius: 9999px;
-  background: rgb(241 245 249);
+  background: light-dark(rgb(241 245 249), #1e293b);
   font-size: 0.75rem;
   font-weight: 600;
   text-align: center;
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), #94a3b8);
 }
 
 .column-select {
@@ -179,7 +179,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   min-height: 2.75rem;
-  border-top: 1px solid rgb(226 232 240);
+  border-top: 1px solid light-dark(rgb(226 232 240), #334155);
 }
 
 .row:first-child {
@@ -275,8 +275,8 @@
     z-index: 20;
     gap: 0.5rem;
     padding: 0.5rem;
-    border-top: 1px solid rgb(226 232 240);
-    background: white;
+    border-top: 1px solid light-dark(rgb(226 232 240), #334155);
+    background: light-dark(white, #0f172a);
     box-shadow: 0 -2px 6px rgb(15 23 42 / 0.08);
   }
 

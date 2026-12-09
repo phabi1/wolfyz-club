@@ -102,6 +102,22 @@
           <context context-type="linenumber">1</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="theme.choose" datatype="html">
+        <source>Theme</source>
+        <target>Thème</target>
+      </trans-unit>
+      <trans-unit id="theme.light" datatype="html">
+        <source>Light</source>
+        <target>Clair</target>
+      </trans-unit>
+      <trans-unit id="theme.dark" datatype="html">
+        <source>Dark</source>
+        <target>Sombre</target>
+      </trans-unit>
+      <trans-unit id="theme.system" datatype="html">
+        <source>System</source>
+        <target>Système</target>
+      </trans-unit>
       <trans-unit id="nav.group.members" datatype="html">
         <source>Members</source>
         <target>Adhérents</target>

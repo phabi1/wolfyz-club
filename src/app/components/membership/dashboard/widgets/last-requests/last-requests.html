@@ -7,8 +7,8 @@
     >
       <div class="flex justify-between items-center">
         <div>
-          <p class="text-sm font-medium text-slate-800">{{ item.firstname }} {{ item.lastname }}</p>
-          <p class="text-sm text-slate-500">{{ item.updated_at | date:'short' }}</p>
+          <p class="text-sm font-medium text-slate-800 dark:text-slate-200">{{ item.firstname }} {{ item.lastname }}</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">{{ item.updated_at | date:'short' }}</p>
         </div>
         <div>
           <app-membership-request-status [status]="item.status"></app-membership-request-status>

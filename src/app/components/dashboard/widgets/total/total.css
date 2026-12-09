@@ -13,10 +13,10 @@
 
 .total-link:hover,
 .total-link:focus-visible {
-  background-color: #f0f9ff;
+  background-color: light-dark(#f0f9ff, #102e41);
 }
 
 .total-link:focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid light-dark(#0284c7, #94d7f9);
   outline-offset: -2px;
 }

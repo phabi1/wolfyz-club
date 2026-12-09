@@ -13,7 +13,7 @@ import { AuthService } from '../../../services/auth.service';
   template: `
     @if (authService.impersonator(); as impersonator) {
       <div
-        class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-900"
+        class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 py-2 text-sm text-amber-900 dark:text-amber-100"
         role="status"
       >
         <span class="flex items-center gap-2">

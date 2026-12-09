@@ -2,7 +2,7 @@
 	box-sizing: border-box;
 	border-radius: 0.5rem;
 	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
-	background: #ffffff;
+	background: light-dark(#ffffff, #0f172a);
 }
 
 .cdk-drag-placeholder {

@@ -14,21 +14,21 @@
 
 <ng-template #contactItemTpl let-contact>
   <header class="mb-3 flex items-start justify-between gap-3">
-    <h4 class="m-0 text-sm font-bold text-slate-900">
+    <h4 class="m-0 text-sm font-bold text-slate-900 dark:text-slate-100">
       {{ fullName(contact.firstname, contact.lastname) | notProvided }}
     </h4>
     <app-ui-badge [label]="'#' + contact.id"></app-ui-badge>
   </header>
   <dl class="grid grid-cols-1 gap-y-3 md:grid-cols-2 md:gap-x-4">
     <div class="md:col-span-2">
-      <dt class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500" i18n="@@membership.subscriptions.contacts.email">Email</dt>
-      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 wrap-break-word">
+      <dt class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400" i18n="@@membership.subscriptions.contacts.email">Email</dt>
+      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100 wrap-break-word">
         {{ contact.email | notProvided }}
       </dd>
     </div>
     <div>
-      <dt class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500" i18n="@@membership.subscriptions.contacts.phone">Phone</dt>
-      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900">
+      <dt class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400" i18n="@@membership.subscriptions.contacts.phone">Phone</dt>
+      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
         {{ contact.phone | notProvided }}
       </dd>
     </div>
