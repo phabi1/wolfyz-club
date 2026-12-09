@@ -1,5 +1,18 @@
-<app-ui-dashboard-widget-card
-  heading="Club Overview"
-  title="Bienvenue sur votre espace club"
-  description="Suivez les campagnes, les inscriptions et les temps forts de la semaine depuis un tableau de bord unique."
-></app-ui-dashboard-widget-card>
+<div class="flex h-full items-center gap-4 px-5 md:px-6">
+  <span class="welcome-icon" aria-hidden="true">
+    <mat-icon>waving_hand</mat-icon>
+  </span>
+  <div class="min-w-0">
+    <h3 class="truncate text-xl font-extrabold tracking-tight text-slate-900">
+      @if (name()) {
+        Bienvenue, {{ name() }}
+      } @else {
+        Bienvenue sur votre espace club
+      }
+    </h3>
+    <p class="truncate text-sm text-slate-600">
+      Suivez les campagnes, les inscriptions et les temps forts de la semaine depuis un tableau de
+      bord unique.
+    </p>
+  </div>
+</div>

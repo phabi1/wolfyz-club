@@ -1,0 +1,22 @@
+<ng-template #widget>
+  <app-ui-dashboard-widget-total-widget
+    [loading]="loading()"
+    [title]="title()"
+    [count]="value()"
+    [icon]="icon()"
+    [color]="color()"
+  ></app-ui-dashboard-widget-total-widget>
+</ng-template>
+
+@let target = link();
+@if (target && 'internal' in target) {
+  <a class="total-link" [routerLink]="target.internal">
+    <ng-container *ngTemplateOutlet="widget"></ng-container>
+  </a>
+} @else if (target && 'external' in target) {
+  <a class="total-link" [href]="target.external" target="_blank" rel="noopener noreferrer">
+    <ng-container *ngTemplateOutlet="widget"></ng-container>
+  </a>
+} @else {
+  <ng-container *ngTemplateOutlet="widget"></ng-container>
+}

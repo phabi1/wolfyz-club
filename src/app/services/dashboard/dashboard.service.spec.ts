@@ -11,9 +11,11 @@ describe('DashboardService', () => {
 
   const layout: DashboardLayout = {
     name: 'home',
-    widgets: [{ id: '1', type: 'welcome', x: 0, y: 0, cols: 2, rows: 2, settings: {} }],
+    widgets: [
+      { id: '1', preset: 'welcome', type: 'welcome', x: 0, y: 0, cols: 2, rows: 2, settings: {} },
+    ],
     customized: false,
-    catalog: [{ type: 'welcome', cols: 2, rows: 2, settings: {} }],
+    catalog: [{ preset: 'welcome', type: 'welcome', cols: 2, rows: 2, settings: {} }],
   };
 
   beforeEach(() => {
@@ -30,16 +32,26 @@ describe('DashboardService', () => {
     expect(await result).toEqual(layout);
   });
 
-  it('saves only the stored fields of the widgets', async () => {
+  it('saves only the stored fields of the widgets: the preset, not its type', async () => {
     const result = firstValueFrom(
       service.saveMine('home', [
-        { id: '1', type: 'welcome', x: 2, y: 1, cols: 2, rows: 2, settings: {}, dragEnabled: true },
+        {
+          id: '1',
+          preset: 'welcome',
+          type: 'welcome',
+          x: 2,
+          y: 1,
+          cols: 2,
+          rows: 2,
+          settings: { a: 1 },
+          dragEnabled: true,
+        },
       ]),
     );
     const request = http.expectOne('http://api.test/dashboards/home/me');
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual({
-      widgets: [{ id: '1', type: 'welcome', x: 2, y: 1, cols: 2, rows: 2, settings: {} }],
+      widgets: [{ id: '1', preset: 'welcome', x: 2, y: 1, cols: 2, rows: 2, settings: { a: 1 } }],
     });
     request.flush({ ...layout, customized: true });
     expect((await result).customized).toBe(true);
@@ -51,6 +63,16 @@ describe('DashboardService', () => {
     expect(request.request.method).toBe('DELETE');
     request.flush(layout);
     await result;
+  });
+
+  it('reads a source with the parameters of the page', async () => {
+    const result = firstValueFrom(
+      service.source<{ value: number }>('total-lessons', { campaign_id: 3 }),
+    );
+    http
+      .expectOne('http://api.test/dashboards/sources/total-lessons?campaign_id=3')
+      .flush({ data: { value: 12 } });
+    expect((await result).data.value).toBe(12);
   });
 
   it('reads and saves the default layout', async () => {

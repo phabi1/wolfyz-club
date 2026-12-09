@@ -1,0 +1,26 @@
+<ng-template #content let-external="external">
+  <span class="cta-icon" aria-hidden="true">
+    <mat-icon>{{ icon() }}</mat-icon>
+  </span>
+  <span class="min-w-0 flex-1 truncate text-lg font-bold text-slate-900 md:text-xl">{{
+    label()
+  }}</span>
+  <mat-icon class="cta-arrow" aria-hidden="true">{{
+    external ? 'open_in_new' : 'chevron_right'
+  }}</mat-icon>
+</ng-template>
+
+@let target = link();
+@if (target && 'internal' in target) {
+  <a class="cta" [routerLink]="target.internal">
+    <ng-container *ngTemplateOutlet="content"></ng-container>
+  </a>
+} @else if (target && 'external' in target) {
+  <a class="cta" [href]="target.external" target="_blank" rel="noopener noreferrer">
+    <ng-container *ngTemplateOutlet="content; context: { external: true }"></ng-container>
+  </a>
+} @else {
+  <div class="cta disabled">
+    <ng-container *ngTemplateOutlet="content"></ng-container>
+  </div>
+}

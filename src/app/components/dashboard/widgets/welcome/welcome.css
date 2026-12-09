@@ -1,4 +1,16 @@
 :host {
-	display: block;
-	height: 100%;
+  display: block;
+  height: 100%;
+}
+
+.welcome-icon {
+  display: grid;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.9rem;
+  color: #b45309;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #fde68a;
 }

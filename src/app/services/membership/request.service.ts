@@ -82,12 +82,6 @@ export class RequestService {
     );
   }
 
-  public countByStatus(campaignId: number): Observable<{ [status: string]: number }> {
-    return this.httpClient.get<{ [status: string]: number }>(
-      `${this.endpoint}/membership/campaigns/${campaignId}/requests/status/count`,
-    );
-  }
-
   public history(campaignId: number, id: number): Observable<any[]> {
     return this.httpClient
       .get<{ items: any[] }>(

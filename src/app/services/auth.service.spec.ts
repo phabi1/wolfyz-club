@@ -35,6 +35,14 @@ describe('AuthService impersonation', () => {
     expect(service.displayName()).toBe('Jane Doe');
   });
 
+  it('gives the first name, else the display name', () => {
+    expect(service.firstName()).toBe('Jane Doe');
+
+    claims = { ...claims, given_name: 'Jane' };
+    oauth.events.next({ type: 'token_received' });
+    expect(service.firstName()).toBe('Jane');
+  });
+
   it('reads the impersonator claim', () => {
     claims = { ...claims, impersonator: { id: 'admin-1', username: 'admin@example.com' } };
     oauth.events.next({ type: 'token_received' });

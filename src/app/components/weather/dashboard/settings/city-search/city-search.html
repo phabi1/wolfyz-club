@@ -1,0 +1,38 @@
+<mat-form-field class="w-full">
+  <mat-label>{{ props.label }}</mat-label>
+  <mat-icon matIconPrefix>search</mat-icon>
+  <input
+    matInput
+    class="city-search"
+    [formControl]="query"
+    [matAutocomplete]="places"
+    autocomplete="off"
+  />
+  <mat-hint i18n="@@dashboard.settings.citySearch.hint">
+    Fills in the place and its coordinates.
+  </mat-hint>
+  <mat-autocomplete
+    #places="matAutocomplete"
+    [displayWith]="displayNothing"
+    (optionSelected)="choose($event.option.value)"
+  >
+    @if (search(); as search) {
+      @for (place of search.places; track $index) {
+        <mat-option [value]="place">
+          <span>{{ place.name }}</span>
+          <small class="text-gray-500"> {{ describe(place) }}</small>
+        </mat-option>
+      } @empty {
+        <mat-option disabled>
+          @if (search.failed) {
+            <ng-container i18n="@@dashboard.settings.citySearch.unavailable"
+              >Search unavailable, try again later.</ng-container
+            >
+          } @else {
+            <ng-container i18n="@@dashboard.settings.citySearch.none">No place found.</ng-container>
+          }
+        </mat-option>
+      }
+    }
+  </mat-autocomplete>
+</mat-form-field>

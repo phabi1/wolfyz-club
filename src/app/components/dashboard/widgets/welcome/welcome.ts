@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
-import { Card } from "../../../ui/dashboard/widgets/card/card";
+import { Component, inject } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '../../../../services/auth.service';
 
+/** Greets the signed-in user by their first name (one row of the grid). */
 @Component({
   selector: 'app-dashboard-widget-welcome',
-  imports: [Card],
+  imports: [MatIconModule],
   templateUrl: './welcome.html',
   styleUrls: ['./welcome.css'],
 })
-export class Welcome {}
+export class Welcome {
+  readonly name = inject(AuthService).firstName;
+}

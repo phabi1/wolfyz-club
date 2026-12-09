@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -10,7 +11,14 @@ import { AuthService } from '../../../services/auth.service';
 import { DashboardLayout, DashboardService } from '../../../services/dashboard/dashboard.service';
 import { ConfirmDialogService } from '../../../services/ui/confirm-dialog.service';
 import { Dashboard } from '../../ui/dashboard/dashboard';
-import type { Widget, WidgetType } from '../../ui/dashboard/widget';
+import type { Widget, WidgetPreset } from '../../ui/dashboard/widget';
+import { DASHBOARD_WIDGET_SETTINGS } from '../../ui/dashboard/widget-registry';
+import { AddWidgetDialog, AddWidgetDialogData } from '../add-widget-dialog/add-widget-dialog';
+import {
+  WidgetSettingsDialog,
+  WidgetSettingsDialogData,
+} from '../widget-settings-dialog/widget-settings-dialog';
+import { configurableFields } from '../widgets/widget-settings';
 
 /** view: the dashboard of the user; mine: customizing it; default: editing the default layout */
 type Mode = 'view' | 'mine' | 'default';
@@ -19,8 +27,10 @@ type Mode = 'view' | 'mine' | 'default';
  * Dashboard served by the API: the layout of the user (or the default one),
  * which they can customize (move, resize, add, remove widgets) or reset.
  * The users with the dashboard.edit permission also edit the default layout.
- * The page provides the widget components (provideDashboardWidgets) and their
- * labels.
+ * The widgets are added from presets (a type with its settings, served by the
+ * API). The page provides the widget components by type
+ * (provideDashboardWidgets) and the labels of the presets (add dialog); the
+ * widgets read their title and subtitle from the settings of their preset.
  */
 @Component({
   selector: 'app-editable-dashboard',
@@ -33,16 +43,24 @@ export class EditableDashboard {
   private readonly authService = inject(AuthService);
   private readonly confirmDialogService = inject(ConfirmDialogService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly dialog = inject(MatDialog);
+  private readonly settingsForms = inject(DASHBOARD_WIDGET_SETTINGS);
+
+  /**
+   * A widget is configurable when its preset lets the user change some
+   * settings and the form of its type has fields for them
+   */
+  readonly configurable = (widget: Widget): boolean => this.settingsFields(widget).length > 0;
 
   /** Name of the dashboard in the API */
   readonly name = input.required<string>();
-  /** Labels of the widget types, by type */
+  /** Labels of the presets, by preset (add dialog) */
   readonly labels = input<Record<string, string>>({});
 
   readonly layout = signal<DashboardLayout | null>(null);
   readonly mode = signal<Mode>('view');
   readonly draft = signal<Widget[]>([]);
-  readonly catalog = signal<WidgetType[]>([]);
+  readonly catalog = signal<WidgetPreset[]>([]);
   readonly loading = signal(true);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
@@ -60,8 +78,8 @@ export class EditableDashboard {
     });
   }
 
-  label(type: string): string {
-    return this.labels()[type] ?? type;
+  label(preset: string): string {
+    return this.labels()[preset] ?? preset;
   }
 
   customize(): void {
@@ -78,20 +96,70 @@ export class EditableDashboard {
     );
   }
 
-  add(type: WidgetType): void {
+  /** Chooses a preset in a dialog and adds its widget */
+  async openAddDialog(): Promise<void> {
+    const preset = await firstValueFrom(
+      this.dialog
+        .open<AddWidgetDialog, AddWidgetDialogData, WidgetPreset>(AddWidgetDialog, {
+          data: { presets: this.catalog().map((preset) => ({ preset, label: this.label(preset.preset) })) },
+          width: '720px',
+          maxWidth: '95vw',
+        })
+        .afterClosed(),
+    );
+    if (preset) {
+      this.add(preset);
+    }
+  }
+
+  add(preset: WidgetPreset): void {
     const bottom = Math.max(0, ...this.draft().map((widget) => (widget.y ?? 0) + (widget.rows ?? 1)));
     this.draft.update((widgets) => [
       ...widgets,
       {
         id: crypto.randomUUID(),
-        type: type.type,
+        preset: preset.preset,
+        type: preset.type,
         x: 0,
         y: bottom,
-        cols: type.cols,
-        rows: type.rows,
-        settings: structuredClone(type.settings ?? {}),
+        cols: preset.cols,
+        rows: preset.rows,
+        settings: structuredClone(preset.settings ?? {}),
+        configurable: preset.configurable ?? [],
       },
     ]);
+  }
+
+  /** Edits the settings of a widget in a dialog (saved with the dashboard) */
+  async configure(widget: Widget): Promise<void> {
+    const fields = this.settingsFields(widget);
+    if (!fields.length) {
+      return;
+    }
+    const settings = await firstValueFrom(
+      this.dialog
+        .open<WidgetSettingsDialog, WidgetSettingsDialogData, Record<string, any>>(WidgetSettingsDialog, {
+          data: { title: this.label(widget.preset), fields, settings: widget.settings ?? {} },
+          width: '560px',
+          maxWidth: '95vw',
+        })
+        .afterClosed(),
+    );
+    if (!settings) {
+      return;
+    }
+    // Gridster keeps the widget object: changed in place, then a new list
+    widget.settings = { ...widget.settings, ...settings };
+    this.draft.update((widgets) => [...widgets]);
+  }
+
+  /** The fields of the settings form of a widget its preset lets the user change */
+  private settingsFields(widget: Widget) {
+    const configurable = widget.configurable ?? [];
+    if (!configurable.length || !Object.hasOwn(this.settingsForms, widget.type)) {
+      return [];
+    }
+    return configurableFields(this.settingsForms[widget.type](), configurable);
   }
 
   remove(widget: Widget): void {

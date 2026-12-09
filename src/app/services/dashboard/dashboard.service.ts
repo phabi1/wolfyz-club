@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import type { Widget, WidgetType } from '../../components/ui/dashboard/widget';
+import type { Widget, WidgetPreset } from '../../components/ui/dashboard/widget';
 import { ConfigService } from '../config.service';
 
 /** A dashboard as the API serves it. */
@@ -10,8 +10,8 @@ export interface DashboardLayout {
   widgets: Widget[];
   /** True when the user customized the default layout */
   customized: boolean;
-  /** Widget types the user can add */
-  catalog: WidgetType[];
+  /** Presets the user can add */
+  catalog: WidgetPreset[];
 }
 
 /**
@@ -51,13 +51,21 @@ export class DashboardService {
       widgets: widgets.map(toPayload),
     });
   }
+
+  /** Data of a widget, read from the source of its preset */
+  source<T>(name: string, params: Record<string, string | number> = {}): Observable<{ data: T }> {
+    return this.httpClient.get<{ data: T }>(`${this.endpoint}/sources/${name}`, { params });
+  }
 }
 
-/** Only the fields the API stores (gridster adds its own to the items). */
+/**
+ * Only the fields the API stores (gridster adds its own to the items); the
+ * type comes from the preset.
+ */
 function toPayload(widget: Widget) {
   return {
     id: widget.id,
-    type: widget.type,
+    preset: widget.preset,
     x: widget.x,
     y: widget.y,
     cols: widget.cols,

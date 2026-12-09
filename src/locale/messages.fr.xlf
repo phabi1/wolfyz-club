@@ -3167,6 +3167,14 @@
         <source>Add a widget</source>
         <target>Ajouter un widget</target>
       </trans-unit>
+      <trans-unit id="dashboard.addWidget.search" datatype="html">
+        <source>Search</source>
+        <target>Rechercher</target>
+      </trans-unit>
+      <trans-unit id="dashboard.addWidget.empty" datatype="html">
+        <source>No widget found.</source>
+        <target>Aucun widget trouvé.</target>
+      </trans-unit>
       <trans-unit id="dashboard.customize" datatype="html">
         <source>Customize</source>
         <target>Personnaliser</target>
@@ -3203,6 +3211,110 @@
         <source>Dashboard actions</source>
         <target>Actions du tableau de bord</target>
       </trans-unit>
+      <trans-unit id="ui.dashboard.configureWidget" datatype="html">
+        <source>Widget settings</source>
+        <target>Réglages du widget</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.dialogTitle" datatype="html">
+        <source>Settings: <x id="INTERPOLATION" equiv-text="{{ data.title }}"/></source>
+        <target>Réglages : <x id="INTERPOLATION" equiv-text="{{ data.title }}"/></target>
+      </trans-unit>
+      <trans-unit id="common.button.apply" datatype="html">
+        <source>Apply</source>
+        <target>Appliquer</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.color.blue" datatype="html">
+        <source>Blue</source>
+        <target>Bleu</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.color.sky" datatype="html">
+        <source>Sky blue</source>
+        <target>Bleu ciel</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.color.green" datatype="html">
+        <source>Green</source>
+        <target>Vert</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.color.amber" datatype="html">
+        <source>Amber</source>
+        <target>Ambre</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.color.red" datatype="html">
+        <source>Red</source>
+        <target>Rouge</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.color.violet" datatype="html">
+        <source>Violet</source>
+        <target>Violet</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.color.slate" datatype="html">
+        <source>Grey</source>
+        <target>Gris</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.icon" datatype="html">
+        <source>Icon</source>
+        <target>Icône</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.icon.description" datatype="html">
+        <source>Name of a Material Icons icon, e.g. groups, school, event.</source>
+        <target>Nom d'une icône Material Icons, par exemple groups, school, event.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.url" datatype="html">
+        <source>Link</source>
+        <target>Lien</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.url.description" datatype="html">
+        <source>A page of the club (/membership/campaign/{campaign_id}/requests) or an https:// address.</source>
+        <target>Une page du club (/membership/campaign/{campaign_id}/requests) ou une adresse https://.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.url.invalid" datatype="html">
+        <source>Starts with / or https://.</source>
+        <target>Commence par / ou https://.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.title" datatype="html">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.color" datatype="html">
+        <source>Color</source>
+        <target>Couleur</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.label" datatype="html">
+        <source>Label</source>
+        <target>Libellé</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.location" datatype="html">
+        <source>Place</source>
+        <target>Lieu</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.location.description" datatype="html">
+        <source>Name shown, e.g. the city or the gym.</source>
+        <target>Nom affiché, par exemple la ville ou le gymnase.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.citySearch" datatype="html">
+        <source>Search a city</source>
+        <target>Rechercher une ville</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.citySearch.hint" datatype="html">
+        <source> Fills in the place and its coordinates. </source>
+        <target> Remplit le lieu et ses coordonnées. </target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.citySearch.unavailable" datatype="html">
+        <source>Search unavailable, try again later.</source>
+        <target>Recherche indisponible, réessayez plus tard.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.citySearch.none" datatype="html">
+        <source>No place found.</source>
+        <target>Aucun lieu trouvé.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.latitude" datatype="html">
+        <source>Latitude</source>
+        <target>Latitude</target>
+      </trans-unit>
+      <trans-unit id="dashboard.settings.longitude" datatype="html">
+        <source>Longitude</source>
+        <target>Longitude</target>
+      </trans-unit>
       <trans-unit id="ui.dashboard.removeWidget" datatype="html">
         <source>Remove the widget</source>
         <target>Retirer le widget</target>
@@ -3215,6 +3327,10 @@
         <source>Welcome</source>
         <target>Bienvenue</target>
       </trans-unit>
+      <trans-unit id="dashboard.widget.weather" datatype="html">
+        <source>Weather</source>
+        <target>Météo</target>
+      </trans-unit>
       <trans-unit id="dashboard.widget.bankAmount" datatype="html">
         <source>Bank amount</source>
         <target>Montant bancaire</target>
@@ -3223,9 +3339,41 @@
         <source>Total requests</source>
         <target>Total des demandes</target>
       </trans-unit>
-      <trans-unit id="membership.campaign.dashboard.widget.totalRequestStatus" datatype="html">
-        <source>Requests by status</source>
-        <target>Demandes par statut</target>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequestsPending" datatype="html">
+        <source>Pending requests</source>
+        <target>Demandes en attente</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequestsApproved" datatype="html">
+        <source>Approved requests</source>
+        <target>Demandes approuvées</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequestsRejected" datatype="html">
+        <source>Rejected requests</source>
+        <target>Demandes refusées</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequestsPaid" datatype="html">
+        <source>Paid requests</source>
+        <target>Demandes payées</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.totalRequestsCancelled" datatype="html">
+        <source>Cancelled requests</source>
+        <target>Demandes annulées</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.ctaRequests" datatype="html">
+        <source>Link: requests</source>
+        <target>Lien : demandes</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.ctaSubscriptions" datatype="html">
+        <source>Link: members</source>
+        <target>Lien : adhérents</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.ctaAttendance" datatype="html">
+        <source>Link: attendance</source>
+        <target>Lien : présences</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.dashboard.widget.ctaWebsite" datatype="html">
+        <source>Link: club website</source>
+        <target>Lien : site du club</target>
       </trans-unit>
       <trans-unit id="membership.campaign.dashboard.widget.latestRequests" datatype="html">
         <source>Latest requests</source>

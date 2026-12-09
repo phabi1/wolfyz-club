@@ -1,13 +1,41 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 0.9rem;
+  color: var(--total-fg);
+  background: var(--total-bg);
+  border: 1px solid var(--total-border);
+}
+
 .metric-badge {
-	min-width: 4.5rem;
-	height: 4.5rem;
-	display: grid;
-	place-items: center;
-	border-radius: 0.9rem;
-	font-size: 1.7rem;
-	font-weight: 800;
-	letter-spacing: -0.02em;
-	color: #0369a1;
-	background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
-	border: 1px solid #bae6fd;
+  min-width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.icon-badge {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.icon-badge mat-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 1.9rem;
+}
+
+.count {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--total-fg);
 }

@@ -7,6 +7,20 @@
       ></app-ui-dashboard-widget-outlet>
       @if (editable()) {
         <div class="edit-overlay">
+          @if (configurable()(item)) {
+            <button
+              mat-icon-button
+              type="button"
+              class="configure"
+              (mousedown)="$event.stopPropagation()"
+              (touchstart)="$event.stopPropagation()"
+              (click)="configure.emit(item)"
+              aria-label="Widget settings"
+              i18n-aria-label="@@ui.dashboard.configureWidget"
+            >
+              <mat-icon>tune</mat-icon>
+            </button>
+          }
           <button
             mat-icon-button
             type="button"

@@ -18,13 +18,43 @@ describe('EditableDashboard', () => {
   const layout = (customized = false): DashboardLayout => ({
     name: 'home',
     widgets: [
-      { id: '1', type: 'welcome', x: 0, y: 0, cols: 2, rows: 2, settings: {} },
-      { id: '2', type: 'bank-amount', x: 2, y: 0, cols: 1, rows: 3, settings: {} },
+      { id: '1', preset: 'welcome', type: 'welcome', x: 0, y: 0, cols: 2, rows: 2, settings: {} },
+      {
+        id: '2',
+        preset: 'bank-amount',
+        type: 'bank-amount',
+        x: 2,
+        y: 0,
+        cols: 1,
+        rows: 3,
+        settings: {},
+      },
     ],
     customized,
     catalog: [
-      { type: 'welcome', cols: 2, rows: 2, settings: {} },
-      { type: 'bank-amount', cols: 1, rows: 2, settings: { currency: 'EUR' } },
+      { preset: 'welcome', type: 'welcome', cols: 2, rows: 2, settings: {} },
+      {
+        preset: 'bank-amount',
+        type: 'bank-amount',
+        cols: 1,
+        rows: 2,
+        settings: { currency: 'EUR' },
+      },
+      {
+        preset: 'total-lessons',
+        type: 'total',
+        cols: 2,
+        rows: 1,
+        settings: { source: 'total-lessons', title: 'Cours', color: 'violet' },
+        configurable: ['title'],
+      },
+      {
+        preset: 'total-locked',
+        type: 'total',
+        cols: 2,
+        rows: 1,
+        settings: { source: 'total-lessons' },
+      },
     ],
   });
 
@@ -32,7 +62,10 @@ describe('EditableDashboard', () => {
     fixture = TestBed.createComponent(EditableDashboard);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('name', 'home');
-    fixture.componentRef.setInput('labels', { welcome: 'Bienvenue' });
+    fixture.componentRef.setInput('labels', {
+      welcome: 'Bienvenue',
+      'total-lessons': 'Total des cours',
+    });
     fixture.detectChanges();
     http.expectOne('http://api.test/dashboards/home').flush(initial);
     await fixture.whenStable();
@@ -64,9 +97,9 @@ describe('EditableDashboard', () => {
     (fixture.nativeElement.querySelector('.dashboard-fab') as HTMLButtonElement).click();
     fixture.detectChanges();
     await fixture.whenStable();
-    return Array.from(document.querySelectorAll('.mat-mdc-menu-panel [mat-menu-item]') as NodeListOf<HTMLElement>).map(
-      (item) => item.textContent!.trim(),
-    );
+    return Array.from(
+      document.querySelectorAll('.mat-mdc-menu-panel [mat-menu-item]') as NodeListOf<HTMLElement>,
+    ).map((item) => item.textContent!.trim());
   }
 
   it('shows the dashboard of the user', async () => {
@@ -92,13 +125,106 @@ describe('EditableDashboard', () => {
     component.add(component.catalog()[1]);
     const added = component.draft()[2];
     expect(added).toEqual(
-      expect.objectContaining({ type: 'bank-amount', x: 0, y: 3, cols: 1, rows: 2, settings: { currency: 'EUR' } }),
+      expect.objectContaining({
+        preset: 'bank-amount',
+        type: 'bank-amount',
+        x: 0,
+        y: 3,
+        cols: 1,
+        rows: 2,
+        settings: { currency: 'EUR' },
+      }),
     );
     expect(added.id).toBeTruthy();
 
     component.remove(component.draft()[0]);
     expect(component.draft().map((widget) => widget.type)).toEqual(['bank-amount', 'bank-amount']);
     // The layout shown outside of the edit mode is untouched
+    expect(component.layout()!.widgets).toHaveLength(2);
+  });
+
+  it('adds the preset chosen in the dialog, with their labels', async () => {
+    await create();
+    component.customize();
+    fixture.detectChanges();
+    (fixture.nativeElement.querySelector('.toolbar .add') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const presets = Array.from(
+      document.querySelectorAll('mat-dialog-container .preset'),
+    ) as HTMLButtonElement[];
+    expect(presets.map((item) => item.textContent!.trim())).toEqual([
+      'widgetsBienvenue',
+      'widgetsbank-amount',
+      'widgetsTotal des cours',
+      'widgetstotal-locked',
+    ]);
+
+    presets[2].click();
+    // Added once the dialog is closed
+    await vi.waitFor(() => expect(component.draft()).toHaveLength(3));
+    expect(component.draft()[2]).toEqual(
+      expect.objectContaining({
+        preset: 'total-lessons',
+        type: 'total',
+        settings: { source: 'total-lessons', title: 'Cours', color: 'violet' },
+        configurable: ['title'],
+      }),
+    );
+  });
+
+  it('adds nothing when the dialog is cancelled', async () => {
+    await create();
+    component.customize();
+    const adding = component.openAddDialog();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    (
+      document.querySelector('mat-dialog-container [mat-dialog-close]') as HTMLButtonElement
+    ).click();
+    await adding;
+    expect(component.draft()).toHaveLength(2);
+  });
+
+  it('edits the settings of a widget, saved with the dashboard', async () => {
+    await create();
+    component.customize();
+    fixture.detectChanges();
+    // Configurable: the settings its preset lists and its type has a form for
+    expect(fixture.nativeElement.querySelectorAll('.edit-overlay .configure')).toHaveLength(0);
+
+    component.add(component.catalog()[2]);
+    component.add(component.catalog()[3]);
+    fixture.detectChanges();
+    expect(component.draft().map(component.configurable)).toEqual([false, false, true, false]);
+    expect(fixture.nativeElement.querySelectorAll('.edit-overlay .configure')).toHaveLength(1);
+    // The totals read their source
+    await vi.waitFor(() =>
+      expect(
+        http.match(() => true).map((request) => request.flush({ data: { value: 3 } })),
+      ).toHaveLength(2),
+    );
+
+    const total = component.draft()[2];
+    const configuring = component.configure(total);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const title = document.querySelector(
+      'mat-dialog-container input[id*="_title_"]',
+    ) as HTMLInputElement;
+    // The configurable settings only
+    expect(document.querySelector('mat-dialog-container [id*="_color_"]')).toBeNull();
+    title.value = 'Les cours';
+    title.dispatchEvent(new Event('input'));
+    (
+      document.querySelector('mat-dialog-container button[type="submit"]') as HTMLButtonElement
+    ).click();
+    await configuring;
+
+    expect(component.draft()[2].settings).toEqual(
+      expect.objectContaining({ source: 'total-lessons', title: 'Les cours', color: 'violet' }),
+    );
+    // The layout outside of the edit mode is untouched until saved
     expect(component.layout()!.widgets).toHaveLength(2);
   });
 
@@ -182,7 +308,10 @@ describe('EditableDashboard', () => {
     const saved = component.save();
     http
       .expectOne('http://api.test/dashboards/home/me')
-      .flush({ error: 'invalid_widgets', message: 'Widget 0: outside of the grid.' }, { status: 400, statusText: 'Bad Request' });
+      .flush(
+        { error: 'invalid_widgets', message: 'Widget 0: outside of the grid.' },
+        { status: 400, statusText: 'Bad Request' },
+      );
     await saved;
     expect(component.error()).toBe('Widget 0: outside of the grid.');
     expect(component.mode()).toBe('mine');

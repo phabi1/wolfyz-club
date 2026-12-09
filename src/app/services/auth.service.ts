@@ -44,6 +44,12 @@ export class AuthService {
     return typeof name === 'string' ? name : '';
   });
 
+  /** First name of the signed-in user (given_name), else displayName. */
+  readonly firstName = computed(() => {
+    const givenName = this.claims()?.['given_name'];
+    return typeof givenName === 'string' && givenName.trim() ? givenName.trim() : this.displayName();
+  });
+
   constructor() {
     // The ID token, and so the roles, is renewed with every token refresh.
     this.oauthService.events.subscribe(() => this.refreshClaims());

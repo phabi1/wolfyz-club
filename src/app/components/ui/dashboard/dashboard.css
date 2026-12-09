@@ -58,10 +58,15 @@
 	background: color-mix(in srgb, var(--mat-sys-surface, #fff) 30%, transparent);
 }
 
-.edit-overlay .remove {
+.edit-overlay .remove,
+.edit-overlay .configure {
 	position: absolute;
 	top: 0.25rem;
 	right: 0.25rem;
 	cursor: pointer;
 	background: var(--mat-sys-surface, #fff);
+}
+
+.edit-overlay .configure {
+	right: 3rem;
 }

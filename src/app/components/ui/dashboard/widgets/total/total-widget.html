@@ -6,9 +6,26 @@
       <app-ui-ghosting-line class="w-32 h-4 mb-2"></app-ui-ghosting-line>
     </div>
   </div>
+} @else if (icon()) {
+  <div class="flex h-full items-center gap-4 p-5 md:p-6">
+    <div class="badge icon-badge" aria-hidden="true">
+      <mat-icon>{{ icon() }}</mat-icon>
+    </div>
+    <div class="min-w-0">
+      <div class="truncate text-sm font-semibold text-slate-600">{{ title() }}</div>
+      <div class="flex items-baseline gap-2">
+        <span class="count">{{ count() }}</span>
+        @if (subtitle()) {
+          <span class="truncate text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{{
+            subtitle()
+          }}</span>
+        }
+      </div>
+    </div>
+  </div>
 } @else {
   <div class="flex h-full items-center gap-4 p-5 md:p-6">
-    <div class="metric-badge" aria-hidden="true">
+    <div class="badge metric-badge" aria-hidden="true">
       {{ count() }}
     </div>
     <div class="min-w-0">

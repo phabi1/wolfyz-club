@@ -36,10 +36,13 @@ const BASE_OPTIONS: GridsterConfig = {
 export class Dashboard {
   widgets = input.required<Widget[]>();
   editable = input(false);
+  /** Whether a widget has settings to edit (a settings button when editable) */
+  configurable = input<(widget: Widget) => boolean>(() => false);
 
   /** A widget was moved or resized */
   readonly changed = output<void>();
   readonly remove = output<Widget>();
+  readonly configure = output<Widget>();
 
   readonly options = computed<GridsterConfig>(() => {
     const editable = this.editable();

@@ -7,15 +7,10 @@
         <ng-container i18n="@@dashboard.editingMine">Customizing your dashboard</ng-container>
       }
     </span>
-    <button mat-button type="button" [matMenuTriggerFor]="addMenu" [disabled]="saving() || !catalog().length">
+    <button mat-button type="button" class="add" (click)="openAddDialog()" [disabled]="saving() || !catalog().length">
       <mat-icon>add</mat-icon>
       <ng-container i18n="@@dashboard.addWidget">Add a widget</ng-container>
     </button>
-    <mat-menu #addMenu="matMenu">
-      @for (type of catalog(); track type.type) {
-        <button mat-menu-item type="button" (click)="add(type)">{{ label(type.type) }}</button>
-      }
-    </mat-menu>
     <button mat-button type="button" (click)="cancel()" [disabled]="saving()" i18n="@@common.button.cancel">Cancel</button>
     <button mat-flat-button type="button" (click)="save()" [disabled]="saving()" i18n="@@common.button.save">Save</button>
   </div>
@@ -30,7 +25,9 @@
     class="grid-area"
     [widgets]="widgets()"
     [editable]="editing()"
+    [configurable]="configurable"
     (remove)="remove($event)"
+    (configure)="configure($event)"
   ></app-ui-dashboard>
 }
 
