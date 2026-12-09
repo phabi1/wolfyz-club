@@ -8,11 +8,11 @@
   @for (item of items(); track $index) {
     <div>
       <dt
-        class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-slate-400"
+        class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-(--mat-sys-on-surface-variant)"
       >
         {{ item.label() }}
       </dt>
-      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-slate-100">
+      <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-(--mat-sys-on-surface)">
         <ng-container *ngTemplateOutlet="item.templateRef"></ng-container>
       </dd>
     </div>

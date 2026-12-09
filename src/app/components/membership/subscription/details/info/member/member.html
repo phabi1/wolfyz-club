@@ -18,11 +18,11 @@
         <div>
           <h3
             id="subscription-member-title"
-            class="m-0 text-base font-bold tracking-[0.01em] text-slate-900 dark:text-slate-100"
+            class="m-0 text-base font-bold tracking-[0.01em] text-slate-900 dark:text-(--mat-sys-on-surface)"
           >
             <span i18n="@@membership.subscriptions.member.title">Member</span>
           </h3>
-          <p class="m-0 text-sm text-slate-600 dark:text-slate-400" i18n="@@membership.subscriptions.member.subtitle">
+          <p class="m-0 text-sm text-slate-600 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.subscriptions.member.subtitle">
             Subscription holder information
           </p>
         </div>
@@ -92,7 +92,7 @@
   </div>
 
   <div
-    class="pointer-events-none absolute inset-0 rounded-2xl bg-white/60 dark:bg-slate-900/60 px-6 py-5 backdrop-blur-[1px]"
+    class="pointer-events-none absolute inset-0 rounded-2xl bg-white/60 dark:bg-(--mat-sys-surface-container)/60 px-6 py-5 backdrop-blur-[1px]"
     [class.hidden]="!busy()"
     aria-hidden="true"
   >

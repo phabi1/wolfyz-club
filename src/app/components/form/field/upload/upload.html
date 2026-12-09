@@ -1,6 +1,6 @@
 <div class="mb-2 font-medium">{{ props.label }}</div>
 @if (formControl.value) {
-  <div class="flex justify-between items-center px-3 py-2 mb-4 border border-slate-200 dark:border-slate-700 rounded-sm">
+  <div class="flex justify-between items-center px-3 py-2 mb-4 border border-slate-200 dark:border-(--mat-sys-outline-variant) rounded-sm">
     <div class="flex flex-1 min-w-0 items-center gap-2">
       @switch (filetype()) {
         @case('image') {
@@ -23,7 +23,7 @@
   </div>
 } @else {
   <div
-    class="flex flex-col gap-4 border border-dashed border-gray-300 dark:border-gray-600 p-4 mb-4"
+    class="flex flex-col gap-4 border border-dashed border-gray-300 dark:border-(--mat-sys-outline) p-4 mb-4"
     [ngClass]="{ 'border-blue-500': dragging() }"
     (dragover)="onDragOver($event)"
     (dragenter)="onDragEnter($event)"

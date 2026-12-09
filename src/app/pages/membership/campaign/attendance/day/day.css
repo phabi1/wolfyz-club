@@ -47,12 +47,12 @@
   border-radius: 0.5rem;
   font-size: 1rem;
   font-weight: 700;
-  color: light-dark(rgb(15 23 42), #f1f5f9);
+  color: light-dark(rgb(15 23 42), var(--mat-sys-on-surface));
   cursor: pointer;
 }
 
 .day-label:hover {
-  background: light-dark(rgb(241 245 249), #1e293b);
+  background: light-dark(rgb(241 245 249), var(--mat-sys-surface-container-high));
 }
 
 /* Anchors the datepicker popup, opened by the label */
@@ -90,17 +90,17 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.25rem 0.6rem;
-  border: 1px solid light-dark(rgb(203 213 225), #475569);
+  border: 1px solid light-dark(rgb(203 213 225), var(--mat-sys-outline));
   border-radius: 9999px;
-  background: light-dark(white, #0f172a);
+  background: light-dark(white, var(--mat-sys-surface-container));
   font-size: 0.8rem;
-  color: light-dark(rgb(71 85 105), #94a3b8);
+  color: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
   cursor: pointer;
 }
 
 .lesson-chip.active {
-  border-color: light-dark(rgb(71 85 105), #94a3b8);
-  color: light-dark(rgb(15 23 42), #f1f5f9);
+  border-color: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
+  color: light-dark(rgb(15 23 42), var(--mat-sys-on-surface));
   font-weight: 600;
 }
 

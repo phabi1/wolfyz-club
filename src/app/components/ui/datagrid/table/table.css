@@ -10,12 +10,12 @@
 
 :host ::ng-deep .datagrid-header-row {
 	height: 3rem;
-	background: light-dark(rgb(248 250 252 / 0.8), rgb(23 32 51 / 0.8));
+	background: light-dark(rgb(248 250 252 / 0.8), var(--mat-sys-surface-container-high));
 }
 
 :host ::ng-deep .datagrid-header-cell {
-	border-bottom: 1px solid light-dark(rgb(226 232 240), #334155);
-	color: light-dark(#475569, #94a3b8);
+	border-bottom: 1px solid light-dark(rgb(226 232 240), var(--mat-sys-outline-variant));
+	color: light-dark(#475569, var(--mat-sys-on-surface-variant));
 	font-size: 0.72rem;
 	font-weight: 800;
 	letter-spacing: 0.08em;
@@ -23,8 +23,8 @@
 }
 
 :host ::ng-deep .datagrid-cell {
-	border-bottom: 1px solid light-dark(rgb(226 232 240 / 0.8), rgb(51 65 85 / 0.8));
-	color: light-dark(#0f172a, #f1f5f9);
+	border-bottom: 1px solid light-dark(rgb(226 232 240 / 0.8), var(--mat-sys-outline-variant));
+	color: light-dark(#0f172a, var(--mat-sys-on-surface));
 	font-size: 0.88rem;
 }
 
@@ -34,7 +34,7 @@
 }
 
 :host ::ng-deep .datagrid-row:hover {
-	background: light-dark(rgb(241 245 249 / 0.7), rgb(30 41 59 / 0.7));
+	background: light-dark(rgb(241 245 249 / 0.7), var(--mat-sys-surface-container-highest));
 }
 
 :host ::ng-deep .datagrid-header-actions,

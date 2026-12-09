@@ -58,7 +58,7 @@
   @if (lessonsState().loading) {
     <p i18n="@@common.label.loading">Loading...</p>
   } @else if (!lessons().length) {
-    <p class="paper text-sm text-slate-500 dark:text-slate-400" i18n="@@membership.attendance.noLessonThisDay">
+    <p class="paper text-sm text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.attendance.noLessonThisDay">
       No lesson this day.
     </p>
   } @else {

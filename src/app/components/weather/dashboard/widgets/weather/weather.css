@@ -19,7 +19,7 @@
   font-size: 1.9rem;
   font-weight: 800;
   line-height: 1.1;
-  color: light-dark(#0f172a, #f1f5f9);
+  color: light-dark(#0f172a, var(--mat-sys-on-surface));
 }
 
 .days {
@@ -45,5 +45,5 @@
   gap: 0.5rem;
   margin: auto 0;
   font-size: 0.875rem;
-  color: light-dark(#64748b, #94a3b8);
+  color: light-dark(#64748b, var(--mat-sys-on-surface-variant));
 }

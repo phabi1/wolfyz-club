@@ -1,62 +1,62 @@
 <div class="paper">
-  <h3 class="mb-3 text-[0.98rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.statusHistory.title">Status history</h3>
+  <h3 class="mb-3 text-[0.98rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.statusHistory.title">Status history</h3>
 
   @if (empty()) {
-    <p class="m-0 text-[0.85rem] text-slate-500 dark:text-slate-400" i18n="@@membership.requests.statusHistory.empty">No status changes yet.</p>
+    <p class="m-0 text-[0.85rem] text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.requests.statusHistory.empty">No status changes yet.</p>
   } @else {
     <div class="flex flex-col gap-2.5">
       @for (item of items(); track $index) {
-        <article class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+        <article class="rounded-xl border border-slate-200 dark:border-(--mat-sys-outline-variant) bg-slate-50 dark:bg-(--mat-sys-surface-container-high) p-3">
           @switch (item.status) {
             @case ('pending') {
               <div>
-                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.status.pending">Pending</div>
-                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400" i18n="@@membership.requests.statusHistory.pendingBy">Request created by {{ item.changed_by?.display_name || unknownLabel }}</div>
+                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.status.pending">Pending</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.requests.statusHistory.pendingBy">Request created by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
             @case ('approved') {
               <div>
-                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.status.approved">Approved</div>
-                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400" i18n="@@membership.requests.statusHistory.approvedBy">Request approved by {{ item.changed_by?.display_name || unknownLabel }}</div>
+                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.status.approved">Approved</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.requests.statusHistory.approvedBy">Request approved by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
             @case ('rejected') {
               <div>
-                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.status.rejected">Rejected</div>
-                <div class="mt-1 text-[0.82rem] text-slate-700 dark:text-slate-300">
+                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.status.rejected">Rejected</div>
+                <div class="mt-1 text-[0.82rem] text-slate-700 dark:text-(--mat-sys-on-surface-variant)">
                   {{ item.reason || item.params?.reason || noReasonLabel }}
                 </div>
-                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400" i18n="@@membership.requests.statusHistory.rejectedBy">Request rejected by {{ item.changed_by?.display_name || unknownLabel }}</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.requests.statusHistory.rejectedBy">Request rejected by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
             @case ('cancelled') {
               <div>
-                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.status.canceled">Canceled</div>
-                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400" i18n="@@membership.requests.statusHistory.canceledBy">Request canceled by {{ item.changed_by?.display_name || unknownLabel }}</div>
+                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.status.canceled">Canceled</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.requests.statusHistory.canceledBy">Request canceled by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
             @case ('paid') {
               <div>
-                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.status.paid">Paid</div>
-                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400" i18n="@@membership.requests.statusHistory.paidBy">Request marked as paid by {{ item.changed_by?.display_name || unknownLabel }}</div>
+                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.status.paid">Paid</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.requests.statusHistory.paidBy">Request marked as paid by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
             @case ('payment_resent') {
               <div>
-                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.statusHistory.paymentResent">Payment link sent again</div>
-                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400" i18n="@@membership.requests.statusHistory.paymentResentBy">Payment link sent again by {{ item.changed_by?.display_name || unknownLabel }}</div>
+                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.statusHistory.paymentResent">Payment link sent again</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.requests.statusHistory.paymentResentBy">Payment link sent again by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
             @case ('archived') {
               <div>
-                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.status.archived">Archived</div>
-                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400" i18n="@@membership.requests.statusHistory.archivedBy">Request archived by {{ item.changed_by?.display_name || unknownLabel }}</div>
+                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.status.archived">Archived</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.requests.statusHistory.archivedBy">Request archived by {{ item.changed_by?.display_name || unknownLabel }}</div>
               </div>
             }
             @default {
               <div>
-                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-slate-100" i18n="@@membership.requests.statusHistory.unknownAction">Unknown action</div>
-                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ item.status || notSpecifiedLabel }}</div>
+                <div class="text-[0.9rem] font-bold text-slate-900 dark:text-(--mat-sys-on-surface)" i18n="@@membership.requests.statusHistory.unknownAction">Unknown action</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-(--mat-sys-on-surface-variant)">{{ item.status || notSpecifiedLabel }}</div>
               </div>
             }
           }

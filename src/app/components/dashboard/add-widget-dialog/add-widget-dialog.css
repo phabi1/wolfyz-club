@@ -13,9 +13,9 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  border: 1px solid light-dark(#e2e8f0, #334155);
+  border: 1px solid light-dark(#e2e8f0, var(--mat-sys-outline-variant));
   border-radius: 0.75rem;
-  background: light-dark(#fff, #0f172a);
+  background: light-dark(#fff, var(--mat-sys-surface-container));
   text-align: left;
   cursor: pointer;
   transition:
@@ -49,5 +49,5 @@
 .empty {
   margin: 1.5rem 0 0.5rem;
   text-align: center;
-  color: light-dark(#64748b, #94a3b8);
+  color: light-dark(#64748b, var(--mat-sys-on-surface-variant));
 }

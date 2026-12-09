@@ -18,24 +18,25 @@
   }
 
   .dark body {
-    @apply bg-slate-950 text-slate-100;
-    background-image: radial-gradient(circle at 0% 0%, rgb(14 165 233 / 0.12) 0, transparent 35%), radial-gradient(circle at 100% 100%, rgb(59 130 246 / 0.1) 0, transparent 40%);
+    background-color: var(--mat-sys-surface);
+    background-image: none;
+    color: var(--mat-sys-on-surface);
   }
 
   * {
-    @apply border-slate-200 dark:border-slate-700;
+    @apply border-slate-200 dark:border-(--mat-sys-outline-variant);
   }
 
   h1 {
-    @apply text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50;
+    @apply text-2xl font-extrabold tracking-tight text-slate-900 dark:text-(--mat-sys-on-surface);
   }
 
   h2 {
-    @apply text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100;
+    @apply text-xl font-bold tracking-tight text-slate-800 dark:text-(--mat-sys-on-surface);
   }
 
   h3 {
-    @apply text-lg font-semibold text-slate-800 dark:text-slate-100;
+    @apply text-lg font-semibold text-slate-800 dark:text-(--mat-sys-on-surface);
   }
 
   a {
@@ -55,6 +56,6 @@
   }
 
   .paper {
-    @apply rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+    @apply rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm dark:border-(--mat-sys-outline-variant) dark:bg-(--mat-sys-surface-container) dark:text-(--mat-sys-on-surface);
   }
 }

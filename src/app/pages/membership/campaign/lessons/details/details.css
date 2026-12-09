@@ -1,17 +1,17 @@
 .accent-card {
-  background: linear-gradient(165deg, light-dark(#ffffff, #0f172a) 0%, light-dark(#f8fbff, #102541) 58%, light-dark(#eef6ff, #102741) 100%);
+  background: linear-gradient(165deg, light-dark(#ffffff, var(--mat-sys-surface-container)) 0%, light-dark(#f8fbff, var(--mat-sys-surface-container)) 58%, light-dark(#eef6ff, var(--mat-sys-surface-container)) 100%);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
-  border: 1px solid light-dark(#cbd5e1, #475569);
-  background: light-dark(#ffffff, #0f172a);
+  border: 1px solid light-dark(#cbd5e1, var(--mat-sys-outline));
+  background: light-dark(#ffffff, var(--mat-sys-surface-container));
   padding: 0.2rem 0.65rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: light-dark(#0f172a, #f1f5f9);
+  color: light-dark(#0f172a, var(--mat-sys-on-surface));
 }
 
 .chip-primary {

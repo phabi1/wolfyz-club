@@ -31,7 +31,7 @@ svg {
 }
 
 .wheel-hub {
-  fill: light-dark(#f1f5f9, #1e293b);
+  fill: light-dark(#f1f5f9, var(--mat-sys-surface-container-high));
   stroke: light-dark(rgb(15 23 42 / 0.4), rgb(241 245 249 / 0.4));
   stroke-width: 0.8;
 }
@@ -41,9 +41,9 @@ svg {
 }
 
 .wheel-bearing {
-  fill: light-dark(#475569, #94a3b8);
+  fill: light-dark(#475569, var(--mat-sys-on-surface-variant));
 }
 
 .wheel-axle {
-  fill: light-dark(#cbd5e1, #475569);
+  fill: light-dark(#cbd5e1, var(--mat-sys-outline));
 }

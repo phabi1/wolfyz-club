@@ -52,22 +52,22 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.25rem 0.6rem 0.25rem 0.35rem;
-  border: 1px solid light-dark(rgb(203 213 225), #475569);
+  border: 1px solid light-dark(rgb(203 213 225), var(--mat-sys-outline));
   border-radius: 9999px;
-  background: light-dark(white, #0f172a);
+  background: light-dark(white, var(--mat-sys-surface-container));
   font-size: 0.8rem;
-  color: light-dark(rgb(71 85 105), #94a3b8);
+  color: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
   cursor: pointer;
 }
 
 .group-chip.active {
-  border-color: light-dark(rgb(71 85 105), #94a3b8);
-  color: light-dark(rgb(15 23 42), #f1f5f9);
+  border-color: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
+  color: light-dark(rgb(15 23 42), var(--mat-sys-on-surface));
   font-weight: 600;
 }
 
 .group-chip-count {
-  color: light-dark(rgb(100 116 139), #94a3b8);
+  color: light-dark(rgb(100 116 139), var(--mat-sys-on-surface-variant));
   font-weight: 400;
 }
 
@@ -134,7 +134,7 @@
   overflow: hidden;
   font-size: 1rem;
   font-weight: 700;
-  color: light-dark(rgb(15 23 42), #f1f5f9);
+  color: light-dark(rgb(15 23 42), var(--mat-sys-on-surface));
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -144,11 +144,11 @@
   min-width: 1.5rem;
   padding: 0.1rem 0.45rem;
   border-radius: 9999px;
-  background: light-dark(rgb(241 245 249), #1e293b);
+  background: light-dark(rgb(241 245 249), var(--mat-sys-surface-container-high));
   font-size: 0.75rem;
   font-weight: 600;
   text-align: center;
-  color: light-dark(rgb(71 85 105), #94a3b8);
+  color: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
 }
 
 .column-select {
@@ -179,7 +179,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   min-height: 2.75rem;
-  border-top: 1px solid light-dark(rgb(226 232 240), #334155);
+  border-top: 1px solid light-dark(rgb(226 232 240), var(--mat-sys-outline-variant));
 }
 
 .row:first-child {
@@ -275,8 +275,8 @@
     z-index: 20;
     gap: 0.5rem;
     padding: 0.5rem;
-    border-top: 1px solid light-dark(rgb(226 232 240), #334155);
-    background: light-dark(white, #0f172a);
+    border-top: 1px solid light-dark(rgb(226 232 240), var(--mat-sys-outline-variant));
+    background: light-dark(white, var(--mat-sys-surface-container));
     box-shadow: 0 -2px 6px rgb(15 23 42 / 0.08);
   }
 

@@ -5,7 +5,7 @@
 	[actions]="actions()"
 >
 	@if (store.loading()) {
-		<div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-sm text-slate-600 dark:text-slate-400 shadow-sm">
+		<div class="rounded-xl border border-slate-200 dark:border-(--mat-sys-outline-variant) bg-white dark:bg-(--mat-sys-surface-container) p-4 text-sm text-slate-600 dark:text-(--mat-sys-on-surface-variant) shadow-sm">
 			Loading campaign...
 		</div>
 	} @else {
@@ -23,7 +23,7 @@
 
 		@if (store.campaign(); as campaign) {
 			<section class="paper" aria-labelledby="campaign-settings-details-title">
-				<h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Campaign details</h2>
+				<h2 class="text-lg font-semibold text-slate-900 dark:text-(--mat-sys-on-surface)">Campaign details</h2>
 				<app-ui-details>
 					<ng-template appUiDetailItem label="Title">
 						{{ campaign.title }}

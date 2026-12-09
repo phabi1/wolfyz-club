@@ -19,7 +19,7 @@
 	align-items: center;
 	gap: 0.5rem;
 	padding: 0.5rem 0 0.5rem 0.75rem;
-	color: light-dark(#64748b, #94a3b8);
+	color: light-dark(#64748b, var(--mat-sys-on-surface-variant));
 }
 
 .warning {

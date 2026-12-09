@@ -1,10 +1,10 @@
 <section class="paper" [attr.aria-labelledby]="sectionId()">
   <div class="mb-4 flex items-center justify-between gap-3">
-    <h3 class="m-0 text-base font-bold tracking-[0.01em] text-slate-900 dark:text-slate-100">
+    <h3 class="m-0 text-base font-bold tracking-[0.01em] text-slate-900 dark:text-(--mat-sys-on-surface)">
       {{ title() }}
     </h3>
     <div class="flex items-center gap-2">
-      <span class="text-xs text-slate-600 dark:text-slate-400">{{ count() }} total</span>
+      <span class="text-xs text-slate-600 dark:text-(--mat-sys-on-surface-variant)">{{ count() }} total</span>
       @if (canAdd()) {
         <button type="button" mat-button (click)="addItem.emit()">
           {{ addLabel() ? addLabel() : 'Add' }}

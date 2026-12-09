@@ -2,20 +2,20 @@
   <div class="mb-4">
     <h3
       id="subscription-wheels-title"
-      class="m-0 text-base font-bold tracking-[0.01em] text-slate-900 dark:text-slate-100"
+      class="m-0 text-base font-bold tracking-[0.01em] text-slate-900 dark:text-(--mat-sys-on-surface)"
       i18n="@@membership.subscriptions.wheels.title"
     >
       Wheels
     </h3>
-    <p class="m-0 text-sm text-slate-600 dark:text-slate-400" i18n="@@membership.subscriptions.wheels.subtitle">
+    <p class="m-0 text-sm text-slate-600 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.subscriptions.wheels.subtitle">
       Wheels obtained by the member
     </p>
   </div>
 
   @if (loading()) {
-    <p class="m-0 text-sm text-slate-500 dark:text-slate-400" i18n="@@common.label.loading">Loading...</p>
+    <p class="m-0 text-sm text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@common.label.loading">Loading...</p>
   } @else if (!assignments().length) {
-    <p class="m-0 text-sm text-slate-500 dark:text-slate-400" i18n="@@membership.subscriptions.wheels.empty">
+    <p class="m-0 text-sm text-slate-500 dark:text-(--mat-sys-on-surface-variant)" i18n="@@membership.subscriptions.wheels.empty">
       No wheel obtained yet.
     </p>
   } @else {

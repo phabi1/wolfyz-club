@@ -19,32 +19,32 @@
 
 .detail-card {
 	border-radius: 1rem;
-	border: 1px solid light-dark(#e2e8f0, #334155);
-	background: light-dark(#f8fafc, #172033);
+	border: 1px solid light-dark(#e2e8f0, var(--mat-sys-outline-variant));
+	background: light-dark(#f8fafc, var(--mat-sys-surface-container-high));
 	padding: 1rem 3rem 1rem 1rem;
 }
 
 .empty-state {
 	border-radius: 0.75rem;
-	border: 1px dashed light-dark(#cbd5e1, #475569);
-	background: light-dark(#f8fafc, #172033);
+	border: 1px dashed light-dark(#cbd5e1, var(--mat-sys-outline));
+	background: light-dark(#f8fafc, var(--mat-sys-surface-container-high));
 	padding: 0.85rem;
 	font-size: 0.92rem;
-	color: light-dark(#475569, #94a3b8);
+	color: light-dark(#475569, var(--mat-sys-on-surface-variant));
 }
 
 .action-btn {
-	border: 1px solid light-dark(#cbd5e1, #475569);
+	border: 1px solid light-dark(#cbd5e1, var(--mat-sys-outline));
 	border-radius: 0.65rem;
-	background: light-dark(#ffffff, #0f172a);
-	color: light-dark(#0f172a, #f1f5f9);
+	background: light-dark(#ffffff, var(--mat-sys-surface-container));
+	color: light-dark(#0f172a, var(--mat-sys-on-surface));
 	font-size: 0.8rem;
 	font-weight: 600;
 	padding: 0.35rem 0.65rem;
 }
 
 .action-btn:hover {
-	background: light-dark(#f8fafc, #172033);
+	background: light-dark(#f8fafc, var(--mat-sys-surface-container-high));
 }
 
 .action-btn:disabled {

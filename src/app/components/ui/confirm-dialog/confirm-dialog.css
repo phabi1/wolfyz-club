@@ -1,6 +1,6 @@
 .confirm-message {
   margin: 0;
-  color: light-dark(#334155, #cbd5e1);
+  color: light-dark(#334155, var(--mat-sys-on-surface-variant));
   font-size: 0.95rem;
   line-height: 1.45;
 }

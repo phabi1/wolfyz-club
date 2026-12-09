@@ -12,11 +12,11 @@
       <mat-icon>{{ icon() }}</mat-icon>
     </div>
     <div class="min-w-0">
-      <div class="truncate text-sm font-semibold text-slate-600 dark:text-slate-400">{{ title() }}</div>
+      <div class="truncate text-sm font-semibold text-slate-600 dark:text-(--mat-sys-on-surface-variant)">{{ title() }}</div>
       <div class="flex items-baseline gap-2">
         <span class="count">{{ count() }}</span>
         @if (subtitle()) {
-          <span class="truncate text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">{{
+          <span class="truncate text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-(--mat-sys-on-surface-variant)">{{
             subtitle()
           }}</span>
         }
@@ -30,11 +30,11 @@
     </div>
     <div class="min-w-0">
       @if (subtitle()) {
-        <div class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+        <div class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-(--mat-sys-on-surface-variant)">
           {{ subtitle() }}
         </div>
       }
-      <div class="truncate text-lg font-bold text-slate-900 dark:text-slate-100 md:text-xl">{{ title() }}</div>
+      <div class="truncate text-lg font-bold text-slate-900 dark:text-(--mat-sys-on-surface) md:text-xl">{{ title() }}</div>
     </div>
   </div>
 }
