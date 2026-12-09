@@ -3,9 +3,13 @@
     [routerLink]="item().to"
     [routerLinkActiveOptions]="{ exact: item().exact || false }"
     [routerLinkActive]="'bg-sky-500/20 text-sky-200'"
-    class="block flex-1 rounded-xl px-3 py-2 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
-    >{{ item().label }}</a
+    class="flex flex-1 items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
   >
+    @if (item().icon) {
+      <mat-icon class="link-icon" aria-hidden="true">{{ item().icon }}</mat-icon>
+    }
+    {{ item().label }}
+  </a>
   <span>
     @if (item().badge && item().badge?.text) {
       <app-ui-navbar-badge

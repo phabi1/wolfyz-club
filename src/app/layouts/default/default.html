@@ -8,7 +8,11 @@
     <div class="h-full flex flex-col">
       <div class="h-16 shrink-0">
         <div class="flex items-center justify-between px-4 py-4">
-          <h1 class="px-3 text-lg font-bold text-white">Roller les loups</h1>
+          <div class="flex items-center gap-3 px-3">
+            <!-- Decorative: the name of the club follows -->
+            <img src="img/logo.png" alt="" class="sidebar-logo h-10 w-auto shrink-0" />
+            <h1 class="text-lg font-bold text-white">Roller les loups</h1>
+          </div>
           @if (isHandset()) {
             <button type="button" mat-icon-button (click)="sidenav.close()">
               <mat-icon>close</mat-icon>

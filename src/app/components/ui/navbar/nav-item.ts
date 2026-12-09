@@ -16,6 +16,8 @@ export type NavLink = {
   type: 'link';
   label: string;
   to: string;
+  /** Material icon before the label */
+  icon?: string;
   badge?: Badge;
   exact?: boolean;
   children?: NavChildren;
