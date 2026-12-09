@@ -13,8 +13,38 @@
 }
 
 :host ::ng-deep .app-shell-sidenav {
-	background-color: #020617 !important;
-	color: #e2e8f0;
+	/*
+	 * Dark in both themes: the Material colors of the sidebar (light-dark())
+	 * resolve to their dark values here. Light theme: a dark blue
+	 */
+	color-scheme: dark;
+	background-color: #0f1e3a !important;
+	color: var(--mat-sys-on-surface);
+	border-right: 1px solid var(--mat-sys-outline-variant);
+
+	/* Its surfaces (profile, buttons, links) tinted by the blue: translucent white */
+	--mat-sys-surface-container: rgb(255 255 255 / 0.06);
+	--mat-sys-surface-container-high: rgb(255 255 255 / 0.1);
+	--mat-sys-surface-container-highest: rgb(255 255 255 / 0.12);
+	--mat-sys-outline-variant: rgb(255 255 255 / 0.12);
+	--mat-sys-outline: rgb(255 255 255 / 0.3);
+	--mat-sys-secondary-container: rgb(56 189 248 / 0.2);
+	--mat-sys-on-secondary-container: #e0f2fe;
+}
+
+/*
+ * Dark theme: a step darker than the page (light-dark() cannot tell, see
+ * above), the Material surfaces of the theme
+ */
+:host-context(.dark) ::ng-deep .app-shell-sidenav {
+	background-color: var(--mat-sys-surface-container-lowest) !important;
+	--mat-sys-surface-container: inherit;
+	--mat-sys-surface-container-high: inherit;
+	--mat-sys-surface-container-highest: inherit;
+	--mat-sys-outline-variant: inherit;
+	--mat-sys-outline: inherit;
+	--mat-sys-secondary-container: inherit;
+	--mat-sys-on-secondary-container: inherit;
 }
 
 :host ::ng-deep .app-shell-sidenav .mat-drawer-inner-container {

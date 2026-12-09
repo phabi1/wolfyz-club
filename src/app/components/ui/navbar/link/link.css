@@ -3,3 +3,18 @@
   height: 20px;
   font-size: 20px;
 }
+
+/* Material navigation colors: follow the theme */
+.link {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.link:hover {
+  background: var(--mat-sys-surface-container-highest);
+  color: var(--mat-sys-on-surface);
+}
+
+.link.active {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}

@@ -2,8 +2,8 @@
   <a
     [routerLink]="item().to"
     [routerLinkActiveOptions]="{ exact: item().exact || false }"
-    [routerLinkActive]="'bg-sky-500/20 text-sky-200'"
-    class="flex flex-1 items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+    [routerLinkActive]="'active'"
+    class="link flex flex-1 items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-colors"
   >
     @if (item().icon) {
       <mat-icon class="link-icon" aria-hidden="true">{{ item().icon }}</mat-icon>
@@ -23,7 +23,7 @@
   </span>
 </div>
 @if (hasChildren()) {
-  <div class="ml-4 border-l border-slate-700 pl-4">
+  <div class="ml-4 border-l border-(--mat-sys-outline-variant) pl-4">
     @for (item of item().children; track $index) {
       @switch (item.type) {
         @case ('divider') {

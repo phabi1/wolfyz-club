@@ -16,20 +16,22 @@ import { ThemeMode, ThemeService } from '../../../services/ui/theme.service';
   selector: 'app-auth-profile',
   imports: [MatButtonModule, MatIconModule, MatMenuModule, MatTooltipModule],
   template: `
-    <div class="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2">
+    <div
+      class="flex items-center gap-3 rounded-xl border border-(--mat-sys-outline-variant) bg-(--mat-sys-surface-container) px-3 py-2"
+    >
       <div
         class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-600 font-bold text-white"
         aria-hidden="true"
       >
         {{ initials() }}
       </div>
-      <span class="min-w-0 flex-1 truncate text-sm font-semibold text-slate-100" [title]="name()">{{
+      <span class="min-w-0 flex-1 truncate text-sm font-semibold text-(--mat-sys-on-surface)" [title]="name()">{{
         name()
       }}</span>
       <button
         type="button"
         mat-icon-button
-        class="theme shrink-0 text-slate-300"
+        class="theme shrink-0 text-(--mat-sys-on-surface-variant)"
         [matMenuTriggerFor]="themes"
         [matTooltip]="themeLabel"
         [attr.aria-label]="themeLabel"
@@ -56,7 +58,7 @@ import { ThemeMode, ThemeService } from '../../../services/ui/theme.service';
       <button
         type="button"
         mat-icon-button
-        class="logout shrink-0 text-slate-300"
+        class="logout shrink-0 text-(--mat-sys-on-surface-variant)"
         [matTooltip]="logoutLabel"
         [attr.aria-label]="logoutLabel"
         (click)="logout()"

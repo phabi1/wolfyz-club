@@ -1,7 +1,7 @@
 <mat-sidenav-container class="h-full bg-transparent">
   <mat-sidenav
     #sidenav
-    class="app-shell-sidenav bg-slate-950 text-slate-100 shadow-2xl"
+    class="app-shell-sidenav shadow-sm"
     [mode]="isHandset() ? 'over' : 'side'"
     [opened]="isHandset() === false"
   >
@@ -11,7 +11,7 @@
           <div class="flex items-center gap-3 px-3">
             <!-- Decorative: the name of the club follows -->
             <img src="img/logo.png" alt="" class="sidebar-logo h-10 w-auto shrink-0" />
-            <h1 class="text-lg font-bold text-white">Roller les loups</h1>
+            <h1 class="text-lg font-bold text-(--mat-sys-on-surface)">Roller les loups</h1>
           </div>
           @if (isHandset()) {
             <button type="button" mat-icon-button (click)="sidenav.close()">
@@ -31,7 +31,7 @@
   <div class="h-full overflow-auto bg-transparent" [ngClass]="{ 'pt-16': isHandset() }">
     @if (isHandset()) {
       <div
-        class="fixed w-full z-50 h-16 flex top-0 left-0 items-center justify-between px-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700"
+        class="fixed w-full z-50 h-16 flex top-0 left-0 items-center justify-between px-4 bg-white dark:bg-(--mat-sys-surface-container) border-b border-slate-200 dark:border-(--mat-sys-outline-variant)"
       >
         <div>
           <button type="button" mat-icon-button (click)="sidenav.toggle()">
