@@ -10,6 +10,7 @@ import { homeGuard } from './home-guard';
 describe('homeGuard', () => {
   let permissions: Permission[];
   let current: Observable<Campaign | null>;
+  let item: ReturnType<typeof vi.fn>;
 
   const run = async (): Promise<string> => {
     const result = TestBed.runInInjectionContext(() =>
@@ -26,6 +27,7 @@ describe('homeGuard', () => {
     localStorage.removeItem('campaignId');
     permissions = [];
     current = of(null);
+    item = vi.fn((id: string) => of({ id: Number(id) } as Campaign));
     TestBed.configureTestingModule({
       providers: [
         {
@@ -34,7 +36,7 @@ describe('homeGuard', () => {
             hasPermission: (...anyOf: Permission[]) => anyOf.some((p) => permissions.includes(p)),
           },
         },
-        { provide: CampaignService, useValue: { current: () => current } },
+        { provide: CampaignService, useValue: { current: () => current, item } },
       ],
     });
   });
@@ -48,6 +50,28 @@ describe('homeGuard', () => {
   it('lists the campaigns when none is running', async () => {
     permissions = ['membership.campaign.view'];
     expect(await run()).toBe('/membership/campaigns');
+  });
+
+  it('opens the last campaign opened when none is running', async () => {
+    permissions = ['membership.campaign.view'];
+    localStorage.setItem('campaignId', '4');
+    expect(await run()).toBe('/membership/campaign/4');
+    expect(item).toHaveBeenCalledWith('4');
+  });
+
+  it('prefers the current campaign to the last opened', async () => {
+    permissions = ['membership.campaign.view'];
+    localStorage.setItem('campaignId', '4');
+    current = of({ id: 7 } as Campaign);
+    expect(await run()).toBe('/membership/campaign/7');
+  });
+
+  it('forgets the last campaign opened once it no longer exists', async () => {
+    permissions = ['membership.campaign.view'];
+    localStorage.setItem('campaignId', '4');
+    item.mockReturnValue(throwError(() => new Error('404')));
+    expect(await run()).toBe('/membership/campaigns');
+    expect(localStorage.getItem('campaignId')).toBeNull();
   });
 
   it('lists the campaigns when the API fails', async () => {

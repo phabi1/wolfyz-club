@@ -1,6 +1,11 @@
 import { CanActivateFn } from '@angular/router';
+import { LAST_CAMPAIGN_KEY } from './home-guard';
 
-export const selectCampaignGuard: CanActivateFn = (route, state) => {
-  localStorage.setItem('campaignId', route.params['campaignId']);
+/** Remembers the campaign opened: the home page opens it next time (see homeGuard) */
+export const selectCampaignGuard: CanActivateFn = (route) => {
+  const campaignId = String(route.params['campaignId'] ?? '');
+  if (/^\d+$/.test(campaignId)) {
+    localStorage.setItem(LAST_CAMPAIGN_KEY, campaignId);
+  }
   return true;
 };
