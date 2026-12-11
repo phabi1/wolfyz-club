@@ -3,6 +3,11 @@
  * bottom of the screen, all of the same height, their members scrolled inside
  */
 :host {
+  /* Colors shared by the page */
+  --line: light-dark(rgb(226 232 240), var(--mat-sys-outline-variant));
+  --muted: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
+  --strong: light-dark(rgb(15 23 42), var(--mat-sys-on-surface));
+  --bg: light-dark(white, var(--mat-sys-surface-container));
   display: block;
   height: 100%;
 }
@@ -54,15 +59,15 @@
   padding: 0.25rem 0.6rem 0.25rem 0.35rem;
   border: 1px solid light-dark(rgb(203 213 225), var(--mat-sys-outline));
   border-radius: 9999px;
-  background: light-dark(white, var(--mat-sys-surface-container));
+  background: var(--bg);
   font-size: 0.8rem;
-  color: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
+  color: var(--muted);
   cursor: pointer;
 }
 
 .group-chip.active {
-  border-color: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
-  color: light-dark(rgb(15 23 42), var(--mat-sys-on-surface));
+  border-color: var(--muted);
+  color: var(--strong);
   font-weight: 600;
 }
 
@@ -94,7 +99,6 @@
   min-height: 20rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding: 0;
   /* No scroll bar: the navigation shows the hidden columns */
   scrollbar-width: none;
   /*
@@ -134,7 +138,7 @@
   overflow: hidden;
   font-size: 1rem;
   font-weight: 700;
-  color: light-dark(rgb(15 23 42), var(--mat-sys-on-surface));
+  color: var(--strong);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -148,20 +152,11 @@
   font-size: 0.75rem;
   font-weight: 600;
   text-align: center;
-  color: light-dark(rgb(71 85 105), var(--mat-sys-on-surface-variant));
+  color: var(--muted);
 }
 
 .column-select {
   flex-shrink: 0;
-  --mat-icon-button-state-layer-size: 32px;
-  --mat-icon-button-icon-size: 20px;
-  padding: 6px;
-}
-
-.column-select mat-icon {
-  width: 20px;
-  height: 20px;
-  font-size: 20px;
 }
 
 /* The members of a group scroll inside its column */
@@ -179,11 +174,10 @@
   justify-content: space-between;
   gap: 0.5rem;
   min-height: 2.75rem;
-  border-top: 1px solid light-dark(rgb(226 232 240), var(--mat-sys-outline-variant));
 }
 
-.row:first-child {
-  border-top: 0;
+.row + .row {
+  border-top: 1px solid var(--line);
 }
 
 /* The name takes the width left and wraps instead of widening the row */
@@ -210,13 +204,15 @@
   gap: 0.25rem;
 }
 
-/* Compact cancel button (40px by default) */
+/* Compact icon buttons (40px by default) */
+.column-select,
 .undo {
   --mat-icon-button-state-layer-size: 32px;
   --mat-icon-button-icon-size: 20px;
   padding: 6px;
 }
 
+.column-select mat-icon,
 .undo mat-icon {
   width: 20px;
   height: 20px;
@@ -275,8 +271,8 @@
     z-index: 20;
     gap: 0.5rem;
     padding: 0.5rem;
-    border-top: 1px solid light-dark(rgb(226 232 240), var(--mat-sys-outline-variant));
-    background: light-dark(white, var(--mat-sys-surface-container));
+    border-top: 1px solid var(--line);
+    background: var(--bg);
     box-shadow: 0 -2px 6px rgb(15 23 42 / 0.08);
   }
 
@@ -287,7 +283,6 @@
   .toolbar-actions mat-form-field {
     flex: 1;
     min-width: 0;
-    margin-bottom: -1.25rem;
   }
 
   .toolbar-actions button {
@@ -333,11 +328,6 @@
   .row {
     min-height: 2.25rem;
     --mat-checkbox-state-layer-size: 32px;
-  }
-
-  .row > mat-checkbox,
-  .name {
-    font-size: 0.875rem;
   }
 
   .undo {
