@@ -17,8 +17,9 @@ html {
 
 // Color themes, chosen on the Appearance page (ThemeService sets data-palette
 // on the document). Also set on an element: the previews of that page.
-// Each one also gives the colors of the sidebar in the light theme and of the
-// glows of the page background (see default.css and styles.css).
+// Each one also gives the colors of the sidebar in the light theme, of the
+// glows of the page background (see default.css and styles.css) and of the
+// accents of the widgets: tinted tiles of icons, hover, focus.
 html,
 [data-palette='azur'] {
   @include mat.theme(
@@ -34,6 +35,13 @@ html,
   --app-sidebar-on-active: #e0f2fe;
   --app-glow-start: #e0f2fe;
   --app-glow-end: #dbeafe;
+  --app-accent-text: light-dark(#0369a1, #94d6f9);
+  --app-accent-start: light-dark(#e0f2fe, #102e41);
+  --app-accent-end: light-dark(#dbeafe, #102541);
+  --app-accent-border: light-dark(#bae6fd, #103041);
+  --app-accent-hover: light-dark(#f0f9ff, #102e41);
+  --app-accent-hover-border: #7dd3fc;
+  --app-accent-focus: light-dark(#0284c7, #94d7f9);
 }
 
 // The colors of the logo: red, charcoal gray
@@ -51,6 +59,13 @@ html,
   --app-sidebar-on-active: #fee2e2;
   --app-glow-start: #fee2e2;
   --app-glow-end: #f1f5f9;
+  --app-accent-text: light-dark(#b91c1c, #fca5a5);
+  --app-accent-start: light-dark(#fee2e2, #41181a);
+  --app-accent-end: light-dark(#f5e7e7, #2f1b1c);
+  --app-accent-border: light-dark(#fecaca, #4a2224);
+  --app-accent-hover: light-dark(#fef2f2, #41181a);
+  --app-accent-hover-border: #fca5a5;
+  --app-accent-focus: light-dark(#dc2626, #fca5a5);
 }
 
 html {

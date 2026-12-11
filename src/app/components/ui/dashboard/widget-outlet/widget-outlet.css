@@ -5,19 +5,23 @@
 
 .widget-shell {
   height: 100%;
+  /* Its content stays inside its rounded card (the cell of the grid lets the shadow out) */
+  overflow: hidden;
   border: 1px solid light-dark(rgb(203 213 225 / 0.8), var(--mat-sys-outline-variant));
   border-radius: 1rem;
-  background: linear-gradient(160deg, light-dark(rgb(255 255 255 / 0.95), var(--mat-sys-surface-container)) 0%, light-dark(rgb(248 250 252 / 0.94), var(--mat-sys-surface-container)) 100%);
-  box-shadow: 0 8px 24px rgb(15 23 42 / 0.08);
-  backdrop-filter: blur(4px);
+  /* Plain: the background of the page does not show through */
+  background: light-dark(white, var(--mat-sys-surface-container));
+  /* Shadow tinted by the theme, stronger on hover */
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--mat-sys-primary) 9%, transparent);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
     border-color 180ms ease;
 }
 
+/* Hover in the color of the theme (Azure, Wolves), light or dark */
 .widget-shell:hover {
   transform: translateY(-1px);
-  border-color: light-dark(rgb(148 163 184 / 0.9), var(--mat-sys-outline));
-  box-shadow: 0 14px 30px rgb(15 23 42 / 0.12);
+  border-color: color-mix(in srgb, var(--mat-sys-primary) 50%, transparent);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--mat-sys-primary) 16%, transparent);
 }

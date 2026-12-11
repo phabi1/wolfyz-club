@@ -16,11 +16,11 @@
 
 a.cta:hover,
 a.cta:focus-visible {
-  background-color: light-dark(#f0f9ff, #102e41);
+  background-color: var(--app-accent-hover);
 }
 
 a.cta:focus-visible {
-  outline: 2px solid light-dark(#0284c7, #94d7f9);
+  outline: 2px solid var(--app-accent-focus);
   outline-offset: -2px;
 }
 
@@ -35,9 +35,9 @@ a.cta:focus-visible {
   height: 3.5rem;
   place-items: center;
   border-radius: 0.9rem;
-  color: light-dark(#0369a1, #94d6f9);
-  background: linear-gradient(135deg, light-dark(#e0f2fe, #102e41) 0%, light-dark(#dbeafe, #102541) 100%);
-  border: 1px solid light-dark(#bae6fd, #103041);
+  color: var(--app-accent-text);
+  background: linear-gradient(135deg, var(--app-accent-start) 0%, var(--app-accent-end) 100%);
+  border: 1px solid var(--app-accent-border);
 }
 
 .cta-arrow {

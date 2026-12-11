@@ -25,12 +25,12 @@
 
 .preset:hover,
 .preset:focus-visible {
-  border-color: #7dd3fc;
-  background-color: light-dark(#f0f9ff, #102e41);
+  border-color: var(--app-accent-hover-border);
+  background-color: var(--app-accent-hover);
 }
 
 .preset:focus-visible {
-  outline: 2px solid light-dark(#0284c7, #94d7f9);
+  outline: 2px solid var(--app-accent-focus);
   outline-offset: 1px;
 }
 
@@ -41,9 +41,9 @@
   height: 2.5rem;
   place-items: center;
   border-radius: 0.6rem;
-  color: light-dark(#0369a1, #94d6f9);
-  background: linear-gradient(135deg, light-dark(#e0f2fe, #102e41) 0%, light-dark(#dbeafe, #102541) 100%);
-  border: 1px solid light-dark(#bae6fd, #103041);
+  color: var(--app-accent-text);
+  background: linear-gradient(135deg, var(--app-accent-start) 0%, var(--app-accent-end) 100%);
+  border: 1px solid var(--app-accent-border);
 }
 
 .empty {

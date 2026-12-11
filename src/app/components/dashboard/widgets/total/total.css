@@ -13,10 +13,10 @@
 
 .total-link:hover,
 .total-link:focus-visible {
-  background-color: light-dark(#f0f9ff, #102e41);
+  background-color: var(--app-accent-hover);
 }
 
 .total-link:focus-visible {
-  outline: 2px solid light-dark(#0284c7, #94d7f9);
+  outline: 2px solid var(--app-accent-focus);
   outline-offset: -2px;
 }
