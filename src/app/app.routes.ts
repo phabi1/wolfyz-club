@@ -211,8 +211,13 @@ export const routes: Routes = [
     ],
   },
   {
-    path: 'signin',
+    path: 'auth/signin',
     loadComponent: () => import('./pages/auth/signin/signin').then((m) => m.Signin),
+  },
+  {
+    // Former address of the sign in page
+    path: 'signin',
+    redirectTo: 'auth/signin',
   },
   {
     path: '**',
