@@ -21,4 +21,10 @@ describe('NotFound', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('explains the page does not exist and links home', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('Page not found');
+    expect(element.querySelector('a')?.getAttribute('href')).toBe('/');
+  });
 });
