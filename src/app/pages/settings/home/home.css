@@ -1,0 +1,39 @@
+/* The user, as the account at the top of the Windows settings */
+.account {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  background: var(--mat-sys-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--mat-sys-on-primary);
+}
+
+.account-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-name {
+  overflow: hidden;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-description {
+  font-size: 0.85rem;
+  color: var(--mat-sys-on-surface-variant);
+}

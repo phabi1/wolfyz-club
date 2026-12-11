@@ -15,21 +15,22 @@
 :host ::ng-deep .app-shell-sidenav {
 	/*
 	 * Dark in both themes: the Material colors of the sidebar (light-dark())
-	 * resolve to their dark values here. Light theme: a dark blue
+	 * resolve to their dark values here. Light theme: the dark color of the
+	 * color theme (dark blue, charcoal gray)
 	 */
 	color-scheme: dark;
-	background-color: #0f1e3a !important;
+	background-color: var(--app-sidebar) !important;
 	color: var(--mat-sys-on-surface);
 	border-right: 1px solid var(--mat-sys-outline-variant);
 
-	/* Its surfaces (profile, buttons, links) tinted by the blue: translucent white */
+	/* Its surfaces (profile, buttons, links) tinted by that color: translucent white */
 	--mat-sys-surface-container: rgb(255 255 255 / 0.06);
 	--mat-sys-surface-container-high: rgb(255 255 255 / 0.1);
 	--mat-sys-surface-container-highest: rgb(255 255 255 / 0.12);
 	--mat-sys-outline-variant: rgb(255 255 255 / 0.12);
 	--mat-sys-outline: rgb(255 255 255 / 0.3);
-	--mat-sys-secondary-container: rgb(56 189 248 / 0.2);
-	--mat-sys-on-secondary-container: #e0f2fe;
+	--mat-sys-secondary-container: var(--app-sidebar-active);
+	--mat-sys-on-secondary-container: var(--app-sidebar-on-active);
 }
 
 /*

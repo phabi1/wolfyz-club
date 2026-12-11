@@ -1,0 +1,19 @@
+<app-ui-settings-page [trail]="trail">
+  <div class="account">
+    <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+    <span class="account-text">
+      <span class="account-name">{{ name() }}</span>
+      <span class="account-description" i18n="@@settings.home.account">Your settings on this device</span>
+    </span>
+  </div>
+
+  <div class="settings-group">
+    <app-ui-settings-row
+      icon="palette"
+      heading="Appearance"
+      i18n-heading="@@appearance.title"
+      [description]="appearance()"
+      link="/settings/appearance"
+    ></app-ui-settings-row>
+  </div>
+</app-ui-settings-page>

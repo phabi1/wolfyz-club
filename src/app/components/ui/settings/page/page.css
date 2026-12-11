@@ -1,0 +1,59 @@
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .settings-page {
+    padding: 2rem 2.5rem;
+  }
+}
+
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.crumb {
+  color: var(--mat-sys-on-surface-variant);
+  text-decoration: none;
+}
+
+a.crumb:hover {
+  color: var(--mat-sys-on-surface);
+}
+
+.crumb.current {
+  color: var(--mat-sys-on-surface);
+}
+
+.separator {
+  color: var(--mat-sys-on-surface-variant);
+  font-weight: 400;
+}
+
+/* A title of a group of rows ("Related settings") */
+:host ::ng-deep .settings-section {
+  margin: 0.5rem 0 -0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface);
+}
+
+/* The rows of a group, stuck together like the tiles of Windows */
+:host ::ng-deep .settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

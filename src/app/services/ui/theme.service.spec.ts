@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { THEME_KEY, ThemeService } from './theme.service';
+import { PALETTE_KEY, THEME_KEY, ThemeService } from './theme.service';
 
 describe('ThemeService', () => {
   const root = document.documentElement;
@@ -13,11 +13,14 @@ describe('ThemeService', () => {
 
   beforeEach(() => {
     localStorage.removeItem(THEME_KEY);
+    localStorage.removeItem(PALETTE_KEY);
     TestBed.configureTestingModule({});
   });
 
   afterEach(() => {
     localStorage.removeItem(THEME_KEY);
+    localStorage.removeItem(PALETTE_KEY);
+    delete root.dataset['palette'];
     root.classList.remove('dark');
     root.style.colorScheme = '';
   });
@@ -57,5 +60,32 @@ describe('ThemeService', () => {
   it('ignores an unknown theme remembered', () => {
     localStorage.setItem(THEME_KEY, 'pink');
     expect(create().mode()).toBe('system');
+  });
+
+  it('uses the Azur colors by default', () => {
+    expect(create().palette()).toBe('azur');
+    expect(root.dataset['palette']).toBe('azur');
+  });
+
+  it('applies and remembers the color theme chosen', () => {
+    const service = create();
+    service.setPalette('loups');
+    TestBed.tick();
+
+    expect(root.dataset['palette']).toBe('loups');
+    expect(localStorage.getItem(PALETTE_KEY)).toBe('loups');
+
+    service.setPalette('azur');
+    expect(localStorage.getItem(PALETTE_KEY)).toBeNull();
+  });
+
+  it('starts with the color theme remembered', () => {
+    localStorage.setItem(PALETTE_KEY, 'loups');
+    expect(create().palette()).toBe('loups');
+  });
+
+  it('ignores an unknown color theme remembered', () => {
+    localStorage.setItem(PALETTE_KEY, 'pink');
+    expect(create().palette()).toBe('azur');
   });
 });

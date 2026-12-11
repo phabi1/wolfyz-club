@@ -184,6 +184,22 @@ export const routes: Routes = [
         ],
       },
       {
+        // The settings of the user, with their own sidebar (back to the campaign)
+        path: 'settings',
+        data: { sidebar: 'settings' },
+        children: [
+          {
+            path: '',
+            loadComponent: () => import('./pages/settings/home/home').then((m) => m.SettingsHome),
+          },
+          {
+            path: 'appearance',
+            loadComponent: () =>
+              import('./pages/settings/appearance/appearance').then((m) => m.Appearance),
+          },
+        ],
+      },
+      {
         path: 'forbidden',
         loadComponent: () => import('./pages/forbidden/forbidden').then((m) => m.Forbidden),
       },

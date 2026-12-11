@@ -1,8 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
-import { THEME_KEY, ThemeService } from '../../../services/ui/theme.service';
 import { Profile } from './profile';
 
 describe('Profile', () => {
@@ -15,15 +14,10 @@ describe('Profile', () => {
     return fixture.nativeElement as HTMLElement;
   };
 
-  afterEach(() => {
-    localStorage.removeItem(THEME_KEY);
-    document.documentElement.classList.remove('dark');
-  });
-
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [Profile],
-      providers: [{ provide: AuthService, useValue: { displayName } }],
+      providers: [provideRouter([]), { provide: AuthService, useValue: { displayName } }],
     });
   });
 
@@ -45,19 +39,10 @@ describe('Profile', () => {
     expect(navigate).toHaveBeenCalledWith('/logout');
   });
 
-  it('chooses the theme in a menu', async () => {
+  it('links to the settings', async () => {
     const element = await render('Jane Doe');
-    (element.querySelector('button.theme') as HTMLButtonElement).click();
-    await new Promise((resolve) => setTimeout(resolve));
-    const items = Array.from(document.querySelectorAll('[mat-menu-item]')) as HTMLButtonElement[];
-    expect(items.map((item) => item.textContent)).toEqual([
-      expect.stringContaining('Light'),
-      expect.stringContaining('Dark'),
-      expect.stringContaining('System'),
-    ]);
-
-    items[1].click();
-    expect(TestBed.inject(ThemeService).mode()).toBe('dark');
-    expect(localStorage.getItem(THEME_KEY)).toBe('dark');
+    const link = element.querySelector('a.settings') as HTMLAnchorElement;
+    expect(link.getAttribute('href')).toBe('/settings');
+    expect(link.getAttribute('aria-label')).toBe('Settings');
   });
 });

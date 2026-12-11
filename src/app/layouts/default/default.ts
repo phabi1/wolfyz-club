@@ -40,6 +40,7 @@ export class DefaultLayout {
   private sidebars: Record<string, () => Promise<Type<any>>> = {
     'membership-campaign': () =>
       import('../sidebars/campaign/campaign').then((m) => m.Campaign),
+    settings: () => import('../sidebars/settings/settings').then((m) => m.SettingsSidebar),
   };
 
   sidenav = viewChild<MatSidenav>('sidenav');

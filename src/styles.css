@@ -14,7 +14,7 @@
   body {
     @apply m-0 bg-slate-100 text-slate-900 antialiased;
     font-family: 'Manrope', 'Segoe UI', sans-serif;
-    background-image: radial-gradient(circle at 0% 0%, #e0f2fe 0, transparent 35%), radial-gradient(circle at 100% 100%, #dbeafe 0, transparent 40%);
+    background-image: radial-gradient(circle at 0% 0%, var(--app-glow-start) 0, transparent 35%), radial-gradient(circle at 100% 100%, var(--app-glow-end) 0, transparent 40%);
   }
 
   .dark body {

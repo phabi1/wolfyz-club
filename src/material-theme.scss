@@ -9,14 +9,48 @@ html {
   height: 100%;
   @include mat.theme(
     (
-      color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
-      ),
       typography: Roboto,
       density: 0,
     )
   );
+}
+
+// Color themes, chosen on the Appearance page (ThemeService sets data-palette
+// on the document). Also set on an element: the previews of that page.
+// Each one also gives the colors of the sidebar in the light theme and of the
+// glows of the page background (see default.css and styles.css).
+html,
+[data-palette='azur'] {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+    )
+  );
+  --app-sidebar: #0f1e3a;
+  --app-sidebar-active: rgb(56 189 248 / 0.2);
+  --app-sidebar-on-active: #e0f2fe;
+  --app-glow-start: #e0f2fe;
+  --app-glow-end: #dbeafe;
+}
+
+// The colors of the logo: red, charcoal gray
+[data-palette='loups'] {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$red-palette,
+        tertiary: mat.$orange-palette,
+      ),
+    )
+  );
+  --app-sidebar: #1f1f23;
+  --app-sidebar-active: rgb(248 113 113 / 0.22);
+  --app-sidebar-on-active: #fee2e2;
+  --app-glow-start: #fee2e2;
+  --app-glow-end: #f1f5f9;
 }
 
 html {

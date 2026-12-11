@@ -1,0 +1,75 @@
+<app-ui-settings-page [trail]="trail">
+  <div class="settings-group">
+    <app-ui-settings-row
+      icon="contrast"
+      heading="Choose your mode"
+      i18n-heading="@@appearance.mode"
+      description="Light, dark, or that of your device"
+      i18n-description="@@appearance.mode.description"
+      headingId="appearance-mode"
+    >
+      <mat-select
+        class="mode"
+        panelWidth="auto"
+        aria-labelledby="appearance-mode"
+        [value]="mode()"
+        (valueChange)="themeService.set($event)"
+      >
+        @for (choice of modes; track choice.mode) {
+          <mat-option [value]="choice.mode">{{ choice.label }}</mat-option>
+        }
+      </mat-select>
+    </app-ui-settings-row>
+
+    <app-ui-settings-row
+      icon="palette"
+      heading="Colors"
+      i18n-heading="@@appearance.colors"
+      description="The colors of the application, each one in light and in dark"
+      i18n-description="@@appearance.colors.description"
+      headingId="appearance-palette"
+    >
+      <div below class="palettes" role="radiogroup" aria-labelledby="appearance-palette">
+        @for (choice of palettes; track choice.palette) {
+          <button
+            type="button"
+            role="radio"
+            class="palette"
+            [class.selected]="choice.palette === palette()"
+            [attr.aria-checked]="choice.palette === palette()"
+            (click)="themeService.setPalette(choice.palette)"
+          >
+            <!-- The theme in light and in dark: a sidebar, a card and a button -->
+            <span class="previews" aria-hidden="true">
+              @for (scheme of ['light', 'dark']; track scheme) {
+                <span class="preview" [attr.data-palette]="choice.palette" [style.color-scheme]="scheme">
+                  <span class="preview-sidebar">
+                    <span class="preview-link active"></span>
+                    <span class="preview-link"></span>
+                    <span class="preview-link"></span>
+                  </span>
+                  <span class="preview-main">
+                    <span class="preview-card">
+                      <span class="preview-line"></span>
+                      <span class="preview-line short"></span>
+                      <span class="preview-button"></span>
+                    </span>
+                  </span>
+                </span>
+              }
+            </span>
+            <span class="palette-text">
+              <span class="palette-name">
+                {{ choice.label }}
+                @if (choice.palette === palette()) {
+                  <mat-icon class="palette-check" aria-hidden="true">check_circle</mat-icon>
+                }
+              </span>
+              <span class="palette-description">{{ choice.description }}</span>
+            </span>
+          </button>
+        }
+      </div>
+    </app-ui-settings-row>
+  </div>
+</app-ui-settings-page>

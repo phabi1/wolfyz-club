@@ -102,9 +102,57 @@
           <context context-type="linenumber">1</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="theme.choose" datatype="html">
-        <source>Theme</source>
-        <target>Thème</target>
+      <trans-unit id="appearance.title" datatype="html">
+        <source>Appearance</source>
+        <target>Apparence</target>
+      </trans-unit>
+      <trans-unit id="settings.title" datatype="html">
+        <source>Settings</source>
+        <target>Paramètres</target>
+      </trans-unit>
+      <trans-unit id="settings.home" datatype="html">
+        <source>Home</source>
+        <target>Accueil</target>
+      </trans-unit>
+      <trans-unit id="settings.home.account" datatype="html">
+        <source>Your settings on this device</source>
+        <target>Vos paramètres sur cet appareil</target>
+      </trans-unit>
+      <trans-unit id="nav.settings.backToCampaign" datatype="html">
+        <source>Back to the campaign</source>
+        <target>Retour à la campagne</target>
+      </trans-unit>
+      <trans-unit id="appearance.mode" datatype="html">
+        <source>Choose your mode</source>
+        <target>Choisir votre mode</target>
+      </trans-unit>
+      <trans-unit id="appearance.mode.description" datatype="html">
+        <source>Light, dark, or that of your device</source>
+        <target>Clair, sombre ou celui de votre appareil</target>
+      </trans-unit>
+      <trans-unit id="appearance.colors.description" datatype="html">
+        <source>The colors of the application, each one in light and in dark</source>
+        <target>Les couleurs de l'application, chacune en clair et en sombre</target>
+      </trans-unit>
+      <trans-unit id="appearance.colors" datatype="html">
+        <source>Colors</source>
+        <target>Couleurs</target>
+      </trans-unit>
+      <trans-unit id="appearance.palette.azur" datatype="html">
+        <source>Azure</source>
+        <target>Azur</target>
+      </trans-unit>
+      <trans-unit id="appearance.palette.azur.description" datatype="html">
+        <source>Blue, with a navy sidebar</source>
+        <target>Bleu, avec une barre latérale bleu nuit</target>
+      </trans-unit>
+      <trans-unit id="appearance.palette.loups" datatype="html">
+        <source>Wolves</source>
+        <target>Loups</target>
+      </trans-unit>
+      <trans-unit id="appearance.palette.loups.description" datatype="html">
+        <source>The red and gray of the club logo</source>
+        <target>Le rouge et le gris du logo du club</target>
       </trans-unit>
       <trans-unit id="theme.light" datatype="html">
         <source>Light</source>

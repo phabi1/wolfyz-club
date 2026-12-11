@@ -16,7 +16,7 @@
     />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <script>
-      // Theme before the application starts, without a light flash (see ThemeService)
+      // Theme and color theme before the application starts, without a flash (see ThemeService)
       (function () {
         var mode = null;
         try {
@@ -27,6 +27,11 @@
           (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        var palette = null;
+        try {
+          palette = localStorage.getItem('palette');
+        } catch (e) {}
+        document.documentElement.dataset.palette = palette === 'loups' ? palette : 'azur';
       })();
     </script>
   </head>

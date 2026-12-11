@@ -1,0 +1,137 @@
+/* A compact dropdown, as in Windows */
+.mode {
+  width: 9rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid light-dark(rgb(0 0 0 / 0.12), var(--mat-sys-outline-variant));
+  border-radius: 0.375rem;
+  background: light-dark(white, var(--mat-sys-surface-container-high));
+  font-size: 0.875rem;
+}
+
+.palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+}
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 2px solid var(--mat-sys-outline-variant);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.palette:hover {
+  border-color: var(--mat-sys-outline);
+}
+
+.palette:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}
+
+.palette.selected {
+  border-color: var(--mat-sys-primary);
+}
+
+.palette-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.palette-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.palette-description {
+  font-size: 0.875rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.palette-check {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  color: var(--mat-sys-primary);
+}
+
+/* Each preview in its own palette and brightness (data-palette, color-scheme) */
+.previews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.preview {
+  display: flex;
+  height: 5.5rem;
+  overflow: hidden;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0.75rem;
+  background: light-dark(rgb(241 245 249), var(--mat-sys-surface));
+}
+
+/* As in the application: the dark color of the theme in light (default.css) */
+.preview-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 32%;
+  padding: 0.5rem 0.35rem;
+  background: light-dark(var(--app-sidebar), var(--mat-sys-surface-container-lowest));
+}
+
+.preview-link {
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.preview-link.active {
+  background: light-dark(var(--app-sidebar-active), var(--mat-sys-secondary-container));
+}
+
+.preview-main {
+  flex: 1;
+  padding: 0.5rem;
+}
+
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  height: 100%;
+  padding: 0.45rem;
+  border-radius: 0.5rem;
+  background: light-dark(white, var(--mat-sys-surface-container));
+}
+
+.preview-line {
+  height: 0.35rem;
+  border-radius: 9999px;
+  background: var(--mat-sys-on-surface-variant);
+  opacity: 0.5;
+}
+
+.preview-line.short {
+  width: 60%;
+}
+
+.preview-button {
+  width: 45%;
+  height: 0.7rem;
+  margin-top: auto;
+  border-radius: 9999px;
+  background: var(--mat-sys-primary);
+}
