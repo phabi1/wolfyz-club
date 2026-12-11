@@ -2523,7 +2523,7 @@
         <source>You are logged out.</source>
         <target>Vous êtes déconnecté.</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/logout/logout.html</context>
+          <context context-type="sourcefile">src/app/pages/auth/signout/signout.html</context>
           <context context-type="linenumber">2,3</context>
         </context-group>
       </trans-unit>
@@ -2531,7 +2531,7 @@
         <source>Log in again</source>
         <target>Se reconnecter</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/logout/logout.html</context>
+          <context context-type="sourcefile">src/app/pages/auth/signout/signout.html</context>
           <context context-type="linenumber">3,4</context>
         </context-group>
       </trans-unit>
@@ -2539,7 +2539,7 @@
         <source>Logging out…</source>
         <target>Déconnexion en cours…</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/pages/logout/logout.html</context>
+          <context context-type="sourcefile">src/app/pages/auth/signout/signout.html</context>
           <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>

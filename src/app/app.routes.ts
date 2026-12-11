@@ -9,9 +9,14 @@ import { unsavedChangesGuard } from './guards/unsaved-changes-guard';
 
 export const routes: Routes = [
   {
-    // Outside the default layout and isLoggedGuard: see Logout.
+    // Outside the default layout and isLoggedGuard: see Signout.
+    path: 'auth/signout',
+    loadComponent: () => import('./pages/auth/signout/signout').then((m) => m.Signout),
+  },
+  {
+    // Former address of the sign out page
     path: 'logout',
-    loadComponent: () => import('./pages/logout/logout').then((m) => m.Logout),
+    redirectTo: 'auth/signout',
   },
   {
     path: '',

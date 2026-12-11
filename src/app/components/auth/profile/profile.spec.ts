@@ -36,7 +36,7 @@ describe('Profile', () => {
     const element = await render('Jane Doe');
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     (element.querySelector('button.logout') as HTMLButtonElement).click();
-    expect(navigate).toHaveBeenCalledWith('/logout');
+    expect(navigate).toHaveBeenCalledWith('/auth/signout');
   });
 
   it('links to the settings', async () => {

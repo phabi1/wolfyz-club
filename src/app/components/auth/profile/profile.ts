@@ -61,7 +61,7 @@ export class Profile {
   readonly initials = computed(() => initialsOf(this.name()));
 
   logout(): void {
-    this.router.navigateByUrl('/logout');
+    this.router.navigateByUrl('/auth/signout');
   }
 }
 
