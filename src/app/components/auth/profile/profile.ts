@@ -18,7 +18,7 @@ import { AuthService } from '../../../services/auth.service';
       class="flex items-center gap-3 rounded-xl border border-(--mat-sys-outline-variant) bg-(--mat-sys-surface-container) px-3 py-2"
     >
       <div
-        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-600 font-bold text-white"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-(--mat-sys-primary) font-bold text-(--mat-sys-on-primary)"
         aria-hidden="true"
       >
         {{ initials() }}
