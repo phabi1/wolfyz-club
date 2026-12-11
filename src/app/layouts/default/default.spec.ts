@@ -26,6 +26,6 @@ describe('DefaultLayout', () => {
   it('shows the logo of the club in the header of the sidebar', () => {
     const logo = document.querySelector('mat-sidenav img.sidebar-logo') as HTMLImageElement;
     expect(logo.getAttribute('src')).toBe('img/logo.png');
-    expect(logo.nextElementSibling?.textContent).toContain('Roller les loups');
+    expect(logo.nextElementSibling?.textContent).toContain("Les Loups du Val d'Europe");
   });
 });
