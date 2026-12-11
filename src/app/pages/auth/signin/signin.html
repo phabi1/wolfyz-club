@@ -1,13 +1,9 @@
-<div class="flex justify-center items-center min-h-screen bg-slate-700 text-white">
-  <div class="flex flex-col gap-4">
-    <div><img src="img/logo.png" alt="Logo" class="mx-auto h-16 w-16" /></div>
-    <h1 class="text-center text-3xl font-bold text-white">Roller Les loups</h1>
-    <div class="text-center">Tapez le code</div>
-    <input
-      type="password"
-      (input)="onCodeChange($event.target.value)"
-      class="h-12 text-black dark:text-(--mat-sys-on-surface) bg-white dark:bg-(--mat-sys-surface-container) rounded shadow-md text-center"
-    />
-    <button type="button" mat-raised-button (click)="signin()">Se connecter</button>
+<div
+  class="flex min-h-screen items-center justify-center bg-(--app-sidebar) text-white dark:bg-(--mat-sys-surface-container-lowest)"
+>
+  <div class="flex flex-col gap-6">
+    <img src="img/logo.png" alt="" class="mx-auto h-24 w-auto" />
+    <h1 class="text-center text-3xl font-bold text-white">Les Loups du Val d'Europe</h1>
+    <button type="button" mat-flat-button class="signin" (click)="signin()" i18n="@@signin.button">Sign in</button>
   </div>
 </div>

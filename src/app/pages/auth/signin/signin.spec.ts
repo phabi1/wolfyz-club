@@ -1,24 +1,42 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { AuthService } from '../../../services/auth.service';
 import { Signin } from './signin';
-import { provideTestDefaults } from '../../../../testing/test-providers';
 
 describe('Signin', () => {
-  let component: Signin;
-  let fixture: ComponentFixture<Signin>;
+  const init = vi.fn();
+  const login = vi.fn();
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+  beforeEach(() => {
+    init.mockReset().mockResolvedValue(undefined);
+    login.mockReset();
+    TestBed.configureTestingModule({
       imports: [Signin],
-      providers: [provideTestDefaults()],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Signin);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+      providers: [{ provide: AuthService, useValue: { init, login } }],
+    });
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  const render = async () => {
+    const fixture = TestBed.createComponent(Signin);
+    await fixture.whenStable();
+    return fixture;
+  };
+
+  it('asks for no code', async () => {
+    const element = (await render()).nativeElement as HTMLElement;
+    expect(element.querySelector('input')).toBeNull();
+  });
+
+  it('signs in with the identity provider, back to the home page', async () => {
+    const fixture = await render();
+    await fixture.componentInstance.signin();
+    expect(init).toHaveBeenCalled();
+    expect(login).toHaveBeenCalledWith('/');
+  });
+
+  it('still redirects when the discovery fails', async () => {
+    init.mockRejectedValue(new Error('unreachable'));
+    const fixture = await render();
+    await fixture.componentInstance.signin();
+    expect(login).toHaveBeenCalledWith('/');
   });
 });
