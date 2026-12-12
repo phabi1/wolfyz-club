@@ -28,6 +28,24 @@ describe('membershipWheelProgress', () => {
         },
       ]),
     );
+    // Before the save, then as the API stored it
+    const wheelProgress = vi
+      .fn()
+      .mockReturnValueOnce(
+        of({ items: [{ member_id: 773, firstname: 'Alice', lastname: 'Martin', assignments: [] }] }),
+      )
+      .mockReturnValue(
+        of({
+          items: [
+            {
+              member_id: 773,
+              firstname: 'Alice',
+              lastname: 'Martin',
+              assignments: [{ id: 22, wheel_id: 1, assigned_at: 1797379200 }],
+            },
+          ],
+        }),
+      );
     TestBed.configureTestingModule({
       providers: [
         membershipWheelProgress,
@@ -39,10 +57,7 @@ describe('membershipWheelProgress', () => {
         {
           provide: CampaignService,
           useValue: {
-            wheelProgress: () =>
-              of({
-                items: [{ member_id: 773, firstname: 'Alice', lastname: 'Martin', assignments: [] }],
-              }),
+            wheelProgress,
             item: () => of({ id: 2, start_date: new Date(2026, 8, 1) }),
           },
         },
@@ -52,7 +67,7 @@ describe('membershipWheelProgress', () => {
     const store = TestBed.inject(membershipWheelProgress);
     const dispatcher = TestBed.inject(Dispatcher);
     TestBed.tick();
-    return { store, dispatcher, bulkCreate };
+    return { store, dispatcher, bulkCreate, wheelProgress };
   }
 
   const groupOf = (store: ReturnType<typeof setup>['store'], memberId: number) =>
@@ -72,6 +87,20 @@ describe('membershipWheelProgress', () => {
     ]);
     expect(store.error()).toBeNull();
     expect(store.selectedCount()).toBe(0);
+    expect(groupOf(store, 773)).toBe('Verte');
+  });
+
+  it('moves the members as the API stored them, whatever the answer of the save', () => {
+    const { store, dispatcher, bulkCreate, wheelProgress } = setup();
+    // An answer without the created assignments
+    bulkCreate.mockReturnValue(of([]));
+
+    dispatcher.dispatch(membershipWheelProgressEvents.toggle({ memberId: 773, wheelId: 1 }));
+    dispatcher.dispatch(membershipWheelProgressEvents.save());
+    TestBed.tick();
+
+    expect(wheelProgress).toHaveBeenCalledTimes(2);
+    expect(store.saving()).toBe(false);
     expect(groupOf(store, 773)).toBe('Verte');
   });
 });

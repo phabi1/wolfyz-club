@@ -89,7 +89,8 @@ export const membershipWheelProgressEvents = eventGroup({
     setDate: type<{ date: Date }>(),
     setSearch: type<{ search: string }>(),
     save: type<void>(),
-    saveSuccess: type<{ assignments: (WheelProgressAssignment & { member_id: number })[] }>(),
+    /** The members as the API gives them after the save */
+    saveSuccess: type<{ members: WheelProgressMember[] }>(),
     saveFailure: type<{ error: any }>(),
     undo: type<{ memberId: number; assignmentId: number }>(),
     undoSuccess: type<{ memberId: number; assignmentId: number }>(),
@@ -210,15 +211,10 @@ export const membershipWheelProgress = signalStore(
     on(membershipWheelProgressEvents.setDate, ({ payload: { date } }) => ({ date })),
     on(membershipWheelProgressEvents.setSearch, ({ payload: { search } }) => ({ search })),
     on(membershipWheelProgressEvents.save, () => ({ saving: true, error: null })),
-    on(membershipWheelProgressEvents.saveSuccess, ({ payload: { assignments } }, state) => ({
+    on(membershipWheelProgressEvents.saveSuccess, ({ payload: { members } }) => ({
       saving: false,
       selection: {},
-      members: state.members.map((member) => {
-        const added = assignments
-          .filter((assignment) => assignment.member_id === member.member_id)
-          .map(({ id, wheel_id, assigned_at }) => ({ id, wheel_id, assigned_at }));
-        return added.length ? { ...member, assignments: [...member.assignments, ...added] } : member;
-      }),
+      members,
     })),
     on(membershipWheelProgressEvents.saveFailure, ({ payload: { error } }) => ({
       saving: false,
@@ -283,9 +279,12 @@ export const membershipWheelProgress = signalStore(
             wheel_id: wheelId,
             assigned_at: assignedAt,
           }));
+          // The progress is read again once saved rather than rebuilt from the
+          // answer of the save: the members always move as the API stored them
           return wheelAssignmentService.bulkCreate(items).pipe(
+            switchMap(() => campaignService.wheelProgress(store.campaignId()!)),
             mapResponse({
-              next: (assignments) => membershipWheelProgressEvents.saveSuccess({ assignments }),
+              next: ({ items: members }) => membershipWheelProgressEvents.saveSuccess({ members }),
               error: (error) => membershipWheelProgressEvents.saveFailure({ error }),
             }),
           );

@@ -78,6 +78,13 @@ describe('Wheels page', () => {
         wheel: { id: 1, title: 'Jaune', color: '#FFFF00', parent_id: 0, parent_path: '/' },
       },
     ]);
+    // The progress read again, as the API stored it
+    http.expectOne('/api/membership/campaigns/2/wheel-progress').flush({
+      items: [
+        { ...progress[0], assignments: [{ id: 22, wheel_id: 1, assigned_at: 1797379200 }] },
+        progress[1],
+      ],
+    });
     await fixture.whenStable();
 
     expect(groups().map((g) => g.title)).toEqual(['Verte']);
