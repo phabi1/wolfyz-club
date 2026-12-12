@@ -4414,6 +4414,46 @@
         <source>Cancelled</source>
         <target>Annulées</target>
       </trans-unit>
+      <trans-unit id="notification.panel.title" datatype="html">
+        <source>Notifications</source>
+        <target>Notifications</target>
+      </trans-unit>
+      <trans-unit id="notification.panel.readAll" datatype="html">
+        <source> Mark all as read </source>
+        <target>Tout marquer comme lu</target>
+      </trans-unit>
+      <trans-unit id="notification.panel.error" datatype="html">
+        <source>The notifications could not be loaded.</source>
+        <target>Impossible de charger les notifications.</target>
+      </trans-unit>
+      <trans-unit id="notification.panel.retry" datatype="html">
+        <source>Retry</source>
+        <target>Réessayer</target>
+      </trans-unit>
+      <trans-unit id="notification.panel.empty" datatype="html">
+        <source>No notifications</source>
+        <target>Aucune notification</target>
+      </trans-unit>
+      <trans-unit id="notification.item.unread" datatype="html">
+        <source>(unread)</source>
+        <target>(non lue)</target>
+      </trans-unit>
+      <trans-unit id="notification.item.remove" datatype="html">
+        <source>Remove</source>
+        <target>Supprimer</target>
+      </trans-unit>
+      <trans-unit id="notification.panel.more" datatype="html">
+        <source> Older notifications </source>
+        <target>Notifications plus anciennes</target>
+      </trans-unit>
+      <trans-unit id="notification.bell.unread" datatype="html">
+        <source>Notifications (<x id="count" equiv-text="count"/> unread)</source>
+        <target>Notifications (<x id="count" equiv-text="count"/> non lues)</target>
+      </trans-unit>
+      <trans-unit id="notification.bell.label" datatype="html">
+        <source>Notifications</source>
+        <target>Notifications</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

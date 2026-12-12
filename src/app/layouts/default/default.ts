@@ -17,6 +17,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { distinctUntilChanged, filter, map, shareReplay, startWith, withLatestFrom } from 'rxjs';
 import { ImpersonationBanner } from '../../components/auth/impersonation-banner/impersonation-banner';
 import { Profile } from '../../components/auth/profile/profile';
+import { NotificationBell } from '../../components/notification/bell/bell';
 import { LAST_CAMPAIGN_KEY } from '../../guards/home-guard';
 import { AuthService } from '../../services/auth.service';
 import { campaignTabs } from './tabs';
@@ -34,6 +35,7 @@ import { campaignTabs } from './tabs';
     MatButtonModule,
     ImpersonationBanner,
     Profile,
+    NotificationBell,
   ],
   templateUrl: './default.html',
   styleUrls: ['./default.css'],

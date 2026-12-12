@@ -18,7 +18,12 @@ export function setup(config: any): ApplicationConfig {
       provideOAuthClient({
         resourceServer: {
           // The auth server's user API (/api/users) also requires the access token.
-          allowedUrls: [config.api.endpoint, `${config.auth.issuer}/api/`],
+          // The notifications service reads the inbox of the token's user.
+          allowedUrls: [
+            config.api.endpoint,
+            `${config.auth.issuer}/api/`,
+            ...(config.notifications?.endpoint ? [config.notifications.endpoint] : []),
+          ],
           sendAccessToken: true,
         },
       }),

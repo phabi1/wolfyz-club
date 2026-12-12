@@ -3,6 +3,9 @@
     "api": {
         "endpoint": "http://api-wolfzy.docker.localhost"
     },
+    "notifications": {
+        "endpoint": "https://notifications-wolfzy.docker.localhost"
+    },
     "auth": {
         "issuer": "https://auth-wolfzy.docker.localhost",
         "clientId": "club",
