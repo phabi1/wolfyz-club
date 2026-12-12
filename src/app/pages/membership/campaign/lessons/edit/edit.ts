@@ -12,8 +12,13 @@ import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dial
 import { ActivatedRoute, Router } from '@angular/router';
 import { Dispatcher } from '@ngrx/signals/events';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { firstValueFrom } from 'rxjs';
+import { catchError, firstValueFrom, forkJoin, of } from 'rxjs';
+import type { LessonTeacher } from '../../../../../models/membership/attendance';
+import type { Coach } from '../../../../../models/user/user';
+import { AttendanceService } from '../../../../../services/membership/attendance.service';
 import { LessonService } from '../../../../../services/membership/lesson.service';
+import { UserService } from '../../../../../services/user/user.service';
+import { pickedTeachers, teacherLabel, teacherOptions } from '../../../../../utils/teacher';
 import { membershipLessonDetailsEvents } from '../../../../../stores/membership/lessons/details';
 import { formatDay } from '../../../../../utils/date';
 
@@ -25,6 +30,8 @@ type LessonFormModel = {
   age_min: number;
   age_max: number;
   participant_max: number;
+  /** User ids of the teachers */
+  teachers: string[];
 };
 
 @Component({
@@ -37,12 +44,31 @@ type LessonFormModel = {
 export class Edit implements AfterViewInit {
   private readonly dialog = inject(MatDialog);
   private readonly lessonService = inject(LessonService);
+  private readonly attendanceService = inject(AttendanceService);
+  private readonly userService = inject(UserService);
   private readonly dispatcher = inject(Dispatcher);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
   private readonly formTpl = viewChild.required<TemplateRef<unknown>>('formTpl');
   private dialogRef: MatDialogRef<unknown> | null = null;
+
+  /** The teachers that can be picked, and those of the lesson when the dialog opened */
+  private teacherOptions: LessonTeacher[] = [];
+  private initialTeachers: string[] = [];
+
+  /** Hidden while the teachers are not loaded: saving them would remove the current ones */
+  private readonly teachersField: FormlyFieldConfig = {
+    key: 'teachers',
+    type: 'select',
+    hide: true,
+    props: {
+      label: 'Professeurs',
+      description: 'Ils pointent les présences du cours, les autres les consultent.',
+      multiple: true,
+      options: [],
+    },
+  };
 
   form = new FormGroup({});
   fields: FormlyFieldConfig[] = [
@@ -92,6 +118,7 @@ export class Edit implements AfterViewInit {
       props: { label: 'Nombre de participants', type: 'number', required: true },
       validators: { validation: [Validators.required] },
     },
+    this.teachersField,
   ];
 
   model: LessonFormModel = {
@@ -102,6 +129,7 @@ export class Edit implements AfterViewInit {
     age_min: 0,
     age_max: 0,
     participant_max: 0,
+    teachers: [],
   };
 
   async ngAfterViewInit(): Promise<void> {
@@ -149,6 +177,13 @@ export class Edit implements AfterViewInit {
       return;
     }
 
+    const teachers = this.teachersField.hide
+      ? null
+      : pickedTeachers(this.teacherOptions, this.initialTeachers, this.model.teachers);
+    if (teachers) {
+      await firstValueFrom(this.attendanceService.saveTeachers(campaignId, lessonId, teachers));
+    }
+
     this.dispatcher.dispatch(membershipLessonDetailsEvents.load({ id: lessonId }));
     this.dialogRef?.close('submitted');
     await this.router.navigate(['../'], { relativeTo: this.route });
@@ -177,9 +212,26 @@ export class Edit implements AfterViewInit {
       return;
     }
 
-    const lesson = await firstValueFrom(this.lessonService.item(campaignId, lessonId));
+    const [lesson, teachers, coaches] = await firstValueFrom(
+      forkJoin([
+        this.lessonService.item(campaignId, lessonId),
+        this.attendanceService.teachers(campaignId, lessonId).pipe(catchError(() => of(null))),
+        // Without the coaches, the current teachers can still be removed
+        this.userService.coaches().pipe(catchError(() => of([] as Coach[]))),
+      ]),
+    );
     if (!lesson?.id) {
       return;
+    }
+
+    if (teachers) {
+      this.teacherOptions = teacherOptions(coaches, teachers);
+      this.initialTeachers = teachers.map((teacher) => teacher.user_id);
+      this.teachersField.props!.options = this.teacherOptions.map((option) => ({
+        label: teacherLabel(option),
+        value: option.user_id,
+      }));
+      this.teachersField.hide = false;
     }
 
     this.model = {
@@ -190,6 +242,7 @@ export class Edit implements AfterViewInit {
       age_min: lesson.age_min || 0,
       age_max: lesson.age_max || 0,
       participant_max: lesson.participant_max || 0,
+      teachers: [...this.initialTeachers],
     };
   }
 

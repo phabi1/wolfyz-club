@@ -48,14 +48,22 @@
               {{ item.age_min ?? 'N/A' }} - {{ item.age_max ?? 'N/A' }}
             </dd>
           </div>
+          <div>
+            <dt class="m-0 text-xs uppercase tracking-[0.04em] text-slate-500 dark:text-(--mat-sys-on-surface-variant)">Professeurs</dt>
+            <dd class="mt-1 text-[0.95rem] font-medium text-slate-900 dark:text-(--mat-sys-on-surface)">
+              @if (store.teachers(); as teachers) {
+                @if (teachers.length) {
+                  {{ teacherNames(teachers) }}
+                } @else {
+                  <span class="italic font-normal text-slate-500 dark:text-(--mat-sys-on-surface-variant)">Aucun professeur</span>
+                }
+              } @else {
+                <span class="font-normal text-slate-500 dark:text-(--mat-sys-on-surface-variant)">N/A</span>
+              }
+            </dd>
+          </div>
         </dl>
       </section>
-
-      <app-membership-lesson-teachers
-        [campaignId]="item.campaign_id"
-        [lessonId]="item.id"
-        [editable]="canEdit"
-      ></app-membership-lesson-teachers>
     </div>
     <app-ui-datagrid
       [rows]="store.participants()"

@@ -11,8 +11,12 @@ import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { firstValueFrom } from 'rxjs';
+import { catchError, firstValueFrom, map, of } from 'rxjs';
+import type { LessonTeacher } from '../../../../../models/membership/attendance';
+import { AttendanceService } from '../../../../../services/membership/attendance.service';
 import { LessonService } from '../../../../../services/membership/lesson.service';
+import { UserService } from '../../../../../services/user/user.service';
+import { pickedTeachers, teacherLabel, teacherOptions } from '../../../../../utils/teacher';
 
 type LessonFormModel = {
   title: string;
@@ -21,6 +25,8 @@ type LessonFormModel = {
   lesson_start: string;
   lesson_end: string;
   participant_max: number;
+  /** User ids of the teachers */
+  teachers: string[];
 };
 
 @Component({
@@ -33,11 +39,15 @@ type LessonFormModel = {
 export class New implements AfterViewInit {
   private readonly dialog = inject(MatDialog);
   private readonly lessonService = inject(LessonService);
+  private readonly attendanceService = inject(AttendanceService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
   private readonly formTpl = viewChild.required<TemplateRef<unknown>>('formTpl');
   private dialogRef: MatDialogRef<unknown> | null = null;
+
+  /** The coaches that can be picked as teachers */
+  private teacherOptions: LessonTeacher[] = [];
 
   form = new FormGroup({});
   fields: FormlyFieldConfig[] = [
@@ -91,6 +101,24 @@ export class New implements AfterViewInit {
         min: 0,
       },
     },
+    {
+      key: 'teachers',
+      type: 'select',
+      props: {
+        label: 'Professeurs',
+        description: 'Ils pointent les présences du cours, les autres les consultent.',
+        multiple: true,
+        options: inject(UserService)
+          .coaches()
+          .pipe(
+            catchError(() => of([])),
+            map((coaches) => {
+              this.teacherOptions = teacherOptions(coaches);
+              return this.teacherOptions.map((option) => ({ label: teacherLabel(option), value: option.user_id }));
+            }),
+          ),
+      },
+    },
   ];
   model: LessonFormModel = this.defaultModel();
 
@@ -135,6 +163,11 @@ export class New implements AfterViewInit {
       return;
     }
 
+    const teachers = pickedTeachers(this.teacherOptions, [], this.model.teachers);
+    if (teachers) {
+      await firstValueFrom(this.attendanceService.saveTeachers(campaignId, created.id, teachers));
+    }
+
     this.dialogRef?.close('submitted');
     await this.router.navigate(['../', created.id], { relativeTo: this.route });
   }
@@ -174,6 +207,7 @@ export class New implements AfterViewInit {
       lesson_start: '18:00',
       lesson_end: '19:00',
       participant_max: 0,
+      teachers: [],
     };
   }
 

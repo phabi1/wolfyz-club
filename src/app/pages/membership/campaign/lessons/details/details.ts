@@ -11,11 +11,12 @@ import { DatagridColumn } from '../../../../../components/ui/datagrid/column';
 import { AuthService } from '../../../../../services/auth.service';
 import { ATTENDANCE_VIEW } from '../../../../../models/user/permission';
 import { lastLessonDate } from '../../../../../utils/lesson';
-import { LessonTeachers } from '../../../../../components/membership/lesson/teachers/teachers';
+import type { LessonTeacher } from '../../../../../models/membership/attendance';
+import { teacherLabel } from '../../../../../utils/teacher';
 
 @Component({
   selector: 'app-pages-membership-campaign-lessons-details',
-  imports: [Page, Badge, RouterOutlet, Datagrid, LessonTeachers],
+  imports: [Page, Badge, RouterOutlet, Datagrid],
   providers: [membershipLessonDetails],
   templateUrl: './details.html',
   styleUrl: './details.css',
@@ -92,6 +93,11 @@ export class Details {
       hour: '2-digit',
       minute: '2-digit',
     }).format(parsed);
+  }
+
+  /** The teachers take the attendance of the lesson: picked in the edition */
+  teacherNames(teachers: LessonTeacher[]): string {
+    return teachers.map(teacherLabel).join(', ');
   }
 
   participantsLabel(current?: number | null, max?: number | null): string {

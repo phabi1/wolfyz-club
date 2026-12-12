@@ -3759,22 +3759,6 @@
         <source>Read only</source>
         <target>Lecture seule</target>
       </trans-unit>
-      <trans-unit id="membership.lesson.teachers.title" datatype="html">
-        <source>Teachers</source>
-        <target>Professeurs</target>
-      </trans-unit>
-      <trans-unit id="membership.lesson.teachers.help" datatype="html">
-        <source>They take the attendance of the lesson. The other users only view it.</source>
-        <target>Ils pointent les présences du cours. Les autres utilisateurs les consultent seulement.</target>
-      </trans-unit>
-      <trans-unit id="membership.lesson.teachers.noCoach" datatype="html">
-        <source>No user can take the attendance: give them the permission through a role.</source>
-        <target>Aucun utilisateur ne peut pointer les présences : donnez-leur la permission par un rôle.</target>
-      </trans-unit>
-      <trans-unit id="membership.lesson.teachers.saved" datatype="html">
-        <source>Teachers saved</source>
-        <target>Professeurs enregistrés</target>
-      </trans-unit>
       <trans-unit id="membership.attendance.readOnly.permission" datatype="html">
         <source>You can view the attendance but not take it.</source>
         <target>Vous pouvez consulter les présences mais pas les pointer.</target>
