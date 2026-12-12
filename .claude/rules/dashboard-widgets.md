@@ -43,6 +43,3 @@ not have its permission.
   the `permissions` needed to read it (in `<Module>Presets.php`). A source
   that no preset uses answers 404.
 - A unit test of the source.
-
-Some older widgets still call business services directly; move them to a
-source when changing them.

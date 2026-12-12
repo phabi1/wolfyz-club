@@ -5,18 +5,15 @@ import {
   computed,
   effect,
   inject,
+  input,
   signal,
   viewChild,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { BarController, BarElement, CategoryScale, Chart, LinearScale, Tooltip } from 'chart.js';
-import {
-  AgeDistribution as AgeDistributionData,
-  SubscriptionService,
-} from '../../../../../services/membership/subscription.service';
+import { DashboardService } from '../../../../../services/dashboard/dashboard.service';
 import { ThemeService } from '../../../../../services/ui/theme.service';
 import { formatDate } from '../../../../../utils/date';
-import { campaignIdSnapshot } from '../../../../../utils/route';
+import { DASHBOARD_SOURCE_PARAMS } from '../../../../ui/dashboard/widget-registry';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 
@@ -29,6 +26,16 @@ const COLORS = {
 
 type AgeBar = { age: number; count: number };
 
+/** Data of the source (subscriptions-by-age) */
+export type AgeDistributionData = {
+  /** Date the ages are computed at (YYYY-MM-DD) */
+  reference_date: string;
+  /** age -> number of members */
+  ages: Record<string, number>;
+  /** members without a usable birthdate */
+  unknown: number;
+};
+
 @Component({
   selector: 'app-age-distribution',
   imports: [],
@@ -36,13 +43,16 @@ type AgeBar = { age: number; count: number };
   styleUrls: ['./age-distribution.css'],
 })
 export class AgeDistribution {
-  private readonly subscriptionService = inject(SubscriptionService);
-  private readonly campaignId = campaignIdSnapshot(inject(ActivatedRoute));
+  private readonly dashboardService = inject(DashboardService);
+  private readonly params = inject(DASHBOARD_SOURCE_PARAMS);
   private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly dark = inject(ThemeService).dark;
   private chart: Chart<'bar'> | null = null;
   /** Theme the chart was drawn for (drawn again when it changes) */
   private chartDark = false;
+
+  /** Source of the preset (subscriptions-by-age) */
+  readonly source = input.required<string>();
 
   readonly loading = signal(true);
   readonly error = signal(false);
@@ -98,20 +108,23 @@ export class AgeDistribution {
   readonly rows = computed(() => this.bars().filter((bar) => bar.count > 0));
 
   constructor() {
-    if (this.campaignId) {
-      this.subscriptionService.countByAge(this.campaignId).subscribe({
-        next: (data) => {
-          this.data.set(data);
-          this.loading.set(false);
-        },
-        error: () => {
-          this.error.set(true);
-          this.loading.set(false);
-        },
-      });
-    } else {
-      this.loading.set(false);
-    }
+    effect((onCleanup) => {
+      this.loading.set(true);
+      this.error.set(false);
+      const subscription = this.dashboardService
+        .source<AgeDistributionData>(this.source(), this.params)
+        .subscribe({
+          next: ({ data }) => {
+            this.data.set(data);
+            this.loading.set(false);
+          },
+          error: () => {
+            this.error.set(true);
+            this.loading.set(false);
+          },
+        });
+      onCleanup(() => subscription.unsubscribe());
+    });
 
     effect(() => {
       const canvas = this.canvas()?.nativeElement;
