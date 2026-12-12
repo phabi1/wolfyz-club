@@ -1,0 +1,97 @@
+@if (enabled) {
+  <button
+    type="button"
+    mat-icon-button
+    class="bell"
+    cdkOverlayOrigin
+    #origin="cdkOverlayOrigin"
+    [attr.aria-label]="buttonLabel()"
+    [attr.aria-expanded]="open()"
+    aria-haspopup="dialog"
+    (click)="toggle()"
+  >
+    <mat-icon
+      [matBadge]="badge()"
+      [matBadgeHidden]="!badge()"
+      matBadgeColor="warn"
+      aria-hidden="true"
+      >{{ badge() ? 'notifications_active' : 'notifications' }}</mat-icon
+    >
+  </button>
+
+  <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="origin"
+    [cdkConnectedOverlayOpen]="open()"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayHasBackdrop]="true"
+    cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+    [cdkConnectedOverlayViewportMargin]="8"
+    [cdkConnectedOverlayPush]="true"
+    (backdropClick)="close()"
+    (detach)="close()"
+    (overlayKeydown)="$event.key === 'Escape' && close()"
+  >
+    <section class="panel" role="dialog" aria-labelledby="notification-panel-title" cdkTrapFocus [cdkTrapFocusAutoCapture]="true">
+      <header class="panel-header">
+        <h2 id="notification-panel-title" i18n="@@notification.panel.title">Notifications</h2>
+        @if (unreadCount() > 0) {
+          <button type="button" mat-button class="read-all" (click)="markAllRead()" i18n="@@notification.panel.readAll">
+            Mark all as read
+          </button>
+        }
+      </header>
+
+      @if (error()) {
+        <div class="state">
+          <p i18n="@@notification.panel.error">The notifications could not be loaded.</p>
+          <button type="button" mat-button (click)="load()" i18n="@@notification.panel.retry">Retry</button>
+        </div>
+      } @else if (!items().length && loading()) {
+        <div class="state"><mat-spinner diameter="28"></mat-spinner></div>
+      } @else if (!items().length) {
+        <div class="state empty">
+          <mat-icon aria-hidden="true">notifications_none</mat-icon>
+          <p i18n="@@notification.panel.empty">No notifications</p>
+        </div>
+      } @else {
+        <ul class="items">
+          @for (item of items(); track item.id) {
+            <li class="item" [class.unread]="!item.read">
+              <button type="button" class="item-main" (click)="select(item)">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="content">
+                  <span class="title">{{ item.title }}</span>
+                  @if (item.body) {
+                    <span class="body">{{ item.body }}</span>
+                  }
+                  <time class="time" [attr.datetime]="item.createdAt.toISOString()">{{ ago(item.createdAt) }}</time>
+                </span>
+                @if (!item.read) {
+                  <span class="cdk-visually-hidden" i18n="@@notification.item.unread">(unread)</span>
+                }
+              </button>
+              <button
+                type="button"
+                mat-icon-button
+                class="remove"
+                (click)="remove(item, $event)"
+                aria-label="Remove"
+                i18n-aria-label="@@notification.item.remove"
+              >
+                <mat-icon aria-hidden="true">close</mat-icon>
+              </button>
+            </li>
+          }
+        </ul>
+        @if (next()) {
+          <div class="more">
+            <button type="button" mat-button [disabled]="loading()" (click)="loadMore()" i18n="@@notification.panel.more">
+              Older notifications
+            </button>
+          </div>
+        }
+      }
+    </section>
+  </ng-template>
+}
