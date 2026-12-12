@@ -50,10 +50,10 @@ describe('Profile', () => {
     expect(navigate).toHaveBeenCalledWith('/auth/signout');
   });
 
-  it('links to the settings and the appearance from its menu', async () => {
+  it('links to the settings from its menu, not to the appearance', async () => {
     const menu = await openMenu(await render('Jane Doe'));
     expect(menu.querySelector('a.settings')?.getAttribute('href')).toBe('/settings');
-    expect(menu.querySelector('a.appearance')?.getAttribute('href')).toBe('/settings/appearance');
+    expect(menu.querySelector('a[href="/settings/appearance"]')).toBeNull();
   });
 });
 
