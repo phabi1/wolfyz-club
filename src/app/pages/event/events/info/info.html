@@ -1,37 +1,37 @@
 <ng-template #dialogTpl>
-  <h1 mat-dialog-title>Participant Info</h1>
+  <h1 mat-dialog-title i18n="@@event.participant.info.title">Participant</h1>
   @if (store.loading()) {
     <div mat-dialog-content class="dialog-content">
-      <p class="state-message">Loading participant...</p>
+      <p class="state-message" i18n="@@event.participant.info.loading">Loading participant...</p>
     </div>
   } @else if (store.item(); as participant) {
     <div mat-dialog-content class="dialog-content">
       <section class="block">
-        <h2 class="block-title">Participant</h2>
+        <h2 class="block-title" i18n="@@event.new.step.participant">Participant</h2>
         <app-ui-details>
-          <ng-template appUiDetailItem label="Firstname">
+          <ng-template appUiDetailItem label="First name" i18n-label="@@event.participant.firstname">
             {{ participant.firstname | notProvided }}
           </ng-template>
-          <ng-template appUiDetailItem label="Lastname">
+          <ng-template appUiDetailItem label="Last name" i18n-label="@@event.participant.lastname">
             {{ participant.lastname | notProvided }}
           </ng-template>
-          <ng-template appUiDetailItem label="Ticket">
+          <ng-template appUiDetailItem label="Ticket" i18n-label="@@event.participant.ticket">
             {{ participant.ticket?.title | notProvided }}
           </ng-template>
-          <ng-template appUiDetailItem label="Status">
+          <ng-template appUiDetailItem label="Status" i18n-label="@@event.participant.status">
             <app-event-participant-status-badge [status]="participant.status"></app-event-participant-status-badge>
             @if (isCancelled(participant) && participant.cancelled_at) {
               <span class="ml-1">({{ participant.cancelled_at * 1000 | date }})</span>
             }
           </ng-template>
-          <ng-template appUiDetailItem label="Registered At">
+          <ng-template appUiDetailItem label="Registered at" i18n-label="@@event.participant.registeredAt">
             {{ participant.checkout?.created_at | notProvided }}
           </ng-template>
         </app-ui-details>
       </section>
 
       <section class="block">
-        <h2 class="block-title">Fields For This Ticket</h2>
+        <h2 class="block-title" i18n="@@event.participant.info.fields">Fields of this ticket</h2>
         @if (availableFields().length > 0) {
           <app-ui-details>
             @for (field of availableFields(); track field.id) {
@@ -41,7 +41,7 @@
             }
           </app-ui-details>
         } @else {
-          <p class="state-message">No specific fields for this ticket.</p>
+          <p class="state-message" i18n="@@event.participant.info.noField">No specific fields for this ticket.</p>
         }
       </section>
 
@@ -83,18 +83,18 @@
       }
 
       <section class="block">
-        <h2 class="block-title">Payer</h2>
+        <h2 class="block-title" i18n="@@event.participant.info.payer">Payer</h2>
         <app-ui-details>
-          <ng-template appUiDetailItem label="Firstname">
+          <ng-template appUiDetailItem label="First name" i18n-label="@@event.participant.firstname">
             {{ participant.payer?.firstname | notProvided }}
           </ng-template>
-          <ng-template appUiDetailItem label="Lastname">
+          <ng-template appUiDetailItem label="Last name" i18n-label="@@event.participant.lastname">
             {{ participant.payer?.lastname | notProvided }}
           </ng-template>
-          <ng-template appUiDetailItem label="Email">
+          <ng-template appUiDetailItem label="Email" i18n-label="@@event.participant.email">
             {{ participant.payer?.email | notProvided }}
           </ng-template>
-          <ng-template appUiDetailItem label="Phone">
+          <ng-template appUiDetailItem label="Phone" i18n-label="@@event.participant.phone">
             {{ participant.payer?.phone | notProvided }}
           </ng-template>
         </app-ui-details>
@@ -102,7 +102,7 @@
     </div>
   } @else {
     <div mat-dialog-content class="dialog-content">
-      <p class="state-message">No participant found.</p>
+      <p class="state-message" i18n="@@event.participant.info.notFound">No participant found.</p>
     </div>
   }
   <div mat-dialog-actions>
@@ -117,6 +117,6 @@
         Cancel participants
       </button>
     }
-    <button mat-button mat-dialog-close>Close</button>
+    <button mat-button mat-dialog-close i18n="@@common.button.close">Close</button>
   </div>
 </ng-template>

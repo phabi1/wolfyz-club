@@ -52,13 +52,13 @@ export class Details {
   }
   public readonly pageActions: PageAction[] = [
     {
-      label: 'Edit',
+      label: $localize`:@@common.button.edit:Edit`,
       handler: () => {
         this.router.navigate(['configure'], { relativeTo: this.route });
       },
     },
     {
-      label: 'Copy',
+      label: $localize`:@@common.button.copy:Copy`,
       handler: () => {
         this.router.navigate(['copy'], { relativeTo: this.route });
       },
@@ -67,15 +67,15 @@ export class Details {
 
   public participantColums: DatagridColumn[] = [
     {
-      header: 'Firstname',
+      header: $localize`:@@event.participant.firstname:First name`,
       name: 'firstname',
     },
     {
-      header: 'Lastname',
+      header: $localize`:@@event.participant.lastname:Last name`,
       name: 'lastname',
     },
     {
-      header: 'Ticket',
+      header: $localize`:@@event.participant.ticket:Ticket`,
       name: 'ticket',
       data: 'ticket.title',
     },
@@ -92,7 +92,7 @@ export class Details {
       cell: { type: 'badge', options: { mapping: CHECKOUT_STATUSES } },
     },
     {
-      header: 'Registered At',
+      header: $localize`:@@event.participant.registeredAt:Registered at`,
       name: 'registered_at',
       data: 'checkout.created_at',
     },
