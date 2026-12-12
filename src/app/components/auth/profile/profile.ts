@@ -21,7 +21,7 @@ const ROLE_LABELS: [string, string][] = [
 /**
  * The signed-in user, at the bottom of the menu: an avatar with their
  * initials (the ID token has no picture), their name (or email) and their
- * role; a menu for the settings, the appearance and the logout.
+ * role; a menu for the settings and the logout.
  */
 @Component({
   selector: 'app-auth-profile',
@@ -50,10 +50,6 @@ const ROLE_LABELS: [string, string][] = [
       <a mat-menu-item class="settings" routerLink="/settings">
         <mat-icon aria-hidden="true">settings</mat-icon>
         <span>{{ settingsLabel }}</span>
-      </a>
-      <a mat-menu-item class="appearance" routerLink="/settings/appearance">
-        <mat-icon aria-hidden="true">palette</mat-icon>
-        <span>{{ appearanceLabel }}</span>
       </a>
       <button type="button" mat-menu-item class="logout" (click)="logout()">
         <mat-icon aria-hidden="true">logout</mat-icon>
@@ -121,7 +117,6 @@ export class Profile {
 
   readonly logoutLabel = $localize`:@@common.button.logout:Logout`;
   readonly settingsLabel = $localize`:@@settings.title:Settings`;
-  readonly appearanceLabel = $localize`:@@appearance.title:Appearance`;
   readonly menuLabel = $localize`:@@profile.menu:Account menu`;
 
   readonly name = this.authService.displayName;
