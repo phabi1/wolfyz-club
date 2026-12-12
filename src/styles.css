@@ -55,7 +55,32 @@
     @apply opacity-100;
   }
 
+  /*
+   * Sections: a light gradient to the accent of the chosen palette (see
+   * material-theme.scss), in the light and the dark themes; the border and
+   * the shadow stay gray
+   */
   .paper {
-    @apply rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm dark:border-(--mat-sys-outline-variant) dark:bg-(--mat-sys-surface-container) dark:text-(--mat-sys-on-surface);
+    @apply rounded-2xl border border-slate-200 p-5 shadow-sm dark:border-(--mat-sys-outline-variant);
+    color: var(--mat-sys-on-surface);
+    background: linear-gradient(
+      165deg,
+      light-dark(var(--mat-sys-surface-container-lowest), var(--mat-sys-surface-container)) 0%,
+      light-dark(
+          color-mix(in srgb, var(--app-accent-start) 35%, var(--mat-sys-surface-container-lowest)),
+          color-mix(in srgb, var(--app-accent-start) 30%, var(--mat-sys-surface-container))
+        )
+        100%
+    );
+  }
+
+  /* The main section of a page (a lesson, a period, a member): more marked */
+  .paper.accent-card {
+    background: linear-gradient(
+      165deg,
+      light-dark(var(--mat-sys-surface-container-lowest), var(--mat-sys-surface-container)) 0%,
+      var(--app-accent-start) 70%,
+      var(--app-accent-end) 100%
+    );
   }
 }

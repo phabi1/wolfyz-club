@@ -90,3 +90,39 @@ body {
   margin: 0;
   height: 100%;
 }
+
+// Every button with a background, like the tonal buttons (the colors of the
+// chosen palette, light and dark): text (mat-button), raised
+// (mat-raised-button, e.g. the actions of the pages) and outlined
+// (mat-stroked-button). The filled buttons (mat-flat-button) stay the main
+// action, in the primary color; the icon buttons keep no background.
+html {
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--mat-sys-on-secondary-container),
+      text-state-layer-color: var(--mat-sys-on-secondary-container),
+      text-ripple-color: color-mix(in srgb, var(--mat-sys-on-secondary-container) 12%, transparent),
+      text-horizontal-padding: 16px,
+      protected-container-color: var(--mat-sys-secondary-container),
+      protected-label-text-color: var(--mat-sys-on-secondary-container),
+      protected-state-layer-color: var(--mat-sys-on-secondary-container),
+      protected-ripple-color: color-mix(in srgb, var(--mat-sys-on-secondary-container) 12%, transparent),
+      outlined-label-text-color: var(--mat-sys-on-secondary-container),
+      outlined-state-layer-color: var(--mat-sys-on-secondary-container),
+      outlined-ripple-color: color-mix(in srgb, var(--mat-sys-on-secondary-container) 12%, transparent),
+    )
+  );
+}
+
+// No token for the background of the text and outlined buttons
+.mat-mdc-button,
+.mat-mdc-outlined-button {
+  &:not(:disabled):not(.mat-mdc-button-disabled) {
+    background-color: var(--mat-sys-secondary-container);
+  }
+
+  &:disabled,
+  &.mat-mdc-button-disabled {
+    background-color: color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent);
+  }
+}
