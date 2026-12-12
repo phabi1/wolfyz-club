@@ -14,7 +14,16 @@ describe('DefaultLayout', () => {
       imports: [DefaultLayout],
       providers: [
         provideRouter([]),
-        { provide: AuthService, useValue: { impersonator: signal(null), displayName: signal('') } },
+        {
+          provide: AuthService,
+          useValue: {
+            impersonator: signal(null),
+            displayName: signal(''),
+            roles: signal([]),
+            permissions: signal([]),
+            hasPermission: () => true,
+          },
+        },
       ],
     }).compileComponents();
 

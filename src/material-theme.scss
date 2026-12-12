@@ -9,18 +9,41 @@ html {
   height: 100%;
   @include mat.theme(
     (
-      typography: Roboto,
+      typography: (
+        plain-family: (Inter, 'Segoe UI', sans-serif),
+        brand-family: (Inter, 'Segoe UI', sans-serif),
+      ),
       density: 0,
     )
   );
 }
 
 // Color themes, chosen on the Appearance page (ThemeService sets data-palette
-// on the document). Also set on an element: the previews of that page.
-// Each one also gives the colors of the sidebar in the light theme, of the
-// glows of the page background (see default.css and styles.css) and of the
-// accents of the widgets: tinted tiles of icons, hover, focus.
+// on the document, Loups by default). Also set on an element: the previews of
+// that page. Each one also gives the accents of the application (tokens
+// --app-accent-*): the active link of the menus and of the tab bar, the tinted
+// tiles of icons, the main sections, hover and focus.
 html,
+[data-palette='loups'] {
+  // The colors of the logo: red, charcoal gray
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$red-palette,
+        tertiary: mat.$orange-palette,
+      ),
+    )
+  );
+  --app-accent-text: light-dark(#b91c1c, #fca5a5);
+  --app-accent-start: light-dark(#fee2e2, #41181a);
+  --app-accent-end: light-dark(#fdecec, #2f1b1c);
+  --app-accent-border: light-dark(#fecaca, #4a2224);
+  --app-accent-hover: light-dark(#fef2f2, #41181a);
+  --app-accent-hover-border: #fca5a5;
+  --app-accent-focus: light-dark(#dc2626, #fca5a5);
+  --app-brand: #c62828;
+}
+
 [data-palette='azur'] {
   @include mat.theme(
     (
@@ -30,42 +53,93 @@ html,
       ),
     )
   );
-  --app-sidebar: #0f1e3a;
-  --app-sidebar-active: rgb(56 189 248 / 0.2);
-  --app-sidebar-on-active: #e0f2fe;
-  --app-glow-start: #e0f2fe;
-  --app-glow-end: #dbeafe;
   --app-accent-text: light-dark(#0369a1, #94d6f9);
   --app-accent-start: light-dark(#e0f2fe, #102e41);
-  --app-accent-end: light-dark(#dbeafe, #102541);
+  --app-accent-end: light-dark(#eaf6fe, #102541);
   --app-accent-border: light-dark(#bae6fd, #103041);
   --app-accent-hover: light-dark(#f0f9ff, #102e41);
   --app-accent-hover-border: #7dd3fc;
   --app-accent-focus: light-dark(#0284c7, #94d7f9);
+  --app-brand: #0277bd;
 }
 
-// The colors of the logo: red, charcoal gray
-[data-palette='loups'] {
-  @include mat.theme(
+// The styles of the application, in every color theme (ThemeService sets
+// data-style on the document, Glace by default; also set on the previews of
+// the Appearance page). Their tokens, read by the layout and the components:
+//   page, cards (--app-page, --app-card, --app-radius, --app-shadow),
+//   controls (--app-radius-control: buttons, choices of the attendance),
+//   menus (--app-menu*: the sidebar, the bars of the phones).
+//
+// Glace: neutral surfaces, white cards with a soft shadow, round corners,
+// the menus of the color of the cards, the active link tinted.
+html,
+[data-style='glace'] {
+  --app-page: light-dark(#f5f5f6, #121214);
+  --app-card: light-dark(#ffffff, #1c1c1f);
+  --app-card-border: light-dark(transparent, #2c2c31);
+  --app-line: light-dark(#e7e7ea, #2c2c31);
+  --app-radius: 20px;
+  --app-radius-control: 9999px;
+  --app-menu: light-dark(#ffffff, #18181b);
+  --app-menu-line: var(--app-line);
+  --app-menu-link: color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent);
+  --app-menu-active: var(--app-accent-start);
+  --app-menu-on-active: var(--app-accent-text);
+  --app-font-display: Inter, 'Segoe UI', sans-serif;
+}
+
+// Meute: sporty like a jersey, charcoal menus (light and dark), the active
+// link in the solid color of the palette, condensed titles in capitals
+// (styles.css), sharp corners, cards with a thin border
+[data-style='meute'] {
+  --app-page: light-dark(#f6f5f4, #121214);
+  --app-card: light-dark(#ffffff, #1c1c1f);
+  --app-card-border: light-dark(#e6e3e0, #2c2c31);
+  --app-line: light-dark(#e6e3e0, #2c2c31);
+  --app-radius: 10px;
+  --app-radius-control: 8px;
+  --app-menu: light-dark(#1f1f22, #0f0f11);
+  --app-menu-line: transparent;
+  --app-menu-link: rgb(255 255 255 / 0.18);
+  --app-menu-active: var(--app-brand);
+  --app-menu-on-active: #fff;
+  --app-font-display: 'Barlow Condensed', Inter, 'Segoe UI', sans-serif;
+}
+
+html {
+  --app-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 16px -4px rgb(16 24 40 / 0.07);
+  --app-ok: #16a34a;
+  --app-error: #dc2626;
+}
+
+html[data-style='meute'] {
+  --app-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 1px 3px rgb(0 0 0 / 0.06);
+}
+
+html.dark {
+  --app-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+// The menu along the edge of the page, without rounded corners
+html {
+  @include mat.sidenav-overrides(
     (
-      color: (
-        primary: mat.$red-palette,
-        tertiary: mat.$orange-palette,
-      ),
+      container-shape: 0,
     )
   );
-  --app-sidebar: #1f1f23;
-  --app-sidebar-active: rgb(248 113 113 / 0.22);
-  --app-sidebar-on-active: #fee2e2;
-  --app-glow-start: #fee2e2;
-  --app-glow-end: #f1f5f9;
-  --app-accent-text: light-dark(#b91c1c, #fca5a5);
-  --app-accent-start: light-dark(#fee2e2, #41181a);
-  --app-accent-end: light-dark(#f5e7e7, #2f1b1c);
-  --app-accent-border: light-dark(#fecaca, #4a2224);
-  --app-accent-hover: light-dark(#fef2f2, #41181a);
-  --app-accent-hover-border: #fca5a5;
-  --app-accent-focus: light-dark(#dc2626, #fca5a5);
+}
+
+// Buttons with the corners of the style
+html {
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--app-radius-control),
+      protected-container-shape: var(--app-radius-control),
+      outlined-container-shape: var(--app-radius-control),
+      text-container-shape: var(--app-radius-control),
+      tonal-container-shape: var(--app-radius-control),
+    )
+  );
 }
 
 html {
@@ -82,7 +156,7 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  background-color: var(--app-page);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 

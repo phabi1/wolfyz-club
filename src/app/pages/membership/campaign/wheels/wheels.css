@@ -266,7 +266,7 @@
   .toolbar-actions {
     position: fixed;
     right: 0;
-    bottom: 0;
+    bottom: var(--app-tabbar);
     left: 0;
     z-index: 20;
     gap: 0.5rem;
