@@ -138,7 +138,16 @@ export const membershipSubscriptionList = signalStore(
               sort: store.sort(),
               order: store.order(),
               search: store.search(),
-              fields: ['id', 'member', 'license_type', 'license_taken_at'],
+              // Only what the list shows of the member
+              fields: [
+                'id',
+                'license_type',
+                'license_taken_at',
+                'member.firstname',
+                'member.lastname',
+                'member.gender',
+                'member.birthdate',
+              ],
             })
             .pipe(
               mapResponse({
