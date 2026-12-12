@@ -32,10 +32,10 @@ type State = {
 const initialState: State = {
   loading: false,
   columns: [
-    { name: 'id', header: 'ID' },
-    { name: 'title', header: $localize`:@@event.form.title:Title`, data: 'title' },
-    { name: 'event_type', header: $localize`:@@event.form.eventType:Type`, data: 'event_type', cell: 'event-type' },
-    { name: 'event_start', header: $localize`:@@event.form.eventStart:Start`, data: 'event_start', type: 'date' },
+    { name: 'id', mobile: 'hide', header: 'ID' },
+    { name: 'title', mobile: 'title', header: $localize`:@@event.form.title:Title`, data: 'title' },
+    { name: 'event_type', mobile: 'aside', header: $localize`:@@event.form.eventType:Type`, data: 'event_type', cell: 'event-type' },
+    { name: 'event_start', mobile: 'subtitle', header: $localize`:@@event.form.eventStart:Start`, data: 'event_start', type: 'date' },
     { name: 'event_end', header: $localize`:@@event.form.eventEnd:End`, data: 'event_end', type: 'date' },
     {
       name: 'participant_nb',

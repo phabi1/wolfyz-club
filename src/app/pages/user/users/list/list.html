@@ -11,6 +11,7 @@
     [fetching]="store.loading()"
     [rowActions]="rowActions"
     [currentPage]="store.page()"
+    [pageSize]="store.size()"
     [quickSearch]="true"
     [search]="store.search()"
     (rowClick)="open($event.row)"
