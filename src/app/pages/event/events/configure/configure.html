@@ -1,5 +1,5 @@
 @if (store.loading()) {
-  <p>Loading...</p>
+  <p i18n="@@common.label.loading">Loading...</p>
 } @else {
   <app-ui-page
     [headingTitle]="store.item().title"
@@ -62,7 +62,11 @@
       </div>
     </div>
     <div class="shrink-0">
-      {{ item.required ? 'Required' : 'Optional' }}
+      @if (item.required) {
+        <span i18n="@@event.form.fieldRequired">Required</span>
+      } @else {
+        <span i18n="@@event.form.fieldOptional">Optional</span>
+      }
     </div>
     <div class="shrink-0">
       @if(item.tickets.length === 0) {

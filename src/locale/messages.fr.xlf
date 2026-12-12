@@ -3875,6 +3875,354 @@
         <source>Nothing is refunded.</source>
         <target>Rien n'est remboursé.</target>
       </trans-unit>
+      <trans-unit id="common.button.copy" datatype="html">
+        <source>Copy</source>
+        <target>Copier</target>
+      </trans-unit>
+      <trans-unit id="common.button.deselectAll" datatype="html">
+        <source>Deselect All</source>
+        <target>Tout désélectionner</target>
+      </trans-unit>
+      <trans-unit id="common.button.export" datatype="html">
+        <source>Export</source>
+        <target>Exporter</target>
+      </trans-unit>
+      <trans-unit id="common.button.preview" datatype="html">
+        <source>Preview</source>
+        <target>Aperçu</target>
+      </trans-unit>
+      <trans-unit id="common.button.reorder" datatype="html">
+        <source>Reorder item</source>
+        <target>Déplacer l'élément</target>
+      </trans-unit>
+      <trans-unit id="common.button.selectAll" datatype="html">
+        <source>Select All</source>
+        <target>Tout sélectionner</target>
+      </trans-unit>
+      <trans-unit id="common.collection.deleteConfirm" datatype="html">
+        <source>Do you really want to delete this item?</source>
+        <target>Voulez-vous vraiment supprimer cet élément ?</target>
+      </trans-unit>
+      <trans-unit id="common.collection.dialog.addTitle" datatype="html">
+        <source>Add item</source>
+        <target>Ajouter un élément</target>
+      </trans-unit>
+      <trans-unit id="common.collection.dialog.editTitle" datatype="html">
+        <source>Edit item</source>
+        <target>Modifier l'élément</target>
+      </trans-unit>
+      <trans-unit id="common.column.actions" datatype="html">
+        <source>Actions</source>
+        <target>Actions</target>
+      </trans-unit>
+      <trans-unit id="common.confirmation.title" datatype="html">
+        <source>Confirmation</source>
+        <target>Confirmation</target>
+      </trans-unit>
+      <trans-unit id="common.form.field.upload.allowedTypes" datatype="html">
+        <source>Allowed file types: <x id="INTERPOLATION" equiv-text="{{ value }}"/></source>
+        <target>Types de fichier acceptés : <x id="INTERPOLATION" equiv-text="{{ value }}"/></target>
+      </trans-unit>
+      <trans-unit id="common.form.field.upload.maxFileSize" datatype="html">
+        <source>Maximum file size: <x id="INTERPOLATION" equiv-text="{{ value }}"/>.</source>
+        <target>Taille maximale du fichier : <x id="INTERPOLATION" equiv-text="{{ value }}"/>.</target>
+      </trans-unit>
+      <trans-unit id="common.form.field.upload.removeFile" datatype="html">
+        <source>Remove</source>
+        <target>Retirer</target>
+      </trans-unit>
+      <trans-unit id="common.form.field.upload.selectFile" datatype="html">
+        <source>Select File</source>
+        <target>Choisir un fichier</target>
+      </trans-unit>
+      <trans-unit id="common.form.field.upload.uploadInstruction" datatype="html">
+        <source>Upload your file here or drag and drop it into this area.</source>
+        <target>Choisissez votre fichier ou glissez-le dans cette zone.</target>
+      </trans-unit>
+      <trans-unit id="event.events.copy.dialog.nameLabel" datatype="html">
+        <source>New event name</source>
+        <target>Nom du nouvel événement</target>
+      </trans-unit>
+      <trans-unit id="event.events.copy.dialog.namePlaceholder" datatype="html">
+        <source>Event title</source>
+        <target>Titre de l'événement</target>
+      </trans-unit>
+      <trans-unit id="event.events.copy.dialog.title" datatype="html">
+        <source>Copy event</source>
+        <target>Copier l'événement</target>
+      </trans-unit>
+      <trans-unit id="event.events.copy.initializing" datatype="html">
+        <source>Initializing copy...</source>
+        <target>Préparation de la copie...</target>
+      </trans-unit>
+      <trans-unit id="event.events.copy.loading" datatype="html">
+        <source>Copy in progress...</source>
+        <target>Copie en cours...</target>
+      </trans-unit>
+      <trans-unit id="event.events.pageTitle" datatype="html">
+        <source>Events</source>
+        <target>Événements</target>
+      </trans-unit>
+      <trans-unit id="event.form.fieldOptional" datatype="html">
+        <source>Optional</source>
+        <target>Facultatif</target>
+      </trans-unit>
+      <trans-unit id="event.list.participantMax" datatype="html">
+        <source>Max participants</source>
+        <target>Participants max</target>
+      </trans-unit>
+      <trans-unit id="event.list.participants" datatype="html">
+        <source>Participants</source>
+        <target>Participants</target>
+      </trans-unit>
+      <trans-unit id="event.participant.email" datatype="html">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="event.participant.firstname" datatype="html">
+        <source>First name</source>
+        <target>Prénom</target>
+      </trans-unit>
+      <trans-unit id="event.participant.lastname" datatype="html">
+        <source>Last name</source>
+        <target>Nom</target>
+      </trans-unit>
+      <trans-unit id="event.participant.phone" datatype="html">
+        <source>Phone</source>
+        <target>Téléphone</target>
+      </trans-unit>
+      <trans-unit id="event.participant.ticket" datatype="html">
+        <source>Ticket</source>
+        <target>Billet</target>
+      </trans-unit>
+      <trans-unit id="event.participant.status" datatype="html">
+        <source>Status</source>
+        <target>Statut</target>
+      </trans-unit>
+      <trans-unit id="event.participant.registeredAt" datatype="html">
+        <source>Registered at</source>
+        <target>Inscrit le</target>
+      </trans-unit>
+      <trans-unit id="event.participant.info.title" datatype="html">
+        <source>Participant</source>
+        <target>Participant</target>
+      </trans-unit>
+      <trans-unit id="event.participant.info.loading" datatype="html">
+        <source>Loading participant...</source>
+        <target>Chargement du participant...</target>
+      </trans-unit>
+      <trans-unit id="event.participant.info.fields" datatype="html">
+        <source>Fields of this ticket</source>
+        <target>Champs de ce billet</target>
+      </trans-unit>
+      <trans-unit id="event.participant.info.noField" datatype="html">
+        <source>No specific fields for this ticket.</source>
+        <target>Aucun champ spécifique pour ce billet.</target>
+      </trans-unit>
+      <trans-unit id="event.participant.info.notFound" datatype="html">
+        <source>No participant found.</source>
+        <target>Participant introuvable.</target>
+      </trans-unit>
+      <trans-unit id="event.participant.info.payer" datatype="html">
+        <source>Payer</source>
+        <target>Payeur</target>
+      </trans-unit>
+      <trans-unit id="membership.campaign.settings.subtitle" datatype="html">
+        <source>Edit each campaign setting in dedicated fields.</source>
+        <target>Modifiez chaque réglage de la campagne dans son propre champ.</target>
+      </trans-unit>
+      <trans-unit id="membership.campaigns.pageSubtitle" datatype="html">
+        <source>View all campaigns</source>
+        <target>Toutes les campagnes</target>
+      </trans-unit>
+      <trans-unit id="membership.campaigns.pageTitle" datatype="html">
+        <source>Campaigns</source>
+        <target>Campagnes</target>
+      </trans-unit>
+      <trans-unit id="membership.lessons.pageSubtitle" datatype="html">
+        <source>Lessons Overview</source>
+        <target>Vue d'ensemble des cours</target>
+      </trans-unit>
+      <trans-unit id="membership.member.gender" datatype="html">
+        <source>Gender</source>
+        <target>Genre</target>
+      </trans-unit>
+      <trans-unit id="membership.requests.details.pageSubtitle" datatype="html">
+        <source>Request details</source>
+        <target>Détail de la demande</target>
+      </trans-unit>
+      <trans-unit id="membership.requests.participants.noLesson" datatype="html">
+        <source>No lesson assigned</source>
+        <target>Aucun cours attribué</target>
+      </trans-unit>
+      <trans-unit id="membership.requests.pay.invoiceEmailFailed" datatype="html">
+        <source>Unable to send invoice email.</source>
+        <target>Impossible d'envoyer la facture par e-mail.</target>
+      </trans-unit>
+      <trans-unit id="membership.requests.pay.invoiceEmailSent" datatype="html">
+        <source>Invoice email sent.</source>
+        <target>Facture envoyée par e-mail.</target>
+      </trans-unit>
+      <trans-unit id="membership.requests.pay.sendInvoiceEmail" datatype="html">
+        <source>Send invoice by email</source>
+        <target>Envoyer la facture par e-mail</target>
+      </trans-unit>
+      <trans-unit id="membership.requests.pay.sendingInvoiceEmail" datatype="html">
+        <source>Sending...</source>
+        <target>Envoi...</target>
+      </trans-unit>
+      <trans-unit id="membership.requests.summary.creationDate" datatype="html">
+        <source>Creation date</source>
+        <target>Date de création</target>
+      </trans-unit>
+      <trans-unit id="membership.subscription.list.bulkAction.takeLicense" datatype="html">
+        <source>License Taken</source>
+        <target>Licence prise</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.agreeExit" datatype="html">
+        <source>Agree exit</source>
+        <target>Autorisation de sortie</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.agreeImage" datatype="html">
+        <source>Agree image</source>
+        <target>Droit à l'image</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.contacts.owner" datatype="html">
+        <source>Owner</source>
+        <target>Titulaire</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.doctor" datatype="html">
+        <source>Doctor</source>
+        <target>Médecin</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.editLicense" datatype="html">
+        <source>Edit license</source>
+        <target>Modifier la licence</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.editMember" datatype="html">
+        <source>Edit member</source>
+        <target>Modifier l'adhérent</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.identityPhoto" datatype="html">
+        <source>Identity photo</source>
+        <target>Photo d'identité</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.license.subtitle" datatype="html">
+        <source>License information</source>
+        <target>Informations de la licence</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.license.title" datatype="html">
+        <source>License</source>
+        <target>Licence</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licensePaid" datatype="html">
+        <source>License paid</source>
+        <target>Licence payée</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken" datatype="html">
+        <source>License taken</source>
+        <target>Licence prise</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken.allSelected" datatype="html">
+        <source>Update all subscriptions of the campaign (except unselected ones).</source>
+        <target>Mettre à jour toutes les adhésions de la campagne (sauf celles désélectionnées).</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken.failed" datatype="html">
+        <source>Failed to update the licenses.</source>
+        <target>Les licences n'ont pas pu être mises à jour.</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken.hint" datatype="html">
+        <source>Subscriptions that already have a date are left unchanged.</source>
+        <target>Les adhésions qui ont déjà une date ne changent pas.</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken.markNotTaken" datatype="html">
+        <source>Mark license as not taken</source>
+        <target>Marquer la licence comme non prise</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken.markTaken" datatype="html">
+        <source>Mark license as taken</source>
+        <target>Marquer la licence comme prise</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken.noCampaign" datatype="html">
+        <source>No campaign selected.</source>
+        <target>Aucune campagne sélectionnée.</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken.selected" datatype="html">
+        <source>Update <x id="INTERPOLATION" equiv-text="{{ selectionCount }}"/> selected subscription(s).</source>
+        <target>Mettre à jour <x id="INTERPOLATION" equiv-text="{{ selectionCount }}"/> adhésion(s) sélectionnée(s).</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTaken.title" datatype="html">
+        <source>License taken</source>
+        <target>Licence prise</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseTakenAt" datatype="html">
+        <source>License taken at</source>
+        <target>Licence prise le</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseType.competition" datatype="html">
+        <source>Competition</source>
+        <target>Compétition</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.licenseType.hobby" datatype="html">
+        <source>Hobby</source>
+        <target>Loisir</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.medicalCertificate" datatype="html">
+        <source>Medical certificate</source>
+        <target>Certificat médical</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.medicalCertificateTakenAt" datatype="html">
+        <source>Medical certificate taken at</source>
+        <target>Certificat médical du</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.medicalForm" datatype="html">
+        <source>Health questionnaire</source>
+        <target>Questionnaire de santé</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.address" datatype="html">
+        <source>Address</source>
+        <target>Adresse</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.email" datatype="html">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.firstname" datatype="html">
+        <source>First name</source>
+        <target>Prénom</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.gender.female" datatype="html">
+        <source>Female</source>
+        <target>Femme</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.gender.male" datatype="html">
+        <source>Male</source>
+        <target>Homme</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.gender.other" datatype="html">
+        <source>Other</source>
+        <target>Autre</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.lastname" datatype="html">
+        <source>Last name</source>
+        <target>Nom</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.license_number" datatype="html">
+        <source>License Number</source>
+        <target>Numéro de licence</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.license_type" datatype="html">
+        <source>License type</source>
+        <target>Type de licence</target>
+      </trans-unit>
+      <trans-unit id="membership.subscriptions.member.phone" datatype="html">
+        <source>Phone</source>
+        <target>Téléphone</target>
+      </trans-unit>
+      <trans-unit id="nav.default.membership" datatype="html">
+        <source>Memberships</source>
+        <target>Adhésions</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

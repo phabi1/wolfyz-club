@@ -32,7 +32,8 @@
         @if (canEdit()) {
           <button
             mat-icon-button
-            i18n="@@membership.subscriptions.member.edit"
+            aria-label="Edit"
+            i18n-aria-label="@@common.button.edit"
             [disabled]="busy()"
             (click)="showForm()"
           >
@@ -45,14 +46,14 @@
     <app-ui-details>
       <ng-template
         appUiDetailItem
-        label="Firstname"
+        label="First name"
         i18n-label="@@membership.subscriptions.member.firstname"
       >
         {{ item().member.firstname }}
       </ng-template>
       <ng-template
         appUiDetailItem
-        label="Lastname"
+        label="Last name"
         i18n-label="@@membership.subscriptions.member.lastname"
       >
         {{ item().member.lastname }}

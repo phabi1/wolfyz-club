@@ -17,7 +17,8 @@
         @if (canEdit()) {
           <button
             mat-icon-button
-            i18n="@@membership.subscriptions.member.edit"
+            aria-label="Edit"
+            i18n-aria-label="@@common.button.edit"
             [disabled]="busy()"
             (click)="showForm()"
           >

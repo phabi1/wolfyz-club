@@ -116,9 +116,9 @@ export class Configure implements AfterViewInit {
         type: 'tabs',
         fieldGroup: [
           {
-            props: { label: 'General' },
+            props: { label: $localize`:@@event.new.step.general:General` },
             fieldGroup: [
-              { key: 'title', type: 'input', props: { label: 'Title', required: true } },
+              { key: 'title', type: 'input', props: { label: $localize`:@@event.form.title:Title`, required: true } },
               {
                 key: 'event_type',
                 type: 'select',
@@ -135,19 +135,19 @@ export class Configure implements AfterViewInit {
                   {
                     key: 'event_start',
                     type: 'input',
-                    props: { type: 'datetime-local', label: 'Start Date', required: true },
+                    props: { type: 'datetime-local', label: $localize`:@@event.form.eventStart:Start`, required: true },
                   },
                   {
                     key: 'event_end',
                     type: 'input',
-                    props: { type: 'datetime-local', label: 'End Date', required: true },
+                    props: { type: 'datetime-local', label: $localize`:@@event.form.eventEnd:End`, required: true },
                   },
                 ],
               },
               {
                 key: 'registratable',
                 type: 'toggle',
-                props: { label: 'Registratable' },
+                props: { label: $localize`:@@event.form.registratable:Open registrations` },
                 wrappers: [],
               },
               {
@@ -156,12 +156,12 @@ export class Configure implements AfterViewInit {
                   {
                     key: 'registration_start',
                     type: 'input',
-                    props: { type: 'datetime-local', label: 'Registration Start Date', required: true },
+                    props: { type: 'datetime-local', label: $localize`:@@event.form.registrationStart:Registration start`, required: true },
                   },
                   {
                     key: 'registration_end',
                     type: 'input',
-                    props: { type: 'datetime-local', label: 'Registration End Date', required: true },
+                    props: { type: 'datetime-local', label: $localize`:@@event.form.registrationEnd:Registration end`, required: true },
                   },
                 ],
                 hideExpression: (model) => !model.registratable,
@@ -169,30 +169,30 @@ export class Configure implements AfterViewInit {
               {
                 key: 'participant_max',
                 type: 'input',
-                props: { label: 'Participant Max' },
+                props: { label: $localize`:@@event.form.participantMax:Maximum number of participants` },
               },
             ],
           },
           {
             props: {
-              label: 'Sessions',
+              label: $localize`:@@event.new.step.sessions:Sessions`,
             },
             fieldGroup: [
               {
                 key: 'sessions',
                 type: 'collection',
-                props: { label: 'Sessions', itemTpl: this.sessionTpl() },
+                props: { label: $localize`:@@event.new.step.sessions:Sessions`, itemTpl: this.sessionTpl() },
                 fieldArray: {
                   fieldGroup: [
                     {
                       key: 'session_start',
                       type: 'input',
-                      props: { type: 'datetime-local', label: 'Start Date', required: true },
+                      props: { type: 'datetime-local', label: $localize`:@@event.form.eventStart:Start`, required: true },
                     },
                     {
                       key: 'session_end',
                       type: 'input',
-                      props: { type: 'datetime-local', label: 'End Date', required: true },
+                      props: { type: 'datetime-local', label: $localize`:@@event.form.eventEnd:End`, required: true },
                     },
                   ],
                 },
@@ -200,36 +200,36 @@ export class Configure implements AfterViewInit {
             ],
           },
           {
-            props: { label: 'Tickets' },
+            props: { label: $localize`:@@event.new.step.tickets:Tickets` },
             fieldGroup: [
               {
                 key: 'tickets',
                 type: 'collection',
-                props: { label: 'Tickets', itemTpl: this.ticketTpl() },
+                props: { label: $localize`:@@event.new.step.tickets:Tickets`, itemTpl: this.ticketTpl() },
                 fieldArray: {
                   fieldGroup: [
                     {
                       key: 'title',
                       type: 'input',
-                      props: { label: 'Title', required: true },
+                      props: { label: $localize`:@@event.form.title:Title`, required: true },
                     },
                     {
                       key: 'amount',
                       type: 'input',
-                      props: { type: 'number', label: 'Amount', required: true },
+                      props: { type: 'number', label: $localize`:@@event.form.amount:Amount`, required: true },
                     },
                     {
                       key: 'participant_max',
                       type: 'input',
                       props: {
                         type: 'number',
-                        label: 'Participant Max',
+                        label: $localize`:@@event.form.participantMax:Maximum number of participants`,
                       },
                     },
                     {
                       key: 'member_only',
                       type: 'toggle',
-                      props: { label: 'Member Only' },
+                      props: { label: $localize`:@@event.form.memberOnly:Members only` },
                     },
                   ],
                 },
@@ -237,55 +237,55 @@ export class Configure implements AfterViewInit {
             ],
           },
           {
-            props: { label: 'Participant' },
+            props: { label: $localize`:@@event.new.step.participant:Participant` },
             fieldGroup: [
               {
                 key: 'participant_fields',
                 type: 'collection',
-                props: { label: 'Fields', itemTpl: this.fieldTpl() },
+                props: { label: $localize`:@@event.new.step.participantFields:Fields`, itemTpl: this.fieldTpl() },
                 fieldArray: {
                   fieldGroup: [
                     {
                       key: 'type',
                       type: 'select',
                       props: {
-                        label: 'Field Type',
+                        label: $localize`:@@event.form.fieldType:Field type`,
                         required: true,
                         options: [
                           {
-                            label: 'Text',
+                            label: $localize`:@@event.fieldType.text:Text`,
                             value: 'text',
                           },
                           {
-                            label: 'Number',
+                            label: $localize`:@@event.fieldType.number:Number`,
                             value: 'number',
                           },
                           {
-                            label: 'Email',
+                            label: $localize`:@@event.fieldType.email:Email`,
                             value: 'email',
                           },
                           {
-                            label: 'Date',
+                            label: $localize`:@@event.fieldType.date:Date`,
                             value: 'date',
                           },
                           {
-                            label: 'Address',
+                            label: $localize`:@@event.fieldType.address:Address`,
                             value: 'address',
                           },
                           {
-                            label: 'Checkbox',
+                            label: $localize`:@@event.fieldType.boolean:Checkbox`,
                             value: 'boolean',
                           },
                           {
-                            label: 'Phone',
+                            label: $localize`:@@event.fieldType.phone:Phone`,
                             value: 'phone',
                           },
                           {
-                            label: 'File',
+                            label: $localize`:@@event.fieldType.file:File`,
                             value: 'file',
                           },
                           {
-                            label: 'Options',
+                            label: $localize`:@@event.fieldType.options:Options`,
                             value: 'options',
                           },
                         ],
@@ -294,21 +294,21 @@ export class Configure implements AfterViewInit {
                     {
                       key: 'label',
                       type: 'input',
-                      props: { label: 'Field Label', required: true },
+                      props: { label: $localize`:@@event.form.fieldLabel:Label`, required: true },
                     },
                     {
                       key: 'required',
                       type: 'toggle',
-                      props: { label: 'Required' },
+                      props: { label: $localize`:@@event.form.fieldRequired:Required` },
                       wrappers: [],
                       className: 'pb-4',
                     },
-                    { key: 'description', type: 'textarea', props: { label: 'Description' } },
+                    { key: 'description', type: 'textarea', props: { label: $localize`:@@event.form.fieldDescription:Description` } },
                     {
                       key: 'tickets',
                       type: 'multicheckbox',
                       props: {
-                        label: 'Tickets',
+                        label: $localize`:@@event.form.fieldTickets:Tickets (none = all tickets)`,
                         type: 'array',
                         options: [],
                       },
@@ -328,7 +328,7 @@ export class Configure implements AfterViewInit {
                     {
                       key: 'options',
                       type: 'input',
-                      props: { label: 'Options (comma separated)' },
+                      props: { label: $localize`:@@event.form.fieldOptions:Options (comma separated)` },
                     },
                   ],
                 },

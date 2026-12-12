@@ -1,5 +1,5 @@
 @if (store.loading()) {
-  <p>Loading...</p>
+  <p i18n="@@common.label.loading">Loading...</p>
 } @else {
   <app-ui-page
     [headingTitle]="store.item().title"
@@ -14,22 +14,22 @@
         </ng-template>
       </app-ui-details>
       <app-ui-details>
-        <ng-template appUiDetailItem label="Start Date">
+        <ng-template appUiDetailItem label="Start" i18n-label="@@event.form.eventStart">
           {{ store.item().event_start | date: 'medium' }}
         </ng-template>
-        <ng-template appUiDetailItem label="End Date">
+        <ng-template appUiDetailItem label="End" i18n-label="@@event.form.eventEnd">
           {{ store.item().event_end | date: 'medium' }}
         </ng-template>
       </app-ui-details>
       <app-ui-details>
-        <ng-template appUiDetailItem label="Registration Start">
+        <ng-template appUiDetailItem label="Registration start" i18n-label="@@event.form.registrationStart">
           @if (store.item().registration_start; as registrationStart) {
             {{ registrationStart | date: 'medium' }}
           } @else {
             <span>{{ '' | notProvided }}</span>
           }
         </ng-template>
-        <ng-template appUiDetailItem label="Registration End">
+        <ng-template appUiDetailItem label="Registration end" i18n-label="@@event.form.registrationEnd">
           @if (store.item().registration_end; as registrationEnd) {
             {{ registrationEnd | date: 'medium' }}
           } @else {
@@ -38,10 +38,10 @@
         </ng-template>
       </app-ui-details>
       <app-ui-details>
-        <ng-template appUiDetailItem label="Participants">
+        <ng-template appUiDetailItem label="Participants" i18n-label="@@event.list.participants">
           {{ store.item().participant_nb }}
         </ng-template>
-        <ng-template appUiDetailItem label="Participant Max">
+        <ng-template appUiDetailItem label="Maximum number of participants" i18n-label="@@event.form.participantMax">
           {{ store.item().participant_max }}
         </ng-template>
       </app-ui-details>
