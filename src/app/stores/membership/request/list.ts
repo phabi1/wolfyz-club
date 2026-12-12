@@ -358,6 +358,8 @@ export const membershipRequestList = signalStore(
               order: store.order(),
               search: store.search(),
               filters: conditions,
+              // Only what the list shows, not the participants
+              fields: ['id', 'firstname', 'lastname', 'email', 'status', 'created_at'],
             })
             .pipe(
               mapResponse({
@@ -382,6 +384,8 @@ export const membershipRequestList = signalStore(
                 .items(campaignId, {
                   page: 1,
                   size: 1,
+                  // Only the total is read
+                  fields: ['id'],
                   search,
                   filters: value ? { ...filters, status: { eq: value } } : filters,
                 })
