@@ -999,7 +999,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/membership/campaign/periods/new/new.html</context>
-          <context context-type="linenumber">7,8</context>
+          <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="membership.subscriptions.contacts.title" datatype="html">
@@ -2332,7 +2332,7 @@
         <target>Se connecter</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/auth/signin/signin.html</context>
-          <context context-type="linenumber">7,8</context>
+          <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFound.title" datatype="html">
