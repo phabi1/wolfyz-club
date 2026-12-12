@@ -11,7 +11,9 @@ import {
   withReducer,
 } from '@ngrx/signals/events';
 import { combineLatest, map, of, switchMap } from 'rxjs';
+import type { LessonTeacher } from '../../../models/membership/attendance';
 import type { Lesson } from '../../../models/membership/lesson';
+import { AttendanceService } from '../../../services/membership/attendance.service';
 import { LessonService } from '../../../services/membership/lesson.service';
 import { Subscription } from '../../../models/membership/subscription';
 import { toDate } from '../../../utils/date';
@@ -27,6 +29,8 @@ type State = {
   error: any | null;
   fetchingParticipants: boolean;
   participants: Participant[];
+  /** The teachers of the lesson (null: loading or unavailable) */
+  teachers: LessonTeacher[] | null;
 };
 
 const initialState: State = {
@@ -37,6 +41,7 @@ const initialState: State = {
   error: null,
   fetchingParticipants: false,
   participants: [],
+  teachers: null,
 };
 
 export const membershipLessonDetailsEvents = eventGroup({
@@ -49,6 +54,8 @@ export const membershipLessonDetailsEvents = eventGroup({
     fetchParticipants: type<void>(),
     fetchParticipantsSuccess: type<{ participants: Participant[] }>(),
     fetchParticipantsFailure: type<{ error: any }>(),
+    fetchTeachersSuccess: type<{ teachers: LessonTeacher[] }>(),
+    fetchTeachersFailure: type<void>(),
   },
 });
 
@@ -83,8 +90,15 @@ export const membershipLessonDetails = signalStore(
       fetchingParticipants: false,
       error,
     })),
+    on(membershipLessonDetailsEvents.fetchTeachersSuccess, ({ payload: { teachers } }) => ({ teachers })),
+    on(membershipLessonDetailsEvents.fetchTeachersFailure, () => ({ teachers: null })),
   ),
-  withEventHandlers((state, events = inject(Events), lessonService = inject(LessonService)) => ({
+  withEventHandlers((
+    state,
+    events = inject(Events),
+    lessonService = inject(LessonService),
+    attendanceService = inject(AttendanceService),
+  ) => ({
     load$: events.on(membershipLessonDetailsEvents.load).pipe(
       switchMap(({ payload: { id } }) =>
         lessonService.item(state.campaignId() || 0, id).pipe(
@@ -99,6 +113,17 @@ export const membershipLessonDetails = signalStore(
       map(({ payload: { item } }) => {
         return membershipLessonDetailsEvents.fetchParticipants();
       }),
+    ),
+    // Again after an edit (load), the teachers being picked there
+    fetchTeachers$: events.on(membershipLessonDetailsEvents.loadSuccess).pipe(
+      switchMap(({ payload: { item } }) =>
+        attendanceService.teachers(state.campaignId() || 0, item.id).pipe(
+          mapResponse({
+            next: (teachers) => membershipLessonDetailsEvents.fetchTeachersSuccess({ teachers }),
+            error: () => membershipLessonDetailsEvents.fetchTeachersFailure(),
+          }),
+        ),
+      ),
     ),
     fetchParticipants$: events.on(membershipLessonDetailsEvents.fetchParticipants).pipe(
       switchMap(() =>
