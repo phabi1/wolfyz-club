@@ -11,12 +11,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap"
       rel="stylesheet"
     />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <script>
-      // Theme and color theme before the application starts, without a flash (see ThemeService)
+      // Theme, color theme and style before the application starts, without a flash (see ThemeService)
       (function () {
         var mode = null;
         try {
@@ -31,7 +31,12 @@
         try {
           palette = localStorage.getItem('palette');
         } catch (e) {}
-        document.documentElement.dataset.palette = palette === 'loups' ? palette : 'azur';
+        document.documentElement.dataset.palette = palette === 'azur' ? palette : 'loups';
+        var style = null;
+        try {
+          style = localStorage.getItem('style');
+        } catch (e) {}
+        document.documentElement.dataset.style = style === 'meute' ? style : 'glace';
       })();
     </script>
   </head>

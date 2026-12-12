@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { provideTestDefaults } from '../../../../testing/test-providers';
 import type { NavGroup, NavLink } from '../../../components/ui/navbar/nav-item';
+import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { Campaign } from './campaign';
 
@@ -45,6 +46,13 @@ describe('Campaign', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('takes the campaign of the page shown', async () => {
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: 'membership/campaign/:campaignId', children: [{ path: 'lessons', children: [] }] }]);
+    await router.navigateByUrl('/membership/campaign/7/lessons');
+    expect(component.campaignId()).toBe('7');
   });
 
   it('shows only the sections the permissions give access to', () => {

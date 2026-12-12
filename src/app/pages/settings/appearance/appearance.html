@@ -22,6 +22,62 @@
     </app-ui-settings-row>
 
     <app-ui-settings-row
+      icon="style"
+      heading="Style"
+      i18n-heading="@@appearance.style"
+      description="The look of the application, in every color"
+      i18n-description="@@appearance.style.description"
+      headingId="appearance-style"
+    >
+      <div below class="palettes" role="radiogroup" aria-labelledby="appearance-style">
+        @for (choice of styles; track choice.style) {
+          <button
+            type="button"
+            role="radio"
+            class="palette"
+            [class.selected]="choice.style === style()"
+            [attr.aria-checked]="choice.style === style()"
+            (click)="themeService.setStyle(choice.style)"
+          >
+            <!-- The style in light and in dark: a menu, a card and a button -->
+            <span class="previews" aria-hidden="true">
+              @for (scheme of ['light', 'dark']; track scheme) {
+                <span
+                  class="preview"
+                  [attr.data-palette]="palette()"
+                  [attr.data-style]="choice.style"
+                  [style.color-scheme]="scheme"
+                >
+                  <span class="preview-sidebar">
+                    <span class="preview-link active"></span>
+                    <span class="preview-link"></span>
+                    <span class="preview-link"></span>
+                  </span>
+                  <span class="preview-main">
+                    <span class="preview-card">
+                      <span class="preview-title"></span>
+                      <span class="preview-line"></span>
+                      <span class="preview-button"></span>
+                    </span>
+                  </span>
+                </span>
+              }
+            </span>
+            <span class="palette-text">
+              <span class="palette-name">
+                {{ choice.label }}
+                @if (choice.style === style()) {
+                  <mat-icon class="palette-check" aria-hidden="true">check_circle</mat-icon>
+                }
+              </span>
+              <span class="palette-description">{{ choice.description }}</span>
+            </span>
+          </button>
+        }
+      </div>
+    </app-ui-settings-row>
+
+    <app-ui-settings-row
       icon="palette"
       heading="Colors"
       i18n-heading="@@appearance.colors"
@@ -42,7 +98,12 @@
             <!-- The theme in light and in dark: a sidebar, a card and a button -->
             <span class="previews" aria-hidden="true">
               @for (scheme of ['light', 'dark']; track scheme) {
-                <span class="preview" [attr.data-palette]="choice.palette" [style.color-scheme]="scheme">
+                <span
+                  class="preview"
+                  [attr.data-palette]="choice.palette"
+                  [attr.data-style]="style()"
+                  [style.color-scheme]="scheme"
+                >
                   <span class="preview-sidebar">
                     <span class="preview-link active"></span>
                     <span class="preview-link"></span>

@@ -1,7 +1,7 @@
 <mat-sidenav-container class="h-full bg-transparent">
   <mat-sidenav
     #sidenav
-    class="app-shell-sidenav shadow-sm"
+    class="app-shell-sidenav"
     [mode]="isHandset() ? 'over' : 'side'"
     [opened]="isHandset() === false"
   >
@@ -11,7 +11,7 @@
           <div class="flex items-center gap-3 px-3">
             <!-- Decorative: the name of the club follows -->
             <img src="img/logo.png" alt="" class="sidebar-logo h-10 w-auto shrink-0" />
-            <h1 class="text-lg font-bold text-(--mat-sys-on-surface)">Les Loups du Val d'Europe</h1>
+            <h1 class="club-name">Les Loups du Val d'Europe</h1>
           </div>
           @if (isHandset()) {
             <button type="button" mat-icon-button (click)="sidenav.close()">
@@ -20,7 +20,7 @@
           }
         </div>
       </div>
-      <div class="flex-1 p-4">
+      <div class="min-h-0 flex-1 overflow-y-auto p-4">
         <ng-container *ngComponentOutlet="sidebar()"></ng-container>
       </div>
       <div class="shrink-0 p-4">
@@ -28,19 +28,49 @@
       </div>
     </div>
   </mat-sidenav>
-  <div class="h-full overflow-auto bg-transparent" [ngClass]="{ 'pt-16': isHandset() }">
+  <div
+    class="h-full overflow-auto bg-transparent"
+    [ngClass]="{ 'pt-16': isHandset(), 'with-tabbar': tabs().length > 0 }"
+  >
     @if (isHandset()) {
-      <div
-        class="fixed w-full z-50 h-16 flex top-0 left-0 items-center justify-between px-4 bg-white dark:bg-(--mat-sys-surface-container) border-b border-slate-200 dark:border-(--mat-sys-outline-variant)"
-      >
-        <div>
-          <button type="button" mat-icon-button (click)="sidenav.toggle()">
+      <header class="app-topbar">
+        <!-- Decorative: the name of the club follows -->
+        <img src="img/logo.png" alt="" class="h-9 w-auto shrink-0" />
+        <span class="club-name flex-1">Les Loups</span>
+        @if (!tabs().length) {
+          <button
+            type="button"
+            mat-icon-button
+            (click)="sidenav.toggle()"
+            aria-label="Menu"
+            i18n-aria-label="@@nav.menu"
+          >
             <mat-icon>menu</mat-icon>
           </button>
-        </div>
-      </div>
+        }
+      </header>
     }
     <app-auth-impersonation-banner></app-auth-impersonation-banner>
     <router-outlet></router-outlet>
   </div>
+  @if (tabs().length) {
+    <nav class="app-tabbar" aria-label="Sections" i18n-aria-label="@@nav.tabs">
+      @for (tab of tabs(); track tab.to) {
+        <a
+          class="tab"
+          [routerLink]="tab.to"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: tab.exact }"
+          ariaCurrentWhenActive="page"
+        >
+          <span class="tab-icon"><mat-icon aria-hidden="true">{{ tab.icon }}</mat-icon></span>
+          <span class="tab-label">{{ tab.label }}</span>
+        </a>
+      }
+      <button type="button" class="tab" (click)="sidenav.open()">
+        <span class="tab-icon"><mat-icon aria-hidden="true">menu</mat-icon></span>
+        <span class="tab-label" i18n="@@nav.tab.more">More</span>
+      </button>
+    </nav>
+  }
 </mat-sidenav-container>

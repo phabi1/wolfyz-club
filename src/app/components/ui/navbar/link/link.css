@@ -4,17 +4,19 @@
   font-size: 20px;
 }
 
-/* Material navigation colors: follow the theme */
+/* The active link in the colors of the style and the palette (--app-menu-*, material-theme.scss) */
 .link {
   color: var(--mat-sys-on-surface-variant);
+  font-weight: 500;
 }
 
 .link:hover {
-  background: var(--mat-sys-surface-container-highest);
+  background: color-mix(in srgb, var(--mat-sys-on-surface) 6%, transparent);
   color: var(--mat-sys-on-surface);
 }
 
 .link.active {
-  background: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
+  background: var(--app-menu-active);
+  color: var(--app-menu-on-active);
+  font-weight: 600;
 }

@@ -1,14 +1,6 @@
-<div class="h-full flex flex-col space-y-6">
+<div class="flex h-full flex-col gap-4">
+  <app-membership-campaign-switcher [campaignId]="campaignId()"></app-membership-campaign-switcher>
   <div class="flex-1">
     <app-ui-navbar [items]="links()"></app-ui-navbar>
   </div>
-  <div>
-    <a
-    routerLink="/membership/campaigns"
-    class="inline-flex w-full items-center justify-center rounded-xl border border-(--mat-sys-outline-variant) bg-(--mat-sys-surface-container) px-3 py-2 text-sm font-semibold text-(--mat-sys-on-surface) transition-colors hover:border-(--mat-sys-outline) hover:bg-(--mat-sys-surface-container-high) hover:text-(--mat-sys-on-surface)"
-    i18n=":@@nav.campaign.backToCampaigns"
-  >
-    Back to Campaigns
-  </a>
-</div>
 </div>
