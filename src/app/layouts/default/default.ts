@@ -3,6 +3,7 @@ import { NgClass, NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
   signal,
@@ -12,15 +13,20 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { distinctUntilChanged, filter, map, shareReplay, startWith, withLatestFrom } from 'rxjs';
 import { ImpersonationBanner } from '../../components/auth/impersonation-banner/impersonation-banner';
 import { Profile } from '../../components/auth/profile/profile';
+import { LAST_CAMPAIGN_KEY } from '../../guards/home-guard';
+import { AuthService } from '../../services/auth.service';
+import { campaignTabs } from './tabs';
 
 @Component({
   selector: 'app-layouts-default',
   imports: [
     RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
     MatSidenavModule,
     NgComponentOutlet,
     NgClass,
@@ -32,10 +38,15 @@ import { Profile } from '../../components/auth/profile/profile';
   templateUrl: './default.html',
   styleUrls: ['./default.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    // Height of the tab bar, for the elements fixed at the bottom of the pages
+    '[style.--app-tabbar]': "tabs().length ? 'calc(4.25rem + env(safe-area-inset-bottom))' : '0px'",
+  },
 })
 export class DefaultLayout {
   private router = inject(Router);
   private breakpointObserver = inject(BreakpointObserver);
+  private authService = inject(AuthService);
 
   private sidebars: Record<string, () => Promise<Type<any>>> = {
     'membership-campaign': () =>
@@ -48,6 +59,21 @@ export class DefaultLayout {
   sidebar = signal<Type<any> | null>(null);
 
   isHandset = signal<boolean>(false);
+
+  /** The campaign of the page, else the last one opened (see selectCampaignGuard) */
+  private campaignId = signal<string | null>(this.currentCampaignId());
+
+  /**
+   * Phones: the main sections of the campaign in a bar at the bottom, the
+   * menu opens from its last tab. None when the user can open none of them.
+   */
+  tabs = computed(() => {
+    if (!this.isHandset()) {
+      return [];
+    }
+    this.authService.permissions();
+    return campaignTabs(this.campaignId(), (...anyOf) => this.authService.hasPermission(...anyOf));
+  });
 
   constructor() {
     effect(() => {
@@ -66,6 +92,7 @@ export class DefaultLayout {
       const subscription = this.router.events
         .pipe(filter((event) => event instanceof NavigationEnd))
         .subscribe(() => {
+          this.campaignId.set(this.currentCampaignId());
           const sidenav = this.sidenav();
           if (this.isHandset() && sidenav) {
             sidenav.close();
@@ -98,5 +125,21 @@ export class DefaultLayout {
         });
       return () => subciption.unsubscribe();
     });
+  }
+
+  private currentCampaignId(): string | null {
+    let route = this.router.routerState.snapshot.root;
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    const campaignId = route.paramMap.get('campaignId');
+    if (campaignId) {
+      return campaignId;
+    }
+    try {
+      return localStorage.getItem(LAST_CAMPAIGN_KEY);
+    } catch {
+      return null;
+    }
   }
 }

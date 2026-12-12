@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+/* A field of the menu: the campaign opened, the arrows to change it */
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: min(var(--app-radius), 0.875rem);
+  background: transparent;
+  color: var(--mat-sys-on-surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.switcher:hover {
+  border-color: var(--mat-sys-outline);
+  background: color-mix(in srgb, var(--mat-sys-on-surface) 5%, transparent);
+}
+
+.switcher:focus-visible {
+  outline: 2px solid var(--app-accent-focus);
+  outline-offset: 2px;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.status {
+  font-size: 0.75rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* A dot in the color of the palette when the campaign is running */
+.status.running::before {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.35rem;
+  border-radius: 9999px;
+  background: var(--app-ok);
+  vertical-align: 0.05rem;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.running-tag {
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 9999px;
+  background: var(--app-accent-start);
+  color: var(--app-accent-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+}

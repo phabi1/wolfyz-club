@@ -1,39 +1,53 @@
-<div class="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between md:px-5">
-	<p class="text-sm text-slate-600 dark:text-(--mat-sys-on-surface-variant)">
-		Affichage de <span class="font-semibold text-slate-800 dark:text-(--mat-sys-on-surface)">{{ count() }}</span>
-		sur <span class="font-semibold text-slate-800 dark:text-(--mat-sys-on-surface)">{{ total() > 0 ? total() : count() }}</span> lignes
-	</p>
+<div class="dg-foot">
+  <p class="dg-range" i18n="@@datagrid.pagination.range">
+    {{ from() }}–{{ to() }} of {{ total() }}
+  </p>
 
-	<div class="flex items-center gap-2">
-		<button
-			type="button"
-			mat-raised-button color="primary"
-		(click)="onFirstPage()">
-			Premier
-		</button>
-		<button
-			type="button"
-			mat-raised-button color="primary"
-			(click)="onPreviousPage()"
-		>
-			Précédent
-		</button>
-		@for (page of pages(); track page) {
-			<button type="button" mat-raised-button color="primary" (click)="onPage(page)">{{ page }}</button>
-		}
-		<button
-			type="button"
-			mat-raised-button color="primary"
-			(click)="onNextPage()"
-		>
-			Suivant
-		</button>
-		<button
-			type="button"
-			mat-raised-button color="primary"
-			(click)="onLastPage()"
-		>
-			Dernier
-		</button>
-	</div>
+  <nav class="dg-pages" i18n-aria-label="@@datagrid.pagination.label" aria-label="Pagination">
+    <button
+      type="button"
+      class="dg-page"
+      [disabled]="currentPage() <= 1"
+      (click)="onPage(currentPage() - 1)"
+      i18n-aria-label="@@datagrid.pagination.previous"
+      aria-label="Previous page"
+    >
+      <mat-icon aria-hidden="true">chevron_left</mat-icon>
+    </button>
+    @for (page of pages(); track $index) {
+      @if (page === null) {
+        <span class="dg-page dg-gap" aria-hidden="true">…</span>
+      } @else {
+        <button
+          type="button"
+          class="dg-page"
+          [class.on]="page === currentPage()"
+          [attr.aria-current]="page === currentPage() ? 'page' : null"
+          (click)="onPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+    }
+    <button
+      type="button"
+      class="dg-page"
+      [disabled]="currentPage() >= totalPages()"
+      (click)="onPage(currentPage() + 1)"
+      i18n-aria-label="@@datagrid.pagination.next"
+      aria-label="Next page"
+    >
+      <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    </button>
+  </nav>
+
+  <button type="button" class="dg-size" [matMenuTriggerFor]="sizeMenu">
+    <span i18n="@@datagrid.pagination.size">{{ size() }} per page</span>
+    <mat-icon aria-hidden="true">expand_more</mat-icon>
+  </button>
+  <mat-menu #sizeMenu="matMenu" xPosition="before">
+    @for (option of sizes(); track option) {
+      <button mat-menu-item (click)="onSize(option)">{{ option }}</button>
+    }
+  </mat-menu>
 </div>

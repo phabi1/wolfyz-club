@@ -35,8 +35,9 @@ const initialState: State = {
   campaign_id: 0,
   loading: false,
   columns: [
-    { name: 'id', header: 'ID' },
+    { name: 'id', mobile: 'hide', header: 'ID' },
     {
+      mobile: 'title',
       name: 'title',
       header: 'Titre',
       cell: { type: 'text', options: { featured: true } },

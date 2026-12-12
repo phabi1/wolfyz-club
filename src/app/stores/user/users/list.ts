@@ -32,10 +32,10 @@ type State = {
 const initialState: State = {
   loading: false,
   columns: [
-    { name: 'lastname', header: $localize`:@@user.users.column.lastname:Last name` },
-    { name: 'firstname', header: $localize`:@@user.users.column.firstname:First name` },
-    { name: 'email', header: $localize`:@@common.label.email:Email` },
-    { name: 'roles', header: $localize`:@@user.users.column.roles:Roles`, cell: 'user-role' },
+    { name: 'lastname', mobile: 'title', header: $localize`:@@user.users.column.lastname:Last name` },
+    { name: 'firstname', mobile: 'title', header: $localize`:@@user.users.column.firstname:First name` },
+    { name: 'email', mobile: 'subtitle', header: $localize`:@@common.label.email:Email` },
+    { name: 'roles', mobile: 'aside', header: $localize`:@@user.users.column.roles:Roles`, cell: 'user-role' },
     {
       name: 'email_verified',
       header: $localize`:@@user.users.column.emailVerified:Email verified`,

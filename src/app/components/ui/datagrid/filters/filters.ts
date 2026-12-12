@@ -1,4 +1,14 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  LOCALE_ID,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -8,6 +18,7 @@ import { Text } from './filter/text/text';
 import { Select } from './filter/select/select';
 import { DateFilter } from './filter/date/date';
 import { NumberFilter } from './filter/number/number';
+import { filterChips } from './chips';
 
 type FilterRow = {
   row?: number;
@@ -48,6 +59,7 @@ type AdvancedFilterItem = {
   imports: [Text, Select, DateFilter, NumberFilter, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule],
   templateUrl: './filters.html',
   styleUrl: './filters.css',
+  host: { '(document:keydown)': 'onDocumentKey($event)' },
 })
 export class Filters {
   columns = input<DatagridColumn[]>([]);
@@ -56,11 +68,16 @@ export class Filters {
   searchChange = output<string>();
   filters = input<{ [key: string]: any }>({});
   filtersChange = output<{ [key: string]: any }>();
+  /** Filter driven by the tabs: left out of the panel and of the chips. */
+  excluded = input<string | null>(null);
   showAdvancedFilters = signal(false);
+
+  private readonly locale = inject(LOCALE_ID);
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
   advancedFilters = computed<AdvancedFilterItem[]>(() =>
     this.columns()
-      .filter((column) => !!column.filterable)
+      .filter((column) => !!column.filterable && column.name !== this.excluded())
       .map((column) => {
         let type = this.determineFilterType(column);
         let options: Record<string, any> = {};
@@ -96,6 +113,34 @@ export class Filters {
   });
 
   hasAdvancedFilters = computed(() => this.advancedFilterRows().length > 0);
+
+  chips = computed(() => filterChips(this.advancedFilters(), this.filters(), this.locale));
+
+  visible = computed(() => this.quickSearch() || this.hasAdvancedFilters());
+
+  clearFilter(name: string) {
+    this.onFilterChange(name, '');
+  }
+
+  clearFilters() {
+    const cleared = { ...this.filters() };
+    this.advancedFilters().forEach((filter) => (cleared[filter.name] = ''));
+    this.filtersChange.emit(cleared);
+  }
+
+  /** "/" puts the cursor in the search field, as in many web apps. */
+  onDocumentKey(event: KeyboardEvent) {
+    const input = this.searchInput()?.nativeElement;
+    if (event.key !== '/' || !input || event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"]')) {
+      return;
+    }
+    event.preventDefault();
+    input.focus();
+  }
 
   onValueChange(value: string) {
     this.searchChange.emit(value);

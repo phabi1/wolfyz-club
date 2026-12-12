@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.dg-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 4.125rem;
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--app-line);
+  background: var(--app-accent-end);
+}
+
+.dg-bulk-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.dg-bulk-count b {
+  color: var(--app-accent-text);
+  font-weight: 700;
+}
+
+.dg-bulk-link {
+  padding: 0.25rem 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--app-accent-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.dg-bulk-spacer {
+  flex: 1;
+}
+
+.dg-bulk-action {
+  --mat-button-filled-container-color: var(--app-accent-start);
+  --mat-button-filled-label-text-color: var(--app-accent-text);
+}
+
+@media (max-width: 599.98px) {
+  .dg-bulk-total {
+    display: none;
+  }
+}

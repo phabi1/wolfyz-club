@@ -12,42 +12,134 @@
 	background: transparent !important;
 }
 
+/* The menu, in the colors of the style (--app-menu*, material-theme.scss) */
 :host ::ng-deep .app-shell-sidenav {
-	/*
-	 * Dark in both themes: the Material colors of the sidebar (light-dark())
-	 * resolve to their dark values here. Light theme: the dark color of the
-	 * color theme (dark blue, charcoal gray)
-	 */
-	color-scheme: dark;
-	background-color: var(--app-sidebar) !important;
+	background-color: var(--app-menu) !important;
 	color: var(--mat-sys-on-surface);
-	border-right: 1px solid var(--mat-sys-outline-variant);
-
-	/* Its surfaces (profile, buttons, links) tinted by that color: translucent white */
-	--mat-sys-surface-container: rgb(255 255 255 / 0.06);
-	--mat-sys-surface-container-high: rgb(255 255 255 / 0.1);
-	--mat-sys-surface-container-highest: rgb(255 255 255 / 0.12);
-	--mat-sys-outline-variant: rgb(255 255 255 / 0.12);
-	--mat-sys-outline: rgb(255 255 255 / 0.3);
-	--mat-sys-secondary-container: var(--app-sidebar-active);
-	--mat-sys-on-secondary-container: var(--app-sidebar-on-active);
+	border-right: 1px solid var(--app-menu-line);
+	box-shadow: none;
 }
 
 /*
- * Dark theme: a step darker than the page (light-dark() cannot tell, see
- * above), the Material surfaces of the theme
+ * Meute style: the menus are charcoal in both themes. Dark color scheme
+ * inside, for the Material colors (light-dark()) of their content: profile,
+ * buttons, links
  */
-:host-context(.dark) ::ng-deep .app-shell-sidenav {
-	background-color: var(--mat-sys-surface-container-lowest) !important;
-	--mat-sys-surface-container: inherit;
-	--mat-sys-surface-container-high: inherit;
-	--mat-sys-surface-container-highest: inherit;
-	--mat-sys-outline-variant: inherit;
-	--mat-sys-outline: inherit;
-	--mat-sys-secondary-container: inherit;
-	--mat-sys-on-secondary-container: inherit;
+:host-context([data-style='meute']) ::ng-deep .app-shell-sidenav,
+:host-context([data-style='meute']) .app-topbar,
+:host-context([data-style='meute']) .app-tabbar {
+	color-scheme: dark;
+	--mat-sys-surface-container: rgb(255 255 255 / 0.06);
+	--mat-sys-surface-container-high: rgb(255 255 255 / 0.1);
+	--mat-sys-surface-container-highest: rgb(255 255 255 / 0.12);
+	--mat-sys-outline-variant: rgb(255 255 255 / 0.1);
+	--mat-sys-outline: rgb(255 255 255 / 0.3);
+	--mat-sys-on-surface: #fafafa;
+	--mat-sys-on-surface-variant: #a1a1aa;
 }
 
 :host ::ng-deep .app-shell-sidenav .mat-drawer-inner-container {
 	background-color: inherit;
+}
+
+.club-name {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--mat-sys-on-surface);
+}
+
+:host-context([data-style='meute']) .club-name {
+	font-family: var(--app-font-display);
+	font-size: 1.15rem;
+	font-weight: 800;
+	line-height: 1.05;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+/* Phones: the bar on top (the logo), the tabs at the bottom */
+.app-topbar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	width: 100%;
+	height: 4rem;
+	padding: 0 0.5rem 0 1rem;
+	border-bottom: 1px solid var(--app-menu-line);
+	background: var(--app-menu);
+	color: var(--mat-sys-on-surface);
+}
+
+.with-tabbar {
+	padding-bottom: var(--app-tabbar);
+}
+
+.app-tabbar {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 50;
+	display: flex;
+	height: var(--app-tabbar);
+	padding: 0.375rem 0.25rem calc(0.5rem + env(safe-area-inset-bottom));
+	border-top: 1px solid var(--app-menu-line);
+	background: var(--app-menu);
+}
+
+.tab {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.2rem;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 0.7rem;
+	font-weight: 600;
+	color: var(--mat-sys-on-surface-variant);
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.tab-icon {
+	display: grid;
+	place-items: center;
+	width: 3.5rem;
+	height: 2rem;
+	border-radius: 9999px;
+	transition: background-color 0.15s;
+}
+
+.tab-label {
+	max-width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.tab.active {
+	color: var(--mat-sys-on-surface);
+}
+
+.tab.active .tab-icon {
+	background: var(--app-menu-active);
+	color: var(--app-menu-on-active);
+}
+
+.tab:focus-visible {
+	outline: none;
+}
+
+.tab:focus-visible .tab-icon {
+	outline: 2px solid var(--app-accent-focus);
 }

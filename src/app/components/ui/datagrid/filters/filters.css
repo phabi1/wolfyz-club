@@ -1,51 +1,196 @@
 :host {
-	display: block;
+  display: block;
 }
 
-.filter-block {
-	border: 1px solid light-dark(rgb(226 232 240 / 0.95), var(--mat-sys-outline-variant));
-	border-radius: 0.9rem;
-	background: light-dark(rgb(255 255 255 / 0.86), var(--mat-sys-surface-container));
-	padding: 0.75rem;
+.dg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border-bottom: 1px solid var(--app-line);
 }
 
-.filter-block-title {
-	margin-bottom: 0.45rem;
-	color: light-dark(#64748b, var(--mat-sys-on-surface-variant));
-	font-size: 0.68rem;
-	font-weight: 800;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+.dg-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: min(14rem, 100%);
+  height: 2.375rem;
+  padding: 0 0.875rem;
+  border-radius: var(--app-radius-control);
+  background: var(--dg-field, var(--mat-sys-surface-container-high));
+  color: var(--mat-sys-on-surface-variant);
+  cursor: text;
 }
 
-.filters-header {
-	display: flex;
-	align-items: center;
-	justify-content: flex-start;
-	gap: 0.75rem;
-	margin-bottom: 0.25rem;
+.dg-search:focus-within {
+  outline: 2px solid var(--app-brand);
+  outline-offset: -1px;
 }
 
-.filters-header .filter-block-title {
-	margin-bottom: 0;
+.dg-search mat-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
 }
 
-.filters-rows {
-	display: flex;
-	flex-direction: column;
-	gap: 0.65rem;
-	width: 100%;
-	align-items: stretch;
+.dg-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--mat-sys-on-surface);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.dg-search input::placeholder {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.dg-kbd {
+  padding: 0 0.35rem;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 5px;
+  font: 600 0.6875rem/1.4 inherit;
+}
+
+.dg-search:focus-within .dg-kbd {
+  display: none;
+}
+
+.dg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 2rem;
+  padding: 0 0.25rem 0 0.75rem;
+  border-radius: var(--app-radius-control);
+  background: var(--app-accent-start);
+  color: var(--app-accent-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dg-chip b {
+  font-weight: 700;
+}
+
+.dg-chip-clear {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dg-chip-clear:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.dg-chip-clear mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.dg-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--app-radius-control);
+  background: none;
+  color: var(--mat-sys-on-surface);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dg-tool:hover,
+.dg-tool.on {
+  background: var(--dg-field, var(--mat-sys-surface-container-high));
+}
+
+.dg-tool:focus-visible,
+.dg-chip-clear:focus-visible {
+  outline: 2px solid var(--app-brand);
+  outline-offset: 1px;
+}
+
+.dg-tool mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.dg-tool-count {
+  min-width: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 9999px;
+  background: var(--app-brand);
+  color: #fff;
+  font-size: 0.6875rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.dg-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem 0.875rem 0.5rem;
+  border-bottom: 1px solid var(--app-line);
+  background: var(--app-page);
 }
 
 .filters-row {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-	gap: 0.65rem;
-	align-items: start;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 0.75rem;
+  align-items: start;
 }
 
 .filter-row-item {
-	min-width: 0;
-	padding: 0.25rem 0.4rem;
+  min-width: 0;
+}
+
+.dg-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+}
+
+@media (max-width: 599.98px) {
+  .dg-toolbar {
+    padding: 0.625rem;
+  }
+
+  .dg-search {
+    flex-basis: 10rem;
+  }
+
+  /* The filters button stays on the line of the search, the chips go under. */
+  .dg-chip {
+    order: 1;
+  }
+
+  .dg-kbd,
+  .dg-tool-label {
+    display: none;
+  }
 }

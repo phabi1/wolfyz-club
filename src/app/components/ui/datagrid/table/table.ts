@@ -1,16 +1,31 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableModule } from '@angular/material/table';
-import { MatButtonModule } from '@angular/material/button';
 import type { DatagridAction, DatagridBulkAction } from '../action';
 import type { DatagridColumn } from '../column';
-import { SelectedRows } from '../selected-rows';
+import { EMPTY_SELECTION, SelectedRows, toggleIds } from '../selected-rows';
 import { CellOutlet } from './cell-outlet/cell-outlet';
 import { Actions } from './cell/actions/actions';
 
+/** Columns of the card of a row, by place (see DatagridColumn.mobile). */
+export function cardLayout(columns: DatagridColumn[]) {
+  const shown = columns.filter((column) => column.mobile !== 'hide');
+  let title = shown.filter((column) => column.mobile === 'title');
+  if (title.length === 0) {
+    title = shown.filter((column) => !column.mobile).slice(0, 1);
+  }
+  return {
+    leading: shown.filter((column) => column.mobile === 'leading'),
+    title,
+    subtitle: shown.filter((column) => column.mobile === 'subtitle'),
+    aside: shown.filter((column) => column.mobile === 'aside'),
+    fields: shown.filter((column) => !column.mobile && !title.includes(column)),
+  };
+}
+
 @Component({
   selector: 'app-ui-datagrid-table',
-  imports: [MatTableModule, MatButtonModule, Actions, CellOutlet, MatCheckboxModule],
+  imports: [MatTableModule, Actions, CellOutlet, MatCheckboxModule],
   templateUrl: './table.html',
   styleUrls: ['./table.css'],
 })
@@ -19,17 +34,16 @@ export class Table {
   rows = input.required<unknown[]>();
   actions = input.required<DatagridAction<any>[]>();
   bulkActions = input.required<DatagridBulkAction[]>();
+  /** Rows shown as cards (small screens). */
+  compact = input<boolean>(false);
+  fetching = input<boolean>(false);
+  selection = model<SelectedRows>(EMPTY_SELECTION);
 
   rowClick = output<{ row: unknown }>();
-  selectedRowsChange = output<SelectedRows>();
 
-  hasBulkActions = computed(() => {
-    return this.bulkActions().length > 0;
-  });
-
-  hasActions = computed(() => {
-    return this.actions().length > 0;
-  });
+  hasBulkActions = computed(() => this.bulkActions().length > 0);
+  hasActions = computed(() => this.actions().length > 0);
+  card = computed(() => cardLayout(this.columns()));
 
   displayedColumns = computed(() => {
     const columnNames = this.columns().map((column) => column.name);
@@ -42,18 +56,13 @@ export class Table {
     return columnNames;
   });
 
-  selectionReverse = signal(false);
-  selectedIds = signal<(string | number)[]>([]);
-
-  selectedCount = computed(() => {
-    if (this.selectionReverse()) {
-      return this.rows().length - this.selectedIds().length;
-    }
-    return this.selectedIds().length;
+  isCurrentPageAllSelected = computed(() => {
+    const rows = this.rows();
+    return rows.length > 0 && rows.every((row) => this.isSelected(row));
   });
 
-  hasSelection = computed(() => {
-    return this.selectedCount() > 0;
+  isCurrentPageIndeterminate = computed(() => {
+    return !this.isCurrentPageAllSelected() && this.rows().some((row) => this.isSelected(row));
   });
 
   onRowClick(event: Event, row: unknown) {
@@ -61,69 +70,23 @@ export class Table {
     this.rowClick.emit({ row });
   }
 
-  isCurrentPageAllSelected = computed(() => {
-    if (this.rows().length === 0) return false;
-    return this.rows().every((r) => this.isSelected(r));
-  });
-
-  isCurrentPageIndeterminate = computed(() => {
-    if (this.rows().length === 0) return false;
-    return !this.isCurrentPageAllSelected() && this.rows().some((r) => this.isSelected(r));
-  });
-
   isSelected(row: any) {
-    if (this.selectionReverse()) {
-      return !this.selectedIds().includes(row.id);
-    }
-    return this.selectedIds().includes(row.id);
+    const { reverse, ids } = this.selection();
+    return ids.includes(row.id) !== reverse;
   }
 
   toggleRow(row: any) {
-    if (this.selectionReverse()) {
-      this.selectedIds.set([...this.selectedIds(), row.id]);
-    } else {
-      this.selectedIds.set(this.selectedIds().filter((id) => id !== row.id));
-    }
-    this.raiseSelectedRows();
+    const { reverse, ids } = this.selection();
+    this.selection.set({ reverse, ids: toggleIds(ids, [row.id]) });
   }
 
   toggleCurrentPage() {
-    if (this.isCurrentPageAllSelected()) {
-      this.rows().forEach((row: any) => {
-        if (this.selectionReverse()) {
-          this.selectedIds.set([...this.selectedIds(), row.id]);
-        } else {
-          this.selectedIds.set(this.selectedIds().filter((id) => id !== row.id));
-        }
-      });
-    } else {
-      this.rows().forEach((row: any) => {
-        if (this.selectionReverse()) {
-          this.selectedIds.set(this.selectedIds().filter((id) => id !== row.id));
-        } else {
-          this.selectedIds.set([...this.selectedIds(), row.id]);
-        }
-      });
-    }
-    this.raiseSelectedRows();
-  }
-
-  selectAllRows() {
-    this.selectionReverse.set(true);
-    this.selectedIds.set([]);
-    this.raiseSelectedRows();
-  }
-  deselectAllRows() {
-    this.selectionReverse.set(false);
-    this.selectedIds.set([]);
-    this.raiseSelectedRows();
-  }
-
-  private raiseSelectedRows() {
-    const selectedRows: SelectedRows = {
-      reverse: this.selectionReverse(),
-      ids: this.selectedIds(),
-    };
-    this.selectedRowsChange.emit(selectedRows);
+    const { reverse, ids } = this.selection();
+    const select = !this.isCurrentPageAllSelected();
+    const pageIds = this.rows().map((row: any) => row.id);
+    // In reverse mode the ids are the rows left out of the selection.
+    const listed = select !== reverse;
+    const rest = ids.filter((id) => !pageIds.includes(id));
+    this.selection.set({ reverse, ids: listed ? [...rest, ...pageIds] : rest });
   }
 }

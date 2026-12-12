@@ -1,13 +1,18 @@
-<div
-  class="flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-(--mat-sys-outline-variant) bg-slate-50/80 dark:bg-(--mat-sys-surface-container-high) p-3 md:flex-row md:items-center md:justify-between"
->
-  <div class="flex justify-between items-center gap-2 text-sm text-slate-700 dark:text-(--mat-sys-on-surface-variant)">
-    <span class="font-bold">{{ selection() }}</span> selected on
-    <span class="font-bold">{{ total() }}</span>
-  </div>
-  <div class="flex">
-    @for (action of actions(); track $index) {
-      <button mat-raised-button (click)="applyAction(action)">{{ action.label }}</button>
-    }
-  </div>
+<div class="dg-bulk" role="toolbar" i18n-aria-label="@@datagrid.bulk.label" aria-label="Selected rows">
+  <span class="dg-bulk-count">
+    <b i18n="@@datagrid.bulk.selected">{{ selection() }} selected</b>
+    <span class="dg-bulk-total" i18n="@@datagrid.bulk.of">of {{ total() }}</span>
+  </span>
+  @if (!allSelected()) {
+    <button type="button" class="dg-bulk-link" (click)="selectAll.emit()" i18n="@@datagrid.bulk.selectAll">
+      Select all {{ total() }}
+    </button>
+  }
+  <span class="dg-bulk-spacer"></span>
+  @for (action of actions(); track action.name) {
+    <button mat-flat-button type="button" class="dg-bulk-action" (click)="applyAction(action)">
+      {{ action.label }}
+    </button>
+  }
+  <button mat-button type="button" (click)="clear.emit()" i18n="@@datagrid.bulk.clear">Deselect</button>
 </div>

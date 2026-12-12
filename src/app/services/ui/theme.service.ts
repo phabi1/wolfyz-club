@@ -15,15 +15,30 @@ export type ThemePalette = 'azur' | 'loups';
 /** Where the color theme is kept (read before Angular starts too) */
 export const PALETTE_KEY = 'palette';
 
-export const PALETTES: readonly ThemePalette[] = ['azur', 'loups'];
+export const PALETTES: readonly ThemePalette[] = ['loups', 'azur'];
 
-const DEFAULT_PALETTE: ThemePalette = 'azur';
+const DEFAULT_PALETTE: ThemePalette = 'loups';
+
+/**
+ * The styles of the application, in every color theme (see
+ * material-theme.scss): Glace, light and airy; Meute, sporty (charcoal menu,
+ * condensed titles, sharp corners)
+ */
+export type ThemeStyle = 'glace' | 'meute';
+
+/** Where the style is kept (read before Angular starts too) */
+export const STYLE_KEY = 'style';
+
+export const STYLES: readonly ThemeStyle[] = ['glace', 'meute'];
+
+const DEFAULT_STYLE: ThemeStyle = 'glace';
 
 /**
  * Light or dark theme of the application, chosen by the user (remembered in
  * the browser), the device setting by default. Sets the class "dark" (the
  * dark: variants of Tailwind) and the color-scheme (the Material theme) of
- * the document. Also its color theme (data-palette), Azur by default.
+ * the document. Also its color theme (data-palette), Loups (the colors of
+ * the logo) by default, and its style (data-style), Glace by default.
  */
 @Injectable({
   providedIn: 'root',
@@ -35,6 +50,7 @@ export class ThemeService {
 
   readonly mode = signal<ThemeMode>(this.stored());
   readonly palette = signal<ThemePalette>(this.storedPalette());
+  readonly style = signal<ThemeStyle>(this.storedStyle());
   readonly dark = computed(() =>
     this.mode() === 'system' ? this.systemDark() : this.mode() === 'dark',
   );
@@ -48,6 +64,9 @@ export class ThemeService {
     });
     effect(() => {
       this.document.documentElement.dataset['palette'] = this.palette();
+    });
+    effect(() => {
+      this.document.documentElement.dataset['style'] = this.style();
     });
   }
 
@@ -74,6 +93,28 @@ export class ThemeService {
       }
     } catch {
       // Storage refused (private browsing): the choice lasts for the visit
+    }
+  }
+
+  setStyle(style: ThemeStyle): void {
+    this.style.set(style);
+    try {
+      if (style === DEFAULT_STYLE) {
+        localStorage.removeItem(STYLE_KEY);
+      } else {
+        localStorage.setItem(STYLE_KEY, style);
+      }
+    } catch {
+      // Storage refused (private browsing): the choice lasts for the visit
+    }
+  }
+
+  private storedStyle(): ThemeStyle {
+    try {
+      const style = localStorage.getItem(STYLE_KEY) as ThemeStyle | null;
+      return style && STYLES.includes(style) ? style : DEFAULT_STYLE;
+    } catch {
+      return DEFAULT_STYLE;
     }
   }
 

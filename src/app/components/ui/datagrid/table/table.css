@@ -1,44 +1,157 @@
 :host {
-	display: block;
+  display: block;
+}
+
+.dg-scroll {
+  overflow-x: auto;
 }
 
 :host ::ng-deep .datagrid-table {
-	width: 100%;
-	min-width: 44rem;
-	background: transparent;
+  width: 100%;
+  background: transparent;
 }
 
 :host ::ng-deep .datagrid-header-row {
-	height: 3rem;
-	background: light-dark(rgb(248 250 252 / 0.8), var(--mat-sys-surface-container-high));
+  height: 2.5rem;
 }
 
 :host ::ng-deep .datagrid-header-cell {
-	border-bottom: 1px solid light-dark(rgb(226 232 240), var(--mat-sys-outline-variant));
-	color: light-dark(#475569, var(--mat-sys-on-surface-variant));
-	font-size: 0.72rem;
-	font-weight: 800;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-
-:host ::ng-deep .datagrid-cell {
-	border-bottom: 1px solid light-dark(rgb(226 232 240 / 0.8), var(--mat-sys-outline-variant));
-	color: light-dark(#0f172a, var(--mat-sys-on-surface));
-	font-size: 0.88rem;
+  border-bottom: 1px solid var(--app-line);
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 :host ::ng-deep .datagrid-row {
-	cursor: pointer;
-	transition: background-color 160ms ease;
+  height: 3.25rem;
+  cursor: pointer;
+}
+
+:host ::ng-deep .datagrid-cell {
+  border-bottom: 1px solid var(--app-line);
+  color: var(--mat-sys-on-surface);
+  font-size: 0.875rem;
+}
+
+:host ::ng-deep .datagrid-row:last-child .datagrid-cell {
+  border-bottom: 0;
 }
 
 :host ::ng-deep .datagrid-row:hover {
-	background: light-dark(rgb(241 245 249 / 0.7), var(--mat-sys-surface-container-highest));
+  background: var(--mat-sys-surface-container-low);
+}
+
+:host ::ng-deep .datagrid-row.dg-selected {
+  background: var(--app-accent-end);
+}
+
+:host ::ng-deep .dg-end {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+:host ::ng-deep .datagrid-header-checkbox,
+:host ::ng-deep .datagrid-cell-checkbox {
+  width: 3rem;
+  padding-right: 0;
 }
 
 :host ::ng-deep .datagrid-header-actions,
 :host ::ng-deep .datagrid-cell-actions {
-	width: 4rem;
-	text-align: right;
+  width: 3.5rem;
+  text-align: right;
+}
+
+.dg-cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dg-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--app-line);
+  cursor: pointer;
+}
+
+.dg-card:last-child {
+  border-bottom: 0;
+}
+
+.dg-card.dg-selected {
+  background: var(--app-accent-end);
+}
+
+.dg-card-check {
+  margin: 0 -0.5rem 0 -0.6rem;
+}
+
+.dg-card-leading {
+  flex-shrink: 0;
+}
+
+.dg-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.dg-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+  font-weight: 600;
+}
+
+.dg-card-sub {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5em;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.8125rem;
+}
+
+.dg-card-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.35rem 0.75rem;
+  margin: 0.45rem 0 0;
+  font-size: 0.8125rem;
+}
+
+.dg-card-fields dt {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dg-card-fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dg-card-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-card-actions {
+  margin: 0 -0.5rem 0 -0.25rem;
+}
+
+.dg-empty {
+  margin: 0;
+  padding: 2.5rem 1rem;
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
 }

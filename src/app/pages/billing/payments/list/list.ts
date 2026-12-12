@@ -21,18 +21,22 @@ export class List {
 
   columns = signal<DatagridColumn[]>([
     {
+      mobile: 'aside',
       name: 'type',
       header: $localize`:@@billing.payment.list.columns.type:Type`,
       data: 'type',
       cell: { type: 'badge', options: { mapping: PAYMENT_TYPES } },
     },
     {
+      mobile: 'aside',
+      align: 'end',
       name: 'amount',
       header: $localize`:@@billing.payment.list.columns.amount:Amount`,
       data: 'amount',
       cell: 'amount',
     },
     {
+      mobile: 'subtitle',
       name: 'payed_at',
       header: $localize`:@@billing.payment.list.columns.payedAt:Payed At`,
       data: 'payed_at',
@@ -43,11 +47,13 @@ export class List {
       data: 'payment_method',
     },
     {
+      mobile: 'title',
       name: 'payer_firstname',
       header: $localize`:@@billing.payment.list.columns.payerFirstname:First Name`,
       data: 'payer_firstname',
     },
     {
+      mobile: 'title',
       name: 'payer_lastname',
       header: $localize`:@@billing.payment.list.columns.payerLastname:Last Name`,
       data: 'payer_lastname',

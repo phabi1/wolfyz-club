@@ -35,17 +35,18 @@ const initialState: State = {
   campaign_id: 0,
   loading: false,
   columns: [
-    { name: 'id', header: 'ID' },
-    { name: 'avatar', header: 'Avatar', data: 'member', cell: 'avatar' },
+    { name: 'id', mobile: 'hide', header: 'ID' },
+    { name: 'avatar', mobile: 'leading', header: 'Avatar', data: 'member', cell: 'avatar' },
     {
+      mobile: 'title',
       name: 'firstname',
       header: 'First Name',
       data: 'member.firstname',
       cell: { type: 'text', options: { featured: true } },
     },
-    { name: 'lastname', header: 'Last Name', data: 'member.lastname' },
-    { name: 'birthdate', header: 'Birth Date', data: 'member.birthdate', type: 'date' },
-    { name: 'license', header: 'License', data: 'license_type', cell: 'license-type', filterable: { type: 'select', options: {
+    { name: 'lastname', mobile: 'title', header: 'Last Name', data: 'member.lastname' },
+    { name: 'birthdate', mobile: 'subtitle', header: 'Birth Date', data: 'member.birthdate', type: 'date' },
+    { name: 'license', mobile: 'aside', header: 'License', data: 'license_type', cell: 'license-type', filterable: { type: 'select', options: {
       values: [
         { label: 'Loisir', value: 'hobby' },
         { label: 'Compétition', value: 'competition' },

@@ -7,21 +7,20 @@
   height: 100%;
   /* Its content stays inside its rounded card (the cell of the grid lets the shadow out) */
   overflow: hidden;
-  border: 1px solid light-dark(rgb(203 213 225 / 0.8), var(--mat-sys-outline-variant));
-  border-radius: 1rem;
-  /* Plain: the background of the page does not show through */
-  background: light-dark(white, var(--mat-sys-surface-container));
-  /* Shadow tinted by the theme, stronger on hover */
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--mat-sys-primary) 9%, transparent);
+  /* A card of the style (material-theme.scss): the page does not show through */
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius);
+  background: var(--app-card);
+  box-shadow: var(--app-shadow);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
     border-color 180ms ease;
 }
 
-/* Hover in the color of the theme (Azure, Wolves), light or dark */
+/* Hover in the color of the palette (Loups, Azur), light or dark */
 .widget-shell:hover {
   transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--mat-sys-primary) 50%, transparent);
-  box-shadow: 0 14px 30px color-mix(in srgb, var(--mat-sys-primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--mat-sys-primary) 40%, transparent);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
 }

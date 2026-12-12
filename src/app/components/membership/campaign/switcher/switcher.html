@@ -1,0 +1,37 @@
+<button
+  type="button"
+  class="switcher"
+  [matMenuTriggerFor]="menu"
+  aria-label="Change campaign"
+  i18n-aria-label="@@nav.campaign.switcher.change"
+>
+  <span class="text">
+    <span class="title">{{ title() }}</span>
+    <span class="status" [class.running]="status() === 'running'">{{ statusLabel() }}</span>
+  </span>
+  <mat-icon class="icon" aria-hidden="true">unfold_more</mat-icon>
+</button>
+
+<mat-menu #menu="matMenu" class="campaign-switcher-menu">
+  @for (campaign of campaigns(); track campaign.id) {
+    <a
+      mat-menu-item
+      class="campaign"
+      [routerLink]="['/membership/campaign', campaign.id]"
+      [attr.aria-current]="isOpened(campaign) ? 'page' : null"
+    >
+      <mat-icon [class.invisible]="!isOpened(campaign)" aria-hidden="true">check</mat-icon>
+      <span>{{ campaign.title }}</span>
+      @if (isRunning(campaign)) {
+        <span class="running-tag" i18n="@@nav.campaign.switcher.runningTag">current</span>
+      }
+    </a>
+  }
+  @if (campaigns().length) {
+    <mat-divider></mat-divider>
+  }
+  <a mat-menu-item class="all" routerLink="/membership/campaigns">
+    <mat-icon aria-hidden="true">list</mat-icon>
+    <span i18n="@@nav.campaign.switcher.all">All campaigns</span>
+  </a>
+</mat-menu>

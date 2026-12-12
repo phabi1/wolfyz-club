@@ -1,17 +1,17 @@
+.dg-tabs {
+  margin-bottom: 0.875rem;
+}
+
 :host {
-	display: block;
+  display: block;
+  /* Neutral fields, whatever the tint of the palette. */
+  --dg-field: color-mix(in srgb, var(--mat-sys-on-surface) 5%, var(--app-card));
 }
 
-.controls-panel {
-	border: 1px solid light-dark(rgb(226 232 240 / 0.95), var(--mat-sys-outline-variant));
-	border-radius: 0.9rem;
-	padding: 0.65rem;
-}
-
-.controls-panel-filters {
-	background: light-dark(rgb(255 255 255 / 0.88), var(--mat-sys-surface-container));
-}
-
-.controls-panel-bulk {
-	background: light-dark(rgb(248 250 252 / 0.92), var(--mat-sys-surface-container-high));
+.dg {
+  overflow: hidden;
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius);
+  background: var(--app-card);
+  box-shadow: var(--app-shadow);
 }

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { PALETTE_KEY, THEME_KEY, ThemeService } from './theme.service';
+import { PALETTE_KEY, STYLE_KEY, THEME_KEY, ThemeService } from './theme.service';
 
 describe('ThemeService', () => {
   const root = document.documentElement;
@@ -14,13 +14,16 @@ describe('ThemeService', () => {
   beforeEach(() => {
     localStorage.removeItem(THEME_KEY);
     localStorage.removeItem(PALETTE_KEY);
+    localStorage.removeItem(STYLE_KEY);
     TestBed.configureTestingModule({});
   });
 
   afterEach(() => {
     localStorage.removeItem(THEME_KEY);
     localStorage.removeItem(PALETTE_KEY);
+    localStorage.removeItem(STYLE_KEY);
     delete root.dataset['palette'];
+    delete root.dataset['style'];
     root.classList.remove('dark');
     root.style.colorScheme = '';
   });
@@ -62,30 +65,55 @@ describe('ThemeService', () => {
     expect(create().mode()).toBe('system');
   });
 
-  it('uses the Azur colors by default', () => {
-    expect(create().palette()).toBe('azur');
-    expect(root.dataset['palette']).toBe('azur');
+  it('uses the colors of the logo by default', () => {
+    expect(create().palette()).toBe('loups');
+    expect(root.dataset['palette']).toBe('loups');
   });
 
   it('applies and remembers the color theme chosen', () => {
     const service = create();
-    service.setPalette('loups');
+    service.setPalette('azur');
     TestBed.tick();
 
-    expect(root.dataset['palette']).toBe('loups');
-    expect(localStorage.getItem(PALETTE_KEY)).toBe('loups');
+    expect(root.dataset['palette']).toBe('azur');
+    expect(localStorage.getItem(PALETTE_KEY)).toBe('azur');
 
-    service.setPalette('azur');
+    service.setPalette('loups');
     expect(localStorage.getItem(PALETTE_KEY)).toBeNull();
   });
 
   it('starts with the color theme remembered', () => {
-    localStorage.setItem(PALETTE_KEY, 'loups');
-    expect(create().palette()).toBe('loups');
+    localStorage.setItem(PALETTE_KEY, 'azur');
+    expect(create().palette()).toBe('azur');
   });
 
   it('ignores an unknown color theme remembered', () => {
     localStorage.setItem(PALETTE_KEY, 'pink');
-    expect(create().palette()).toBe('azur');
+    expect(create().palette()).toBe('loups');
+  });
+
+  it('uses the Glace style by default', () => {
+    expect(create().style()).toBe('glace');
+    expect(root.dataset['style']).toBe('glace');
+  });
+
+  it('applies and remembers the style chosen', () => {
+    const service = create();
+    service.setStyle('meute');
+    TestBed.tick();
+
+    expect(root.dataset['style']).toBe('meute');
+    expect(localStorage.getItem(STYLE_KEY)).toBe('meute');
+
+    service.setStyle('glace');
+    expect(localStorage.getItem(STYLE_KEY)).toBeNull();
+  });
+
+  it('starts with the style remembered, ignores an unknown one', () => {
+    localStorage.setItem(STYLE_KEY, 'meute');
+    expect(create().style()).toBe('meute');
+    TestBed.resetTestingModule();
+    localStorage.setItem(STYLE_KEY, 'disco');
+    expect(create().style()).toBe('glace');
   });
 });

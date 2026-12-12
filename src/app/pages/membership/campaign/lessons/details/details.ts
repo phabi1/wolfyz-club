@@ -60,9 +60,9 @@ export class Details {
   }
 
   participantColumns: DatagridColumn[] = [
-    { header: 'First Name', data: 'member.firstname', name: 'firstname' },
-    { header: 'Last Name', data: 'member.lastname', name: 'lastname' },
-    { header: 'Age', data: 'age', name: 'age', 'type': 'number' }
+    { header: 'First Name', data: 'member.firstname', mobile: 'title', name: 'firstname' },
+    { header: 'Last Name', data: 'member.lastname', mobile: 'title', name: 'lastname' },
+    { header: 'Age', data: 'age', mobile: 'aside', name: 'age', 'type': 'number' }
   ];
 
   formatDay(value: number | null | undefined): string {

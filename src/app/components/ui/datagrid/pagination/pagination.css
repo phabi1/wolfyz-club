@@ -1,0 +1,103 @@
+:host {
+  display: block;
+}
+
+.dg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--app-line);
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.8125rem;
+}
+
+.dg-range {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dg-page {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: var(--app-radius-control);
+  background: none;
+  color: var(--mat-sys-on-surface-variant);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.dg-page mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.dg-page:hover:not(:disabled):not(.dg-gap) {
+  background: var(--dg-field, var(--mat-sys-surface-container-high));
+}
+
+.dg-page:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.dg-page:focus-visible,
+.dg-size:focus-visible {
+  outline: 2px solid var(--app-brand);
+  outline-offset: 1px;
+}
+
+.dg-page.on {
+  background: var(--app-accent-start);
+  color: var(--app-accent-text);
+}
+
+.dg-gap {
+  cursor: default;
+}
+
+.dg-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  height: 1.9rem;
+  padding: 0 0.35rem 0 0.7rem;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--app-radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dg-size mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+@media (max-width: 599.98px) {
+  .dg-foot {
+    justify-content: center;
+  }
+
+  .dg-range,
+  .dg-size {
+    display: none;
+  }
+}

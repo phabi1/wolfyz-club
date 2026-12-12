@@ -11,15 +11,11 @@
     @apply h-full;
   }
 
+  /* The colors and the fonts of the theme (material-theme.scss), light or dark */
   body {
-    @apply m-0 bg-slate-100 text-slate-900 antialiased;
-    font-family: 'Manrope', 'Segoe UI', sans-serif;
-    background-image: radial-gradient(circle at 0% 0%, var(--app-glow-start) 0, transparent 35%), radial-gradient(circle at 100% 100%, var(--app-glow-end) 0, transparent 40%);
-  }
-
-  .dark body {
-    background-color: var(--mat-sys-surface);
-    background-image: none;
+    @apply m-0 antialiased;
+    font-family: Inter, 'Segoe UI', sans-serif;
+    background-color: var(--app-page);
     color: var(--mat-sys-on-surface);
   }
 
@@ -27,24 +23,43 @@
     @apply border-slate-200 dark:border-(--mat-sys-outline-variant);
   }
 
+  h1,
+  h2,
+  h3 {
+    color: var(--mat-sys-on-surface);
+  }
+
   h1 {
-    @apply text-2xl font-extrabold tracking-tight text-slate-900 dark:text-(--mat-sys-on-surface);
+    @apply text-2xl font-extrabold tracking-tight;
   }
 
   h2 {
-    @apply text-xl font-bold tracking-tight text-slate-800 dark:text-(--mat-sys-on-surface);
+    @apply text-xl font-bold tracking-tight;
   }
 
   h3 {
-    @apply text-lg font-semibold text-slate-800 dark:text-(--mat-sys-on-surface);
+    @apply text-lg font-semibold;
+  }
+
+  /* Meute style: titles in capitals, condensed like the lettering of a jersey */
+  [data-style='meute'] :is(h1, h2) {
+    font-family: var(--app-font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+
+  [data-style='meute'] h1 {
+    @apply text-3xl;
   }
 
   a {
-    @apply text-blue-700 no-underline transition-colors dark:text-sky-400;
+    @apply no-underline transition-colors;
+    color: var(--app-accent-text);
   }
 
   a:hover {
-    @apply text-blue-900 dark:text-sky-300;
+    color: var(--mat-sys-primary);
   }
 
   #splashscreen {
@@ -56,31 +71,29 @@
   }
 
   /*
-   * Sections: a light gradient to the accent of the chosen palette (see
-   * material-theme.scss), in the light and the dark themes; the border and
-   * the shadow stay gray
+   * Sections: white cards with a soft shadow on the gray page (a border in
+   * the dark theme), see the tokens --app-* of material-theme.scss
    */
   .paper {
-    @apply rounded-2xl border border-slate-200 p-5 shadow-sm dark:border-(--mat-sys-outline-variant);
+    @apply p-5;
+    border: 1px solid var(--app-card-border);
+    border-radius: var(--app-radius);
+    background: var(--app-card);
+    box-shadow: var(--app-shadow);
     color: var(--mat-sys-on-surface);
-    background: linear-gradient(
-      165deg,
-      light-dark(var(--mat-sys-surface-container-lowest), var(--mat-sys-surface-container)) 0%,
-      light-dark(
-          color-mix(in srgb, var(--app-accent-start) 35%, var(--mat-sys-surface-container-lowest)),
-          color-mix(in srgb, var(--app-accent-start) 30%, var(--mat-sys-surface-container))
-        )
-        100%
-    );
   }
 
-  /* The main section of a page (a lesson, a period, a member): more marked */
+  /* The main section of a page (a lesson, a period, a member): tinted by the palette */
   .paper.accent-card {
     background: linear-gradient(
       165deg,
-      light-dark(var(--mat-sys-surface-container-lowest), var(--mat-sys-surface-container)) 0%,
-      var(--app-accent-start) 70%,
-      var(--app-accent-end) 100%
+      var(--app-card) 0%,
+      color-mix(in srgb, var(--app-accent-start) 70%, var(--app-card)) 100%
     );
   }
+}
+
+/* The list of the campaigns (CampaignSwitcher): as wide as the field that opens it */
+.campaign-switcher-menu.mat-mdc-menu-panel {
+  min-width: 14.5rem;
 }

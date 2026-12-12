@@ -1,95 +1,121 @@
-<div class="flex flex-col gap-4">
-  @if (quickSearch() || hasAdvancedFilters()) {
-    <section class="filter-block" aria-label="Recherche et filtres">
-      <div class="filters-header">
-        <p class="filter-block-title">Recherche</p>
-      </div>
-      <div class="flex flex-row justify-between items-center gap-4">
-        <div class="flex-1">
-          @if (quickSearch()) {
-            <mat-form-field class="w-full">
-              <input
-                matInput
-                id="datagrid-search"
-                type="search"
-                [value]="search()"
-                (input)="onValueChange($any($event.target).value)"
-                placeholder="Rechercher dans le tableau"
-              />
-            </mat-form-field>
-          }
-        </div>
-        <div class="shrink-0 pb-4">
-          @if (hasAdvancedFilters()) {
-            <button
-              mat-icon-button
-              type="button"
-              [attr.aria-expanded]="showAdvancedFilters()"
-              [attr.aria-label]="
-                showAdvancedFilters() ? 'Masquer les filtres' : 'Afficher les filtres'
-              "
-              [attr.title]="showAdvancedFilters() ? 'Masquer les filtres' : 'Afficher les filtres'"
-              aria-controls="advanced-filters-panel"
-              (click)="toggleAdvancedFilters()"
-            >
-              <mat-icon aria-hidden="true">filter_list</mat-icon>
-            </button>
-          }
-        </div>
-      </div>
+@if (visible()) {
+  <div class="dg-toolbar">
+    @if (quickSearch()) {
+      <label class="dg-search">
+        <mat-icon aria-hidden="true">search</mat-icon>
+        <input
+          #searchInput
+          id="datagrid-search"
+          type="search"
+          [value]="search()"
+          (input)="onValueChange($any($event.target).value)"
+          i18n-placeholder="@@datagrid.search.placeholder"
+          placeholder="Search…"
+          i18n-aria-label="@@datagrid.search.label"
+          aria-label="Search in the table"
+        />
+        <kbd class="dg-kbd" aria-hidden="true">/</kbd>
+      </label>
+    }
 
-      @if (hasAdvancedFilters() && showAdvancedFilters()) {
-        <div
-          id="advanced-filters-panel"
-          class="filters-rows"
-          role="group"
-          aria-label="Liste des filtres avancés"
+    @for (chip of chips(); track chip.name) {
+      <span class="dg-chip">
+        {{ chip.label }} : <b>{{ chip.value }}</b>
+        <button
+          type="button"
+          class="dg-chip-clear"
+          (click)="clearFilter(chip.name)"
+          i18n-aria-label="@@datagrid.filters.remove"
+          aria-label="Remove the filter {{ chip.label }}"
         >
-          @for (row of advancedFilterRows(); track row.row) {
-            <div class="filters-row" [attr.data-row]="row.row">
-              @for (filter of row.filters; track filter.name) {
-                <div class="filter-row-item">
-                  @switch (filter.type) {
-                    @case ('select') {
-                      <app-ui-datagrid-filters-filter-select
-                        [name]="filter.name"
-                        [label]="filter.label"
-                        [value]="filters()[filter.name]"
-                        [values]="$any(filter.options).values"
-                        (valueChange)="onFilterChange(filter.name, $event)"
-                      ></app-ui-datagrid-filters-filter-select>
-                    }
-                    @case ('text') {
-                      <app-ui-datagrid-filters-filter-text
-                        [name]="filter.name"
-                        [label]="filter.label"
-                        [value]="filters()[filter.name]"
-                        (valueChange)="onFilterChange(filter.name, $event)"
-                      ></app-ui-datagrid-filters-filter-text>
-                    }
-                    @case ('date') {
-                      <app-ui-datagrid-filters-filter-date
-                        [name]="filter.name"
-                        [label]="filter.label"
-                        [value]="filters()[filter.name]"
-                        (valueChange)="onFilterChange(filter.name, $event)"
-                      ></app-ui-datagrid-filters-filter-date>
-                    }
-                    @case ('number') {
-                      <app-ui-datagrid-filters-filter-number
-                        [name]="filter.name"
-                        [label]="filter.label"
-                        [value]="filters()[filter.name]"
-                        (valueChange)="onFilterChange(filter.name, $event)"
-                      ></app-ui-datagrid-filters-filter-number>
-                    }
-                  }
-                </div>
+          <mat-icon aria-hidden="true">close</mat-icon>
+        </button>
+      </span>
+    }
+
+    @if (hasAdvancedFilters()) {
+      <button
+        type="button"
+        class="dg-tool"
+        [class.on]="showAdvancedFilters()"
+        [attr.aria-expanded]="showAdvancedFilters()"
+        aria-controls="advanced-filters-panel"
+        (click)="toggleAdvancedFilters()"
+      >
+        <mat-icon aria-hidden="true">tune</mat-icon>
+        <span class="dg-tool-label" i18n="@@datagrid.filters.button">Filters</span>
+        @if (chips().length > 0) {
+          <span class="dg-tool-count">{{ chips().length }}</span>
+        }
+      </button>
+    }
+  </div>
+
+  @if (hasAdvancedFilters() && showAdvancedFilters()) {
+    <div
+      id="advanced-filters-panel"
+      class="dg-panel"
+      role="group"
+      i18n-aria-label="@@datagrid.filters.panel"
+      aria-label="Filters"
+    >
+      @for (row of advancedFilterRows(); track row.row) {
+        <div class="filters-row" [attr.data-row]="row.row">
+          @for (filter of row.filters; track filter.name) {
+            <div class="filter-row-item">
+              @switch (filter.type) {
+                @case ('select') {
+                  <app-ui-datagrid-filters-filter-select
+                    [name]="filter.name"
+                    [label]="filter.label"
+                    [value]="filters()[filter.name]"
+                    [values]="$any(filter.options).values"
+                    (valueChange)="onFilterChange(filter.name, $event)"
+                  ></app-ui-datagrid-filters-filter-select>
+                }
+                @case ('text') {
+                  <app-ui-datagrid-filters-filter-text
+                    [name]="filter.name"
+                    [label]="filter.label"
+                    [value]="filters()[filter.name]"
+                    (valueChange)="onFilterChange(filter.name, $event)"
+                  ></app-ui-datagrid-filters-filter-text>
+                }
+                @case ('date') {
+                  <app-ui-datagrid-filters-filter-date
+                    [name]="filter.name"
+                    [label]="filter.label"
+                    [value]="filters()[filter.name]"
+                    (valueChange)="onFilterChange(filter.name, $event)"
+                  ></app-ui-datagrid-filters-filter-date>
+                }
+                @case ('number') {
+                  <app-ui-datagrid-filters-filter-number
+                    [name]="filter.name"
+                    [label]="filter.label"
+                    [value]="filters()[filter.name]"
+                    (valueChange)="onFilterChange(filter.name, $event)"
+                  ></app-ui-datagrid-filters-filter-number>
+                }
               }
             </div>
           }
         </div>
       }
-    </section>
+      <div class="dg-panel-actions">
+        <button
+          mat-button
+          type="button"
+          [disabled]="chips().length === 0"
+          (click)="clearFilters()"
+          i18n="@@datagrid.filters.clear"
+        >
+          Clear filters
+        </button>
+        <button mat-flat-button type="button" (click)="toggleAdvancedFilters()" i18n="@@datagrid.filters.close">
+          Close
+        </button>
+      </div>
+    </div>
   }
-</div>
+}

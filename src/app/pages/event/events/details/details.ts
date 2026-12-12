@@ -68,25 +68,30 @@ export class Details {
   public participantColums: DatagridColumn[] = [
     {
       header: $localize`:@@event.participant.firstname:First name`,
+      mobile: 'title',
       name: 'firstname',
     },
     {
       header: $localize`:@@event.participant.lastname:Last name`,
+      mobile: 'title',
       name: 'lastname',
     },
     {
       header: $localize`:@@event.participant.ticket:Ticket`,
+      mobile: 'subtitle',
       name: 'ticket',
       data: 'ticket.title',
     },
     {
       header: $localize`:@@event.details.participantStatus:Participant`,
+      mobile: 'aside',
       name: 'status',
       data: 'status',
       cell: { type: 'badge', options: { mapping: PARTICIPANT_STATUSES } },
     },
     {
       header: $localize`:@@event.details.checkoutStatus:Registration`,
+      mobile: 'aside',
       name: 'checkout_status',
       data: 'checkout.status',
       cell: { type: 'badge', options: { mapping: CHECKOUT_STATUSES } },

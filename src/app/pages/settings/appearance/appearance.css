@@ -79,27 +79,28 @@
   overflow: hidden;
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 0.75rem;
-  background: light-dark(rgb(241 245 249), var(--mat-sys-surface));
+  background: var(--app-page);
 }
 
-/* As in the application: the dark color of the theme in light (default.css) */
+/* As in the application: the menu and the cards of the style (default.css) */
 .preview-sidebar {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
   width: 32%;
   padding: 0.5rem 0.35rem;
-  background: light-dark(var(--app-sidebar), var(--mat-sys-surface-container-lowest));
+  border-right: 1px solid var(--app-menu-line);
+  background: var(--app-menu);
 }
 
 .preview-link {
   height: 0.4rem;
   border-radius: 9999px;
-  background: rgb(255 255 255 / 0.15);
+  background: var(--app-menu-link);
 }
 
 .preview-link.active {
-  background: light-dark(var(--app-sidebar-active), var(--mat-sys-secondary-container));
+  background: var(--app-menu-active);
 }
 
 .preview-main {
@@ -113,8 +114,10 @@
   gap: 0.3rem;
   height: 100%;
   padding: 0.45rem;
-  border-radius: 0.5rem;
-  background: light-dark(white, var(--mat-sys-surface-container));
+  border: 1px solid var(--app-card-border);
+  border-radius: calc(var(--app-radius) / 2.5);
+  background: var(--app-card);
+  box-shadow: var(--app-shadow);
 }
 
 .preview-line {
@@ -128,10 +131,18 @@
   width: 60%;
 }
 
+/* The title of the card, condensed in the Meute style */
+.preview-title {
+  width: 55%;
+  height: 0.45rem;
+  border-radius: 2px;
+  background: var(--mat-sys-on-surface);
+}
+
 .preview-button {
   width: 45%;
   height: 0.7rem;
   margin-top: auto;
-  border-radius: 9999px;
+  border-radius: calc(var(--app-radius-control) / 2);
   background: var(--mat-sys-primary);
 }

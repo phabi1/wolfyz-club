@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.dg-tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--app-line);
+  scrollbar-width: none;
+}
+
+.dg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: -1px;
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--mat-sys-on-surface-variant);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dg-tab:hover {
+  color: var(--mat-sys-on-surface);
+}
+
+.dg-tab:focus-visible {
+  outline: 2px solid var(--app-brand);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.dg-tab.on {
+  border-bottom-color: var(--app-brand);
+  color: var(--mat-sys-on-surface);
+}
+
+.dg-tab-count {
+  padding: 0.05rem 0.5rem;
+  border-radius: 9999px;
+  background: var(--dg-field, var(--mat-sys-surface-container-high));
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-tab.on .dg-tab-count {
+  background: var(--app-accent-start);
+  color: var(--app-accent-text);
+}

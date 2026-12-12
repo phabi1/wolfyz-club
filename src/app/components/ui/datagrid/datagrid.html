@@ -1,19 +1,31 @@
-<div class="flex flex-col gap-4">
-  <app-ui-datagrid-filters
-    [quickSearch]="quickSearch()"
-    [search]="search()"
-    [columns]="columns()"
-    (searchChange)="onSearchChange($event)"
+@if (tabs(); as tabs) {
+  <app-ui-datagrid-tabs
+    class="dg-tabs"
+    [tabs]="tabs"
     [filters]="filters()"
     (filtersChange)="onFiltersChange($event)"
-  ></app-ui-datagrid-filters>
+  ></app-ui-datagrid-tabs>
+}
 
-  @if (hasBulkActions()) {
+<div class="dg">
+  @if (hasSelection()) {
     <app-ui-datagrid-bulk-actions
       [selectedRows]="selectedRows()"
       [total]="total()"
       [actions]="bulkActions()"
+      (selectAll)="selectAll()"
+      (clear)="clearSelection()"
     ></app-ui-datagrid-bulk-actions>
+  } @else {
+    <app-ui-datagrid-filters
+      [quickSearch]="quickSearch()"
+      [search]="search()"
+      [columns]="columns()"
+      [filters]="filters()"
+      [excluded]="tabs()?.filter ?? null"
+      (searchChange)="onSearchChange($event)"
+      (filtersChange)="onFiltersChange($event)"
+    ></app-ui-datagrid-filters>
   }
 
   <app-ui-datagrid-table
@@ -21,8 +33,10 @@
     [rows]="rows()"
     [actions]="rowActions()"
     [bulkActions]="bulkActions()"
+    [compact]="compact()"
+    [fetching]="fetching()"
+    [(selection)]="selectedRows"
     (rowClick)="onRowClick($event)"
-    (selectedRowsChange)="onSelectedRowsChange($event)"
   ></app-ui-datagrid-table>
 
   @if (paginable()) {

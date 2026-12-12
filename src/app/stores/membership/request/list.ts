@@ -1,7 +1,7 @@
-import { inject } from '@angular/core';
+import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { mapResponse } from '@ngrx/operators';
-import { signalStore, type, withHooks, withState } from '@ngrx/signals';
+import { signalStore, type, withComputed, withHooks, withState } from '@ngrx/signals';
 import {
   Dispatcher,
   eventGroup,
@@ -10,8 +10,9 @@ import {
   withEventHandlers,
   withReducer,
 } from '@ngrx/signals/events';
-import { combineLatest, of, switchMap, tap } from 'rxjs';
+import { combineLatest, distinctUntilChanged, forkJoin, map, of, switchMap, tap } from 'rxjs';
 import type { DatagridColumn } from '../../../components/ui/datagrid/column';
+import type { DatagridTabs } from '../../../components/ui/datagrid/tabs/tabs';
 import type { Request } from '../../../models/membership/request';
 import { RequestService } from '../../../services/membership/request.service';
 import { campaignId$ } from '../../../utils/route';
@@ -144,6 +145,57 @@ function parseFilters(rawFilters: string): Record<string, any> {
     }, {});
 }
 
+/** Filters of the grid as conditions of the API ({ status: { eq: 'paid' } }). */
+export function toConditions(filters: Record<string, any>): Record<string, any> {
+  const conditions: Record<string, any> = {};
+  Object.entries(filters ?? {}).forEach(([key, value]) => {
+    if (isDateRangeFilterValue(value)) {
+      const dateConditions: Record<string, string> = {};
+      if (value.from) {
+        dateConditions['gte'] = value.from;
+      }
+      if (value.to) {
+        dateConditions['lte'] = value.to;
+      }
+      if (Object.keys(dateConditions).length > 0) {
+        conditions[key] = dateConditions;
+      }
+      return;
+    }
+
+    if (isNumberRangeFilterValue(value)) {
+      const min = toNumber(value.min);
+      const max = toNumber(value.max);
+      const numberConditions: Record<string, number> = {};
+      if (min !== null) {
+        numberConditions['gte'] = min;
+      }
+      if (max !== null) {
+        numberConditions['lte'] = max;
+      }
+      if (Object.keys(numberConditions).length > 0) {
+        conditions[key] = numberConditions;
+      }
+      return;
+    }
+
+    if (value !== undefined && value !== null && value !== '') {
+      conditions[key] = { eq: value };
+    }
+  });
+  return conditions;
+}
+
+/** Statuses of the tabs, '' for every request. */
+export const REQUEST_STATUS_TABS: { value: string; label: string }[] = [
+  { value: '', label: $localize`:@@membership.requests.tab.all:All` },
+  { value: 'pending', label: $localize`:@@membership.requests.tab.pending:Pending` },
+  { value: 'approved', label: $localize`:@@membership.requests.tab.approved:Approved` },
+  { value: 'paid', label: $localize`:@@membership.requests.tab.paid:Paid` },
+  { value: 'rejected', label: $localize`:@@membership.requests.tab.rejected:Rejected` },
+  { value: 'cancelled', label: $localize`:@@membership.requests.tab.cancelled:Cancelled` },
+];
+
 type State = {
   campaign_id: number;
   loading: boolean;
@@ -157,6 +209,8 @@ type State = {
   filters: any;
   search: string;
   error: any | null;
+  /** Requests by status (key of REQUEST_STATUS_TABS), with the other filters. */
+  statusCounts: Record<string, number>;
 };
 
 const initialState: State = {
@@ -166,15 +220,16 @@ const initialState: State = {
     {
       name: 'id',
       header: 'ID',
+      mobile: 'hide',
       filterable: {
         type: 'number',
         options: {},
         row: 1,
       },
     },
-    { name: 'firstname', header: 'First Name' },
-    { name: 'lastname', header: 'Last Name' },
-    { name: 'email', header: 'Email' },
+    { name: 'firstname', header: 'First Name', mobile: 'title' },
+    { name: 'lastname', header: 'Last Name', mobile: 'title' },
+    { name: 'email', header: 'Email', mobile: 'subtitle' },
     {
       name: 'status',
       header: 'Status',
@@ -193,10 +248,12 @@ const initialState: State = {
         row: 1,
       },
       cell: 'request-status',
+      mobile: 'aside',
     },
     {
       name: 'created_at',
       header: 'Created At',
+      cell: 'date',
       filterable: {
         type: 'date',
         options: {},
@@ -213,6 +270,7 @@ const initialState: State = {
   filters: {},
   search: '',
   error: null,
+  statusCounts: {},
 };
 
 export const membershipRequestListEvents = eventGroup({
@@ -227,6 +285,7 @@ export const membershipRequestListEvents = eventGroup({
     setSorting: type<Partial<{ sort: string; order: 'asc' | 'desc' }>>(),
     setSearch: type<string>(),
     setFilters: type<any>(),
+    countsSuccess: type<Record<string, number>>(),
   },
 });
 
@@ -264,11 +323,22 @@ export const membershipRequestList = signalStore(
     })),
     on(membershipRequestListEvents.setSearch, ({ payload }) => ({
       search: payload,
+      page: 1,
     })),
     on(membershipRequestListEvents.setFilters, ({ payload }) => ({
       filters: payload,
+      page: 1,
+    })),
+    on(membershipRequestListEvents.countsSuccess, ({ payload }) => ({
+      statusCounts: payload,
     })),
   ),
+  withComputed((store) => ({
+    tabs: computed<DatagridTabs>(() => ({
+      filter: 'status',
+      items: REQUEST_STATUS_TABS.map((tab) => ({ ...tab, count: store.statusCounts()[tab.value] })),
+    })),
+  })),
   withEventHandlers(
     (
       store,
@@ -278,44 +348,7 @@ export const membershipRequestList = signalStore(
     ) => ({
       load$: events.on(membershipRequestListEvents.load).pipe(
         switchMap(() => {
-          const filters = store.filters();
-
-          const conditions: Record<string, any> = {};
-          Object.entries(filters).forEach(([key, value]) => {
-            if (isDateRangeFilterValue(value)) {
-              const dateConditions: Record<string, string> = {};
-              if (value.from) {
-                dateConditions['gte'] = value.from;
-              }
-              if (value.to) {
-                dateConditions['lte'] = value.to;
-              }
-              if (Object.keys(dateConditions).length > 0) {
-                conditions[key] = dateConditions;
-              }
-              return;
-            }
-
-            if (isNumberRangeFilterValue(value)) {
-              const min = toNumber(value.min);
-              const max = toNumber(value.max);
-              const numberConditions: Record<string, number> = {};
-              if (min !== null) {
-                numberConditions['gte'] = min;
-              }
-              if (max !== null) {
-                numberConditions['lte'] = max;
-              }
-              if (Object.keys(numberConditions).length > 0) {
-                conditions[key] = numberConditions;
-              }
-              return;
-            }
-
-            if (value !== undefined && value !== null && value !== '') {
-              conditions[key] = { eq: value };
-            }
-          });
+          const conditions = toConditions(store.filters());
 
           return requestService
             .items(store.campaign_id(), {
@@ -334,6 +367,33 @@ export const membershipRequestList = signalStore(
               }),
             );
         }),
+      ),
+      counts$: events.on(membershipRequestListEvents.load).pipe(
+        map(() => {
+          // The tabs count with every filter but the status.
+          const { status: _status, ...filters } = toConditions(store.filters());
+          return { campaignId: store.campaign_id(), search: store.search(), filters };
+        }),
+        distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b)),
+        switchMap(({ campaignId, search, filters }) =>
+          forkJoin(
+            REQUEST_STATUS_TABS.map(({ value }) =>
+              requestService
+                .items(campaignId, {
+                  page: 1,
+                  size: 1,
+                  search,
+                  filters: value ? { ...filters, status: { eq: value } } : filters,
+                })
+                .pipe(map(({ total }) => [value, total] as const)),
+            ),
+          ).pipe(
+            mapResponse({
+              next: (counts) => membershipRequestListEvents.countsSuccess(Object.fromEntries(counts)),
+              error: (error) => membershipRequestListEvents.loadFailure({ error }),
+            }),
+          ),
+        ),
       ),
       refreshUrl$: events
         .on(

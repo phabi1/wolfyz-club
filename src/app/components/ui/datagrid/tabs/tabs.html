@@ -1,0 +1,16 @@
+<nav class="dg-tabs" i18n-aria-label="@@datagrid.tabs" aria-label="Filter by">
+  @for (tab of tabs().items; track tab.value) {
+    <button
+      type="button"
+      class="dg-tab"
+      [class.on]="tab.value === active()"
+      [attr.aria-current]="tab.value === active() ? 'true' : null"
+      (click)="select(tab)"
+    >
+      {{ tab.label }}
+      @if (tab.count !== undefined && tab.count !== null) {
+        <span class="dg-tab-count">{{ tab.count }}</span>
+      }
+    </button>
+  }
+</nav>
