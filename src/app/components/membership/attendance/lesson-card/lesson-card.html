@@ -65,6 +65,24 @@
       </div>
     </div>
     @if (!loading() && sheet()) {
+      <p class="teachers m-0 text-sm text-slate-600 dark:text-(--mat-sys-on-surface-variant)">
+        <mat-icon class="teachers-icon" aria-hidden="true">sports</mat-icon>
+        @if (teacherNames()) {
+          <span><span class="sr-only" i18n="@@membership.attendance.teachers">Teachers:</span> {{ teacherNames() }}</span>
+        } @else {
+          <span class="italic" i18n="@@membership.attendance.noTeacher">No teacher</span>
+        }
+        @if (!editable()) {
+          <mat-icon
+            class="teachers-icon read-only"
+            title="Read only"
+            i18n-title="@@membership.attendance.readOnly"
+            aria-label="Read only"
+            i18n-aria-label="@@membership.attendance.readOnly"
+            >visibility</mat-icon
+          >
+        }
+      </p>
       <p class="m-0 text-sm text-slate-600 dark:text-(--mat-sys-on-surface-variant)">
         <span i18n="@@membership.attendance.counts"
           >{{ presentCount() }} present, {{ absentCount() }} absent</span

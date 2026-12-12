@@ -50,6 +50,12 @@
           </div>
         </dl>
       </section>
+
+      <app-membership-lesson-teachers
+        [campaignId]="item.campaign_id"
+        [lessonId]="item.id"
+        [editable]="canEdit"
+      ></app-membership-lesson-teachers>
     </div>
     <app-ui-datagrid
       [rows]="store.participants()"

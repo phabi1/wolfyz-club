@@ -25,3 +25,12 @@ export type UserCreate = {
 };
 
 export type UserUpdate = Partial<UserCreate>;
+
+/** A user who can take the attendance of the lessons, to assign to a lesson (GET /api/coaches) */
+export type Coach = {
+  id: string;
+  name: string | null;
+  firstname: string | null;
+  lastname: string | null;
+  email: string | null;
+};

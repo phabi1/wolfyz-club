@@ -3512,8 +3512,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="permission.membership.attendance.edit" datatype="html">
-        <source>Take the attendance of the lessons</source>
-        <target>Pointer les présences aux cours</target>
+        <source>Take the attendance of the lessons they teach</source>
+        <target>Pointer les présences des cours dont on est professeur</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/models/user/permission.ts</context>
           <context context-type="linenumber">33</context>
@@ -3738,6 +3738,42 @@
           <context context-type="sourcefile">src/app/components/membership/attendance/lesson-card/lesson-card.ts</context>
           <context context-type="linenumber">164</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="membership.attendance.readOnly.notTeacher" datatype="html">
+        <source>Only the teachers of this lesson take its attendance: you can view it.</source>
+        <target>Seuls les professeurs de ce cours pointent les présences : vous pouvez les consulter.</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.error.notTeacher" datatype="html">
+        <source>Only the teachers of this lesson take its attendance.</source>
+        <target>Seuls les professeurs de ce cours pointent les présences.</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.teachers" datatype="html">
+        <source>Teachers:</source>
+        <target>Professeurs :</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.noTeacher" datatype="html">
+        <source>No teacher</source>
+        <target>Aucun professeur</target>
+      </trans-unit>
+      <trans-unit id="membership.attendance.readOnly" datatype="html">
+        <source>Read only</source>
+        <target>Lecture seule</target>
+      </trans-unit>
+      <trans-unit id="membership.lesson.teachers.title" datatype="html">
+        <source>Teachers</source>
+        <target>Professeurs</target>
+      </trans-unit>
+      <trans-unit id="membership.lesson.teachers.help" datatype="html">
+        <source>They take the attendance of the lesson. The other users only view it.</source>
+        <target>Ils pointent les présences du cours. Les autres utilisateurs les consultent seulement.</target>
+      </trans-unit>
+      <trans-unit id="membership.lesson.teachers.noCoach" datatype="html">
+        <source>No user can take the attendance: give them the permission through a role.</source>
+        <target>Aucun utilisateur ne peut pointer les présences : donnez-leur la permission par un rôle.</target>
+      </trans-unit>
+      <trans-unit id="membership.lesson.teachers.saved" datatype="html">
+        <source>Teachers saved</source>
+        <target>Professeurs enregistrés</target>
       </trans-unit>
       <trans-unit id="membership.attendance.readOnly.permission" datatype="html">
         <source>You can view the attendance but not take it.</source>

@@ -11,10 +11,11 @@ import { DatagridColumn } from '../../../../../components/ui/datagrid/column';
 import { AuthService } from '../../../../../services/auth.service';
 import { ATTENDANCE_VIEW } from '../../../../../models/user/permission';
 import { lastLessonDate } from '../../../../../utils/lesson';
+import { LessonTeachers } from '../../../../../components/membership/lesson/teachers/teachers';
 
 @Component({
   selector: 'app-pages-membership-campaign-lessons-details',
-  imports: [Page, Badge, RouterOutlet, Datagrid],
+  imports: [Page, Badge, RouterOutlet, Datagrid, LessonTeachers],
   providers: [membershipLessonDetails],
   templateUrl: './details.html',
   styleUrl: './details.css',

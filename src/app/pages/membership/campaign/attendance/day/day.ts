@@ -21,7 +21,6 @@ import { catchError, distinctUntilChanged, firstValueFrom, map, of, startWith, s
 import { AttendanceLessonCard } from '../../../../../components/membership/attendance/lesson-card/lesson-card';
 import { Header } from '../../../../../components/ui/page/header/header';
 import type { Lesson } from '../../../../../models/membership/lesson';
-import { ATTENDANCE_EDIT } from '../../../../../models/user/permission';
 import { AuthService } from '../../../../../services/auth.service';
 import type { Period } from '../../../../../models/membership/period';
 import { LessonService } from '../../../../../services/membership/lesson.service';
@@ -61,8 +60,12 @@ export class Day implements LeavableComponent {
   private readonly periodService = inject(PeriodService);
   private readonly confirmDialog = inject(ConfirmDialogService);
   private readonly authService = inject(AuthService);
-  /** Reactive: the permissions may arrive after the page (token refresh) */
-  readonly canEdit = computed(() => this.authService.hasPermission(...ATTENDANCE_EDIT));
+  /**
+   * A coach takes the attendance of the lessons they teach, the others are
+   * read only (decided by the API for each lesson). Reactive: the permissions
+   * may arrive after the page (token refresh)
+   */
+  readonly coach = computed(() => this.authService.hasPermission('membership.attendance.edit'));
   readonly campaignId = campaignIdSnapshot(this.route);
 
   private readonly cards = viewChildren(AttendanceLessonCard);
