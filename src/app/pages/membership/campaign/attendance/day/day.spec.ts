@@ -28,7 +28,7 @@ describe('Day', () => {
   };
 
   // Fictitious members
-  const sheet = (lessonId: number, date: string, present: (boolean | null)[]) => ({
+  const sheet = (lessonId: number, date: string, present: (boolean | null)[], canEdit = true) => ({
     lesson: { id: lessonId, title: '', day: 3, lesson_start: at(18), lesson_end: at(19) },
     date,
     occurrence: present.some((p) => p !== null) ? { id: 40, comment: 'Gymnase B' } : null,
@@ -36,6 +36,8 @@ describe('Day', () => {
       { member_id: 1, firstname: 'Alice', lastname: 'Martin', avatar_url: null, birthdate: null, enrolled: true, present: present[0] },
       { member_id: 2, firstname: 'Bruno', lastname: 'Petit', avatar_url: null, birthdate: null, enrolled: true, present: present[1] },
     ],
+    teachers: lessonId === 2 ? [{ user_id: 'coach-1', name: 'Camille Coach' }] : [],
+    can_edit: canEdit,
   });
 
   beforeEach(async () => {
@@ -81,11 +83,16 @@ describe('Day', () => {
 
   afterEach(() => vi.useRealTimers());
 
-  async function flushSheets(date: string, sheets: Record<number, (boolean | null)[]>): Promise<void> {
+  /** readOnly: the lessons the user does not take (can_edit given by the API) */
+  async function flushSheets(
+    date: string,
+    sheets: Record<number, (boolean | null)[]>,
+    readOnly: number[] = [],
+  ): Promise<void> {
     for (const [lessonId, present] of Object.entries(sheets)) {
       http
         .expectOne(`http://api.test/membership/campaigns/3/lessons/${lessonId}/attendance?date=${date}`)
-        .flush(sheet(+lessonId, date, present));
+        .flush(sheet(+lessonId, date, present, !readOnly.includes(+lessonId)));
     }
     fixture.detectChanges();
     await fixture.whenStable();
@@ -245,12 +252,27 @@ describe('Day', () => {
   it('shows the members read only without the edit permission, saying why', async () => {
     permissions.set(['membership.attendance.view']);
     fixture.detectChanges();
-    await flushSheets('2026-12-09', { 2: [true, null], 3: [null, null] });
+    await flushSheets('2026-12-09', { 2: [true, null], 3: [null, null] }, [2, 3]);
 
     expect(buttons(cards()[0], 'Present')).toEqual([]);
+    expect(buttons(cards()[0], 'All present')).toEqual([]);
     expect(cards()[0].textContent).toContain('Martin Alice');
     expect(cards()[0].textContent).toContain('You can view the attendance but not take it.');
+    expect(cards()[0].querySelector('[aria-label="Read only"]')).not.toBeNull();
     permissions.set(['membership.attendance.edit']);
+  });
+
+  it('lets a coach take the attendance of their lessons only, the others read only', async () => {
+    await flushSheets('2026-12-09', { 2: [null, null], 3: [null, null] }, [3]);
+
+    // Their lesson, with its teacher
+    expect(cards()[0].textContent).toContain('Camille Coach');
+    expect(buttons(cards()[0], 'Present').length).toBe(2);
+    expect(cards()[0].querySelector('[aria-label="Read only"]')).toBeNull();
+    // A lesson of another teacher (none here)
+    expect(cards()[1].textContent).toContain('No teacher');
+    expect(buttons(cards()[1], 'Present')).toEqual([]);
+    expect(cards()[1].textContent).toContain('Only the teachers of this lesson take its attendance: you can view it.');
   });
 
   it('explains a date out of the campaign', async () => {

@@ -52,7 +52,8 @@ export class AttendanceLessonCard {
   readonly lesson = input.required<Lesson>();
   /** YYYY-MM-DD */
   readonly date = input.required<string>();
-  readonly canEdit = input(false);
+  /** The user takes the attendance of the lessons they teach (to explain the read only view) */
+  readonly coach = input(false);
   /** Periods of the campaign, to print the attendance register */
   readonly periods = input<Period[]>([]);
 
@@ -71,14 +72,24 @@ export class AttendanceLessonCard {
   readonly historyOpen = signal(false);
   readonly history = signal<LessonOccurrence[] | null>(null);
 
-  readonly editable = computed(() => this.canEdit());
+  /** Decided by the API: the teachers of the lesson and the managers of the campaign take it */
+  readonly editable = computed(() => !!this.sheet()?.can_edit);
+
+  /** The teachers, as a line under the title */
+  readonly teacherNames = computed(() =>
+    (this.sheet()?.teachers ?? []).map((teacher) => teacher.name || teacher.user_id).join(', '),
+  );
 
   /** Why the attendance cannot be taken, when the buttons are not shown */
   readonly readOnlyReason = computed(() => {
-    if (!this.canEdit()) {
-      return $localize`:@@membership.attendance.readOnly.permission:You can view the attendance but not take it.`;
+    const sheet = this.sheet();
+    if (!sheet || sheet.can_edit) {
+      return null;
     }
-    return null;
+    if (this.coach()) {
+      return $localize`:@@membership.attendance.readOnly.notTeacher:Only the teachers of this lesson take its attendance: you can view it.`;
+    }
+    return $localize`:@@membership.attendance.readOnly.permission:You can view the attendance but not take it.`;
   });
 
   readonly members = computed<AttendanceMember[]>(() =>
@@ -263,6 +274,8 @@ function attendanceErrorMessage(error: unknown): string {
         return $localize`:@@membership.attendance.error.dateOutOfCampaign:This date is not in the campaign.`;
       case 'lesson_not_found':
         return $localize`:@@membership.attendance.error.lessonNotFound:This lesson does not exist anymore.`;
+      case 'not_teacher':
+        return $localize`:@@membership.attendance.error.notTeacher:Only the teachers of this lesson take its attendance.`;
       case 'member_not_enrolled':
         return $localize`:@@membership.attendance.error.memberNotEnrolled:A member is not enrolled in this lesson anymore: reload the page.`;
     }

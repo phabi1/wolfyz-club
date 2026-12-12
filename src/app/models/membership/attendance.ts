@@ -11,6 +11,14 @@ export type AttendanceMember = {
   present: boolean | null;
 };
 
+/** A teacher of a lesson: an account of the auth server, who takes its attendance */
+export type LessonTeacher = {
+  user_id: string;
+  name: string | null;
+  /** Only given to the pages managing the teachers */
+  email?: string | null;
+};
+
 /** The attendance sheet of a lesson at a date */
 export type LessonAttendance = {
   lesson: {
@@ -25,6 +33,9 @@ export type LessonAttendance = {
   /** null until the attendance is taken at this date */
   occurrence: { id: number; comment: string | null } | null;
   members: AttendanceMember[];
+  teachers: LessonTeacher[];
+  /** The user may take the attendance: teacher of the lesson, or manager of the campaign */
+  can_edit: boolean;
 };
 
 /** A dated occurrence of a lesson, with its attendance count */

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, type Observable } from 'rxjs';
-import type { LessonAttendance, LessonOccurrence } from '../../models/membership/attendance';
+import type { LessonAttendance, LessonOccurrence, LessonTeacher } from '../../models/membership/attendance';
 import { toDate } from '../../utils/date';
 import { ConfigService } from '../config.service';
 
@@ -43,6 +43,22 @@ export class AttendanceService {
     return this.httpClient
       .get<{ items: LessonOccurrence[]; total: number }>(this.url(campaignId, lessonId, 'occurrences'))
       .pipe(map((response) => response.items.map((item) => ({ ...item, date: toDate(item.date) }))));
+  }
+
+  /** The teachers of a lesson */
+  teachers(campaignId: number, lessonId: number): Observable<LessonTeacher[]> {
+    return this.httpClient
+      .get<{ items: LessonTeacher[] }>(this.url(campaignId, lessonId, 'teachers'))
+      .pipe(map((response) => response.items));
+  }
+
+  /** Replaces the teachers of a lesson ("membership.campaign.edit") */
+  saveTeachers(campaignId: number, lessonId: number, teachers: LessonTeacher[]): Observable<LessonTeacher[]> {
+    return this.httpClient
+      .put<{ items: LessonTeacher[] }>(this.url(campaignId, lessonId, 'teachers'), {
+        teachers: teachers.map(({ user_id, name, email }) => ({ user_id, name, email: email ?? null })),
+      })
+      .pipe(map((response) => response.items));
   }
 
   private url(campaignId: number, lessonId: number, resource: string): string {

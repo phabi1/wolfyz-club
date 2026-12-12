@@ -33,7 +33,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   'membership.subscription.view': $localize`:@@permission.membership.subscription.view:View members`,
   'membership.subscription.edit': $localize`:@@permission.membership.subscription.edit:Edit members`,
   'membership.attendance.view': $localize`:@@permission.membership.attendance.view:View the attendance of the lessons`,
-  'membership.attendance.edit': $localize`:@@permission.membership.attendance.edit:Take the attendance of the lessons`,
+  'membership.attendance.edit': $localize`:@@permission.membership.attendance.edit:Take the attendance of the lessons they teach`,
   'membership.registration': $localize`:@@permission.membership.registration:Use the membership registration form (website)`,
   'event.registration': $localize`:@@permission.event.registration:Use the event registration form (website)`,
   'event.view': $localize`:@@permission.event.view:View events`,

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import type { PaginationOptions } from '../../models/pagination/options';
-import type { User, UserCreate, UserUpdate } from '../../models/user/user';
+import type { Coach, User, UserCreate, UserUpdate } from '../../models/user/user';
 import { ConfigService } from '../config.service';
 
 /**
@@ -15,7 +15,8 @@ import { ConfigService } from '../config.service';
 })
 export class UserService {
   private readonly httpClient = inject(HttpClient);
-  private readonly endpoint = `${inject(ConfigService).get('auth.issuer')}/api/users`;
+  private readonly issuer = inject(ConfigService).get('auth.issuer');
+  private readonly endpoint = `${this.issuer}/api/users`;
 
   /** sort: "field|asc,field2|desc" (email, name, firstname, lastname, created_at, email_verified). */
   public items(
@@ -53,6 +54,14 @@ export class UserService {
     return this.httpClient
       .post<{ redirect: string }>(`${this.endpoint}/${id}/impersonation`, client)
       .pipe(map((response) => response.redirect));
+  }
+
+  /**
+   * Users who can take the attendance of the lessons, to assign them to the
+   * lessons: readable by the managers of the campaigns ("membership.campaign.edit")
+   */
+  public coaches(): Observable<Coach[]> {
+    return this.httpClient.get<{ items: Coach[] }>(`${this.issuer}/api/coaches`).pipe(map((response) => response.items));
   }
 
   public delete(id: string): Observable<void> {
