@@ -8,6 +8,7 @@ export type UserFormModel = {
   lastname: string;
   email: string;
   password: string;
+  password_temporary: boolean;
   email_verified: boolean;
   roles: string[];
 };
@@ -18,6 +19,7 @@ export function emptyUserFormModel(): UserFormModel {
     lastname: '',
     email: '',
     password: '',
+    password_temporary: true,
     email_verified: false,
     roles: [],
   };
@@ -26,7 +28,8 @@ export function emptyUserFormModel(): UserFormModel {
 /**
  * Fields of the user creation and edition dialogs. The password is optional in
  * both cases: on creation the user then sets it with "forgot password", on
- * edition an empty value keeps the current password.
+ * edition an empty value keeps the current password. A typed password is
+ * temporary by default: the user replaces it at their next sign-in.
  *
  * $selfEdit: the signed-in user edits their own account; the API refuses that
  * they change their own roles.
@@ -84,6 +87,15 @@ export function userFormFields(
           mode === 'create'
             ? $localize`:@@user.users.form.passwordCreateHint:Optional. Without a password, the user sets one with "Forgot password".`
             : $localize`:@@user.users.form.passwordEditHint:Leave empty to keep the current password.`,
+      },
+    },
+    {
+      key: 'password_temporary',
+      type: 'toggle',
+      hideExpression: (model: UserFormModel) => !model?.password,
+      props: {
+        label: $localize`:@@user.users.form.passwordTemporary:Temporary password`,
+        description: $localize`:@@user.users.form.passwordTemporaryHint:The user must choose a new password at their next sign-in.`,
       },
     },
     {

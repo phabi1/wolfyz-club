@@ -41,6 +41,9 @@
         <ng-template appUiDetailItem label="Email verified" i18n-label="@@user.users.form.emailVerified">
           <app-ui-yes-no [value]="user.email_verified"></app-ui-yes-no>
         </ng-template>
+        <ng-template appUiDetailItem label="Temporary password" i18n-label="@@user.users.form.passwordTemporary">
+          <app-ui-yes-no [value]="user.password_temporary"></app-ui-yes-no>
+        </ng-template>
         <ng-template appUiDetailItem label="Created" i18n-label="@@user.users.column.createdAt">
           @if (user.created_at) {
             {{ user.created_at | date }}

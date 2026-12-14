@@ -5,6 +5,8 @@ export type User = {
   id: string;
   email: string;
   email_verified: boolean;
+  /** The user must replace the password at their next sign-in. */
+  password_temporary: boolean;
   name: string;
   firstname: string | null;
   lastname: string | null;
@@ -18,6 +20,8 @@ export type UserCreate = {
   lastname: string;
   /** Optional: without it, the user sets a password through "forgot password". */
   password?: string;
+  /** With the password: the user must replace it at their next sign-in. */
+  password_temporary?: boolean;
   name?: string;
   email_verified?: boolean;
   /** Role identifiers. */
