@@ -4141,6 +4141,20 @@
           <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="user.users.form.passwordTemporary" datatype="html">
+        <source>Temporary password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/user/users/form.ts</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="user.users.form.passwordTemporaryHint" datatype="html">
+        <source>The user must choose a new password at their next sign-in.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/user/users/form.ts</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="user.users.form.emailVerified" datatype="html">
         <source>Email verified</source>
         <context-group purpose="location">

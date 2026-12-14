@@ -86,6 +86,7 @@ export class Edit implements AfterViewInit {
     }
     if (this.model.password) {
       payload.password = this.model.password;
+      payload.password_temporary = this.model.password_temporary;
     }
 
     this.processing.set(true);
@@ -109,6 +110,7 @@ export class Edit implements AfterViewInit {
         lastname: user.lastname ?? '',
         email: user.email,
         password: '',
+        password_temporary: true,
         email_verified: user.email_verified,
         roles: user.roles.map((role) => role.id),
       };

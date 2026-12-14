@@ -2030,6 +2030,22 @@
           <context context-type="linenumber">77</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="user.users.form.passwordTemporary" datatype="html">
+        <source>Temporary password</source>
+        <target>Mot de passe temporaire</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/user/users/form.ts</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="user.users.form.passwordTemporaryHint" datatype="html">
+        <source>The user must choose a new password at their next sign-in.</source>
+        <target>L'utilisateur devra choisir un nouveau mot de passe à sa prochaine connexion.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/user/users/form.ts</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="user.users.form.emailVerified" datatype="html">
         <source>Email verified</source>
         <target>E-mail vérifié</target>

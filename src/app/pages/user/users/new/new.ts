@@ -71,6 +71,7 @@ export class New implements AfterViewInit {
           lastname: this.model.lastname.trim(),
           email: this.model.email.trim(),
           password: this.model.password || undefined,
+          password_temporary: this.model.password ? this.model.password_temporary : undefined,
           email_verified: this.model.email_verified,
           roles: this.model.roles,
         }),
